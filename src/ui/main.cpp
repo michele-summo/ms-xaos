@@ -61,6 +61,7 @@ float pixelwidth = 0.0, pixelheight = 0.0;
 static char *defrender = NULL;
 static const char *rbasename = "anim";
 static int alias = 0;
+static int adaptive = 0;
 static int slowmode = 0;
 static char *imgtype;
 static char *imgformat;
@@ -96,6 +97,8 @@ const struct params global_params[] = {
      "Perform antialiasing (slow, requires quite lot of memory)"},
     {"-linearaa", P_SWITCH, &antialias_linear,
      "Average antialiasing samples in linear light, so that edges keep their brightness"},
+    {"-adaptiveaa", P_NUMBER, &adaptive,
+     "Adaptive antialiasing: up to 16, 64 or 256 samples in the pixels that need them"},
     {"-alwaysrecalc", P_SWITCH, &slowmode,
      "Always recalculate whole image (slowes down rendering, increases quality)"},
 
@@ -249,13 +252,18 @@ int ui_render(void)
         if (imgformat != NULL && strcmp("png", imgformat) &&
             strcmp("webp", imgformat))
             x_fatalerror("Unknown image format:%s", imgformat);
+        if (adaptive != 0 && adaptive != 16 && adaptive != 64 && adaptive != 256)
+            x_fatalerror("Adaptive antialiasing takes 16, 64 or 256 samples, not %i",
+                         adaptive);
+        if (adaptive && imagetype != TRUECOLOR && imagetype != TRUECOLOR24)
+            x_fatalerror("Adaptive antialiasing needs a truecolor image");
         if (framerate <= 0)
             framerate = 30;
         if (!uih_renderanimation(NULL, rbasename, imgformat ? imgformat : "png",
                                  defrender, width, height,
                                  pixelwidth, pixelheight,
                                  (int)(1000000 / framerate), imagetype, alias,
-                                 slowmode, letterspersec, NULL))
+                                 adaptive, slowmode, letterspersec, NULL))
             return 2;
         return 1;
     }

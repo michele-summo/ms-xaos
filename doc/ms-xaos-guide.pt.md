@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Tradução do [guia em inglês](ms-xaos-guide.md) da versão 2.16. Onde
+> Tradução do [guia em inglês](ms-xaos-guide.md) da versão 2.17. Onde
 > diferirem, a referência é o original em inglês.
 
 Um fork do [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tudo o que o
@@ -2191,6 +2191,61 @@ a média das cores das amostras tal como estão guardadas, o que escurece as
 bordas porque os valores guardados não são proporcionais à luz. Este converte
 para luz linear, faz a média aí, e converte de volta, por isso uma borda mantém
 o brilho daquilo entre o que está.
+
+## Antialiasing adaptativo
+
+Renderizar e Renderizar imagem têm três opções a mais em Antialiasing:, além de
+Não e Sim: **Adaptativo, até 16 amostras**, **até 64** e **até 256**. Com
+`-render`, `-adaptiveaa 16`, `64` ou `256` faz o mesmo.
+
+O antialiasing normal toma o mesmo número de amostras em cada píxel, e quantas
+decide-o a memória: 4×4 só enquanto a imagem ampliada fica abaixo de 15 MB,
+cerca de 350×350 píxeis, por isso 2×2 ao tamanho de um ecrã. A 2×2 os reflexos
+e os filamentos ficam granulosos, enquanto as partes lisas da imagem ficariam
+iguais com uma só amostra.
+
+O antialiasing adaptativo parte dessa passagem 2×2, a qualquer tamanho, e
+examina-a. Um píxel está agitado quando, entre as suas quatro amostras e as
+mais próximas dos vizinhos, um canal varia mais de 8 códigos. Os píxeis
+agitados são calculados de novo ponto a ponto, com a mesma função com que o
+motor desenha um píxel, em rondas de 16, 64 e 256 amostras. Cada ronda põe uma
+amostra em cada bloco igual do quadrado do píxel e mantém as da ronda anterior,
+por isso parar depois de qualquer ronda deixa o píxel amostrado de modo
+uniforme. Um píxel pára mais cedo quando outra ronda não poderia mover a sua
+cor nem um código; os outros vão até às amostras pedidas. A média das amostras
+é feita em luz linear quando `-linearaa`, ou a entrada de menu acima, está
+ativo. Os outros píxeis ficam com o seu 2×2.
+
+A memória não cresce com as amostras, por isso não há um tamanho a partir do
+qual desista, e a mesma posição dá a mesma imagem, bit a bit, com qualquer
+número de threads: onde cai uma amostra calcula-se a partir do píxel, não se
+sorteia. O render diz quantos píxeis retomou.
+
+Trabalha apenas sobre o fractal. Com outro filtro ou a rotação rápida ativos, o
+render pára com uma mensagem em vez de desenhar outra coisa: esses mudam a
+imagem depois do ponto em que uma amostra é calculada. Precisa de uma imagem em
+cor real.
+
+O que custa depende de quanta parte da imagem está agitada. Uma posição com uma
+fórmula do utilizador, renderizada a 960×540 num core, com 37% dos píxeis
+agitados:
+
+| Antialiasing | Tempo | Distância de 64 amostras em todo o lado |
+| --- | --- | --- |
+| Sim (2×2) | 53 s | 0.027 |
+| 16 amostras em todo o lado | 201 s | 0.016 |
+| Adaptativo, até 16 amostras | 165 s | 0.016 |
+| Adaptativo, até 64 amostras | 320 s | 0.011 |
+| 64 amostras em todo o lado | 700 s | — |
+
+Numa imagem agitada quase em todo o lado a poupança desaparece. Outra posição,
+em 1920×1080 com 74% dos píxeis agitados, levou 4 min 24 s com Sim,
+21 min 44 s em adaptativo até 16 amostras e 60 min 41 s até 64, contra
+17 min 43 s com 16 amostras em todo o lado. A passagem adaptativa trabalha píxel
+a píxel, sem os atalhos do motor de zoom (simetria, estimativa das áreas
+uniformes), por isso quando quase toda a imagem está agitada custa mais do que
+as amostras em todo o lado; ainda assim o resultado fica mais perto da
+referência.
 
 ## Idiomas
 

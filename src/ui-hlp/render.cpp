@@ -86,6 +86,49 @@ static int passfunc(struct uih_context */*c*/, int display, const char *text,
     return 0;
 }
 
+/* Adaptive antialiasing reports how far it has gone the way the engine does. */
+static void adaptive_pass(void *data, float percent)
+{
+    passfunc((struct uih_context *)data, 1, TR("Filter", "Antialiasing"),
+             percent);
+}
+
+/* Takes up again, with up to `adaptive` samples each, the pixels the frame's
+ * 2x2 first pass shows to be busy. Only for a frame that went from the zoom
+ * engine straight through the antialiasing filter: any other filter, or the
+ * fast rotation, changes the picture after the point a sample is computed
+ * at, and a pixel worked out from the fractal alone would not belong in it.
+ * Returns 0, with the reason in uih->errstring, when it cannot. */
+static int adaptive_frame(struct uih_context *c, int aliasnum, int adaptive)
+{
+    struct filter *anti = c->filter[aliasnum];
+    if (anti == NULL || anti->childimage == NULL ||
+        anti->childimage->width != 2 * anti->image->width ||
+        anti->childimage->height != 2 * anti->image->height) {
+        uih_error(c, TR("Error", "Adaptive antialiasing could not start: "
+                                 "not enough memory for its first pass"));
+        return 0;
+    }
+    if (anti->previous != c->zengine || anti->next != c->uifilter) {
+        uih_error(c, TR("Error", "Adaptive antialiasing works on the fractal "
+                                 "alone: turn off the other filters and fast "
+                                 "rotation"));
+        return 0;
+    }
+    int n = adaptive_antialias(c->zengine, anti->image, adaptive,
+                               ADAPTIVE_BUSY_CODES, antialias_linear,
+                               adaptive_pass, c);
+    if (n < 0) {
+        uih_error(c, TR("Error", "Adaptive antialiasing needs a truecolor "
+                                 "image"));
+        return 0;
+    }
+    printmsg(TR("Message", "Adaptive antialiasing: %i pixels of %i sampled "
+                           "again, up to %i samples each"),
+             n, anti->image->width * anti->image->height, adaptive);
+    return 1;
+}
+
 struct frame_info {
     vrect rect;
     number_t angle;
@@ -97,8 +140,8 @@ int uih_renderanimation(struct uih_context *gc1, const char *basename,
                         const char *extension, xio_constpath animation,
                         int width, int height,
                         float pixelwidth, float pixelheight, int frametime,
-                        int type, int antialias, int slowmode,
-                        int letterspersec, const char *catalog)
+                        int type, int antialias, int adaptive,
+                        int slowmode, int letterspersec, const char *catalog)
 {
     struct palette *pal =
         createpalette(0, 0, TRUECOLOR, 0, 0, NULL, NULL, NULL, NULL, NULL);
@@ -120,8 +163,23 @@ int uih_renderanimation(struct uih_context *gc1, const char *basename,
         gc->incalculation = 1;
 
     printmsg(TR("Message", "Initializing"));
+    /* Adaptive antialiasing starts from the filter's pass at 2x2, whatever
+     * the size, and needs whole colours to average. */
+    if (adaptive)
+        antialias = 1;
     if (!(type & (TRUECOLOR24 | TRUECOLOR | TRUECOLOR16 | GRAYSCALE)))
         antialias = 0;
+    if (!(type & (TRUECOLOR24 | TRUECOLOR)))
+        adaptive = 0;
+    struct shift_for_render {
+        int saved;
+        explicit shift_for_render(int adaptive) : saved(antialias_shift)
+        {
+            if (adaptive)
+                antialias_shift = 1;
+        }
+        ~shift_for_render() { antialias_shift = saved; }
+    } shift_guard(adaptive);
 
     while (uih_filters[aliasnum] != &antialias_filter)
         aliasnum++;
@@ -278,6 +336,8 @@ int uih_renderanimation(struct uih_context *gc1, const char *basename,
                 uih_enablefilter(uih, aliasnum);
             }
             uih_prepare_image(uih);
+            if (adaptive && !adaptive_frame(uih, aliasnum, adaptive))
+                continue; /* the error is reported at the top of the loop */
 
             fflush(stdout);
             uih_drawwindows(uih);

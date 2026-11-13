@@ -249,6 +249,30 @@ extern const struct filteraction interlace_filter, stereogram_filter,
  * than they should. Costs two table lookups per channel. */
 extern int antialias_linear;
 
+/* Samples per side of a pixel, as a power of two, that the antialiasing filter
+ * takes: 1 is 2x2, 2 is 4x4. Nought, where it starts, keeps the choice the
+ * filter has always made, 4x4 while the enlarged image stays under 15 MB and
+ * 2x2 above. Adaptive antialiasing sets 1: its first pass is 2x2 at any size. */
+extern int antialias_shift;
+
+/* The antialiasing filter's tables: sRGB code to 16-bit linear light, and
+ * 16-bit linear light back to the code. */
+void antialias_curves(const unsigned short **to_linear,
+                      const unsigned char **from_linear);
+
+/* Adaptive antialiasing (adaptive.cpp). After a frame drawn through the zoom
+ * engine and the antialiasing filter at 2x2 and nothing else, computes again
+ * the pixels of `out` that the engine's enlarged image shows to be busy, with
+ * up to `maxsamples` samples each (16, 64 or 256). Returns how many pixels it
+ * took up, or -1 when the frame is not one it can work on. */
+typedef void (*adaptive_progress)(void *data, float percent);
+/* A pixel is busy when a byte spreads over more than this many codes among
+ * the first pass's samples around it (adaptive_busy in adaptive_core.h). */
+#define ADAPTIVE_BUSY_CODES 8
+int adaptive_antialias(struct filter *engine, struct image *out,
+                       int maxsamples, int threshold, int linear,
+                       adaptive_progress progress, void *progressdata);
+
 extern unsigned int col_diff[3][512];
 struct filter *createfilter(const struct filteraction *fa);
 struct queue *create_queue(struct filter *f);

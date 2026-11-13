@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Traduzione della [guida in inglese](ms-xaos-guide.md) della versione 2.16.
+> Traduzione della [guida in inglese](ms-xaos-guide.md) della versione 2.17.
 > Dove le due differiscono, fa fede l'originale inglese.
 
 Un fork di [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tutto ciò che fa
@@ -2247,6 +2247,60 @@ la media dei colori dei campioni come sono memorizzati, il che scurisce i bordi
 perché i valori memorizzati non sono proporzionali alla luce. Questo converte
 in luce lineare, fa la media lì, e riconverte, così un bordo conserva la
 luminosità di ciò tra cui sta.
+
+## Antialiasing adattivo
+
+Renderizza e Renderizza un'immagine hanno tre scelte in più alla voce
+Antialiasing:, oltre a No e Sì: **Adattivo, fino a 16 campioni**, **fino a 64**
+e **fino a 256**. Con `-render`, `-adaptiveaa 16`, `64` o `256` fa lo stesso.
+
+L'antialiasing normale prende lo stesso numero di campioni in ogni pixel, e
+quanti lo decide la memoria: 4×4 solo finché l'immagine ingrandita resta sotto
+i 15 MB, cioè circa 350×350 pixel, quindi 2×2 alle dimensioni di uno schermo. A
+2×2 i riflessi e i filamenti restano granulosi, mentre le parti lisce
+dell'immagine sarebbero uguali con un solo campione.
+
+L'antialiasing adattivo parte da quel passaggio 2×2, a qualsiasi dimensione, e
+lo esamina. Un pixel è movimentato quando, tra i suoi quattro campioni e i più
+vicini dei pixel accanto, un canale varia di più di 8 codici. I pixel
+movimentati vengono ricalcolati punto per punto, con la stessa funzione con cui
+il motore disegna un pixel, in giri da 16, 64 e 256 campioni. Ogni giro mette
+un campione in ciascun blocco uguale del quadrato del pixel e tiene quelli del
+giro prima, così fermarsi dopo un giro qualsiasi lascia il pixel campionato in
+modo uniforme. Un pixel si ferma prima quando un altro giro non potrebbe
+spostarne il colore di un codice; gli altri arrivano ai campioni chiesti. La
+media dei campioni è in luce lineare quando `-linearaa`, o la voce di menu qui
+sopra, è attivo. Gli altri pixel tengono il loro 2×2.
+
+La memoria non cresce con i campioni, quindi non c'è una dimensione oltre la
+quale rinuncia, e la stessa posizione dà la stessa immagine, bit per bit, con
+qualunque numero di thread: dove cade un campione si ricava dal pixel, non si
+estrae a caso. Il render dice quanti pixel ha ripreso.
+
+Lavora sul solo frattale. Con un altro filtro o la rotazione veloce attivi, il
+render si ferma con un messaggio invece di disegnare altro: quelli cambiano
+l'immagine dopo il punto in cui un campione viene calcolato. Richiede
+un'immagine a colori reali.
+
+Quanto costa dipende da quanta parte dell'immagine è movimentata. Una posizione
+con una formula utente, renderizzata a 960×540 su un core, con il 37% dei pixel
+movimentati:
+
+| Antialiasing | Tempo | Distanza da 64 campioni ovunque |
+| --- | --- | --- |
+| Sì (2×2) | 53 s | 0.027 |
+| 16 campioni ovunque | 201 s | 0.016 |
+| Adattivo, fino a 16 campioni | 165 s | 0.016 |
+| Adattivo, fino a 64 campioni | 320 s | 0.011 |
+| 64 campioni ovunque | 700 s | — |
+
+Su un'immagine movimentata quasi ovunque il risparmio sparisce. Un'altra
+posizione, a 1920×1080 con il 74% dei pixel movimentati, ha richiesto 4 min 24 s
+con Sì, 21 min 44 s in adattivo fino a 16 campioni e 60 min 41 s fino a 64,
+contro 17 min 43 s per 16 campioni ovunque. Il passaggio adattivo lavora pixel
+per pixel, senza le scorciatoie del motore di zoom (simmetria, stima delle aree
+uniformi), quindi quando quasi tutta l'immagine è movimentata costa più dei
+campioni ovunque; il risultato resta comunque più vicino al riferimento.
 
 ## Lingue
 

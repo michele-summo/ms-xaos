@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Traduction du [guide en anglais](ms-xaos-guide.md) de la version 2.16. En cas
+> Traduction du [guide en anglais](ms-xaos-guide.md) de la version 2.17. En cas
 > de différence, l'original anglais fait foi.
 
 Un fork de [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tout ce que fait
@@ -2290,6 +2290,63 @@ stockées, ce qui assombrit les bords parce que les valeurs stockées ne sont pa
 proportionnelles à la lumière. Celui-ci convertit en lumière linéaire, y fait
 la moyenne, et reconvertit, donc un bord garde la luminosité de ce entre quoi
 il se trouve.
+
+## Anticrénelage adaptatif
+
+Rendre et Rendre une image ont trois choix de plus sous Anti-crénelage :, en
+plus de Non et Oui : **Adaptatif, jusqu'à 16 échantillons**, **jusqu'à 64** et
+**jusqu'à 256**. Avec `-render`, `-adaptiveaa 16`, `64` ou `256` fait de même.
+
+L'anticrénelage ordinaire prend le même nombre d'échantillons dans chaque
+pixel, et c'est la mémoire qui décide combien : 4×4 seulement tant que l'image
+agrandie reste sous 15 Mo, soit environ 350×350 pixels, donc 2×2 à la taille
+d'un écran. À 2×2, les reflets et les filaments restent granuleux, alors que
+les parties lisses de l'image seraient les mêmes avec un seul échantillon.
+
+L'anticrénelage adaptatif part de cette passe 2×2, à n'importe quelle taille,
+et l'examine. Un pixel est agité quand, parmi ses quatre échantillons et les
+plus proches de ses voisins, un canal varie de plus de 8 niveaux. Les pixels
+agités sont recalculés point par point, avec la même fonction que celle avec
+laquelle le moteur dessine un pixel, en tours de 16, 64 et 256 échantillons.
+Chaque tour place un échantillon dans chaque bloc égal du carré du pixel et
+garde ceux du tour d'avant, donc s'arrêter après n'importe quel tour laisse le
+pixel échantillonné uniformément. Un pixel s'arrête plus tôt quand un tour de
+plus ne pourrait pas déplacer sa couleur d'un niveau ; les autres vont
+jusqu'aux échantillons demandés. La moyenne se fait en lumière linéaire quand
+`-linearaa`, ou l'entrée de menu ci-dessus, est actif. Les autres pixels
+gardent leur 2×2.
+
+La mémoire ne grandit pas avec les échantillons, il n'y a donc pas de taille à
+partir de laquelle il renonce, et la même position donne la même image, au bit
+près, avec n'importe quel nombre de threads : l'endroit où tombe un échantillon
+se calcule à partir du pixel, il n'est pas tiré au hasard. Le rendu indique
+combien de pixels il a repris.
+
+Il ne travaille que sur la fractale. Avec un autre filtre ou la rotation rapide
+actifs, le rendu s'arrête avec un message au lieu de dessiner autre chose :
+ceux-ci changent l'image après le point où un échantillon est calculé. Il
+demande une image en vraies couleurs.
+
+Ce qu'il coûte dépend de la part de l'image qui est agitée. Une position avec
+une formule utilisateur, rendue en 960×540 sur un core, avec 37 % de pixels
+agités :
+
+| Anticrénelage | Temps | Distance à 64 échantillons partout |
+| --- | --- | --- |
+| Oui (2×2) | 53 s | 0.027 |
+| 16 échantillons partout | 201 s | 0.016 |
+| Adaptatif, jusqu'à 16 échantillons | 165 s | 0.016 |
+| Adaptatif, jusqu'à 64 échantillons | 320 s | 0.011 |
+| 64 échantillons partout | 700 s | — |
+
+Sur une image agitée presque partout, le gain disparaît. Une autre position,
+en 1920×1080 avec 74 % de pixels agités, a pris 4 min 24 s avec Oui,
+21 min 44 s en adaptatif jusqu'à 16 échantillons et 60 min 41 s jusqu'à 64,
+contre 17 min 43 s pour 16 échantillons partout. La passe adaptative travaille
+pixel par pixel, sans les raccourcis du moteur de zoom (symétrie, estimation des
+zones uniformes) : quand la plus grande partie de l'image est agitée, elle coûte
+plus que les échantillons partout, mais le résultat reste plus proche de la
+référence.
 
 ## Langues
 

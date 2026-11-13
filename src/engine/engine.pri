@@ -7,6 +7,7 @@ SOURCES += \
     $$PWD/emboss.cpp \
     $$PWD/star.cpp \
     $$PWD/anti.cpp \
+    $$PWD/adaptive.cpp \
     $$PWD/edge.cpp \
     $$PWD/edge2.cpp \
     $$PWD/rotate.cpp \
@@ -23,6 +24,7 @@ SOURCES += \
 
 HEADERS += \
     $$PWD/3dd.h \
+    $$PWD/adaptive_core.h \
     $$PWD/btraced.h \
     $$PWD/calculate.h \
     $$PWD/docalc.h \

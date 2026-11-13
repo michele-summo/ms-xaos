@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Übersetzung der [englischen Anleitung](ms-xaos-guide.md) der Version 2.16. Wo
+> Übersetzung der [englischen Anleitung](ms-xaos-guide.md) der Version 2.17. Wo
 > sie voneinander abweichen, gilt das englische Original.
 
 Ein Fork von [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Alles, was das
@@ -2329,6 +2329,63 @@ Antialiasing mittelt die Farben der Abtastpunkte, wie sie gespeichert sind, was
 Kanten abdunkelt, weil die gespeicherten Werte nicht proportional zum Licht
 sind. Dies wandelt in lineares Licht um, mittelt dort und wandelt zurück, also
 behält eine Kante die Helligkeit dessen, wozwischen sie liegt.
+
+## Adaptives Antialiasing
+
+Rendern und Bild berechnen haben unter Antialiasing: drei Möglichkeiten mehr
+als Nein und Ja: **Adaptiv, bis zu 16 Abtastpunkte**, **bis zu 64** und **bis
+zu 256**. Mit `-render` tut `-adaptiveaa 16`, `64` oder `256` dasselbe.
+
+Gewöhnliches Antialiasing nimmt in jedem Pixel gleich viele Abtastpunkte, und
+wie viele, entscheidet der Speicher: 4×4 nur, solange das vergrößerte Bild
+unter 15 MB bleibt, also etwa 350×350 Pixel, daher 2×2 in Bildschirmgröße. Bei
+2×2 bleiben Glanzlichter und Fäden körnig, während die glatten Teile des Bildes
+mit einem einzigen Abtastpunkt gleich aussähen.
+
+Adaptives Antialiasing beginnt mit diesem 2×2-Durchgang, in jeder Größe, und
+sieht ihn sich an. Ein Pixel ist unruhig, wenn unter seinen vier Abtastpunkten
+und den nächsten seiner Nachbarn ein Kanal um mehr als 8 Stufen schwankt.
+Unruhige Pixel werden Punkt für Punkt neu berechnet, mit derselben Funktion,
+mit der die Engine ein Pixel zeichnet, in Runden von 16, 64 und 256
+Abtastpunkten. Jede Runde setzt einen Abtastpunkt in jeden gleich großen Block
+des Pixelquadrats und behält die der vorigen Runde, sodass ein Halt nach jeder
+beliebigen Runde das Pixel gleichmäßig abgetastet lässt. Ein Pixel hört früher
+auf, wenn eine weitere Runde seine Farbe nicht um eine Stufe verschieben
+könnte; die anderen gehen bis zu den verlangten Abtastpunkten. Gemittelt wird
+in linearem Licht, wenn `-linearaa` oder der Menüeintrag oben eingeschaltet
+ist. Die übrigen Pixel behalten ihr 2×2.
+
+Der Speicher wächst nicht mit den Abtastpunkten, es gibt also keine Größe, ab
+der es aufgibt, und dieselbe Position ergibt dasselbe Bild, Bit für Bit, mit
+jeder Anzahl von Threads: Wo ein Abtastpunkt liegt, wird aus dem Pixel
+berechnet, nicht ausgelost. Das Rendern meldet, wie viele Pixel es neu
+berechnet hat.
+
+Es arbeitet nur auf dem Fraktal selbst. Mit einem anderen Filter oder der
+schnellen Rotation hält das Rendern mit einer Meldung an, statt etwas anderes
+zu zeichnen: Diese verändern das Bild nach dem Punkt, an dem ein Abtastpunkt
+berechnet wird. Es braucht ein Echtfarbenbild.
+
+Was es kostet, hängt davon ab, wie viel vom Bild unruhig ist. Eine Position mit
+einer Benutzerformel, gerendert in 960×540 auf einem Kern, mit 37% unruhigen
+Pixeln:
+
+| Antialiasing | Zeit | Abstand zu 64 Abtastpunkten überall |
+| --- | --- | --- |
+| Ja (2×2) | 53 s | 0.027 |
+| 16 Abtastpunkte überall | 201 s | 0.016 |
+| Adaptiv, bis zu 16 Abtastpunkte | 165 s | 0.016 |
+| Adaptiv, bis zu 64 Abtastpunkte | 320 s | 0.011 |
+| 64 Abtastpunkte überall | 700 s | — |
+
+Bei einem Bild, das fast überall unruhig ist, fällt die Ersparnis weg. Eine
+andere Position, in 1920×1080 mit 74% unruhigen Pixeln, brauchte 4 min 24 s mit
+Ja, 21 min 44 s adaptiv bis zu 16 Abtastpunkten und 60 min 41 s bis zu 64,
+gegenüber 17 min 43 s für 16 Abtastpunkte überall. Der adaptive Durchgang
+arbeitet Pixel für Pixel, ohne die Abkürzungen der Zoom-Engine (Symmetrie,
+Schätzen einfarbiger Flächen); ist der größte Teil des Bildes unruhig, kostet er
+deshalb mehr als Abtastpunkte überall, kommt aber trotzdem näher an die
+Referenz.
 
 ## Sprachen
 

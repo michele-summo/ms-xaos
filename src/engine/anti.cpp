@@ -26,6 +26,7 @@ struct antidata {
  * accumulating two channels in one register -- which is why the plain
  * behaviour is kept as it was rather than replaced. */
 int antialias_linear = 0;
+int antialias_shift = 0;
 
 /* sRGB code -> linear light, and back. The forward table is 16 bit so that a
  * sum of up to 16 samples keeps its precision; the reverse is indexed by the
@@ -60,6 +61,14 @@ static void build_tables(void)
     tables_ready = 1;
 }
 
+void antialias_curves(const unsigned short **to_linear,
+                      const unsigned char **from_linear)
+{
+    build_tables();
+    *to_linear = srgb_to_linear;
+    *from_linear = linear_to_srgb;
+}
+
 /* Mean of n sRGB codes, taken in linear light. */
 static inline unsigned int mean_linear(unsigned int sum, int n)
 {
@@ -77,8 +86,11 @@ static int initialize(struct filter *f, struct initdata *i)
 {
     struct antidata *s = (struct antidata *)f->data;
     build_tables();
-    if (i->image->width * i->image->height * i->image->bytesperpixel * 2 * 16 >
-        15 * 1024 * 1024) {
+    if (antialias_shift > 0) {
+        s->shift = antialias_shift;
+    } else if (i->image->width * i->image->height * i->image->bytesperpixel *
+                   2 * 16 >
+               15 * 1024 * 1024) {
         s->shift = 1;
     } else {
         s->shift = 2;

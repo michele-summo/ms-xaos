@@ -194,6 +194,13 @@ foreach(prec ${XAOS_TEST_PRECISIONS})
                         ${CMAKE_SOURCE_DIR}/src/util/xerror.cpp)
    add_test(NAME palette_${suffix} COMMAND palette_${suffix})
 
+   # --- adaptive antialiasing: where the samples go and how they add up -----
+   # The rounds of 16, 64 and 256 samples have to nest and stay stratified,
+   # the same pixel has to get the same samples on every run, and a pixel is
+   # taken up again exactly when its first-pass samples spread too far.
+   xaos_add_test_binary(adaptive_${suffix} ${prec} adaptive_test.cpp)
+   add_test(NAME adaptive_${suffix} COMMAND adaptive_${suffix})
+
    # --- the history of z a user formula reaches back into -------------------
    # p1 is the previous z, p9999 the one nine thousand back. Kept in a ring
    # now rather than shifted along, so the ring is compared with the shift it
@@ -346,6 +353,21 @@ if(TARGET XaoS)
    # and a build machine or a CI runner has none.
    if(UNIX AND NOT APPLE)
       set_tests_properties(position_roundtrip PROPERTIES
+                           ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+   endif()
+
+   # Adaptive antialiasing through the binary: a render with -adaptiveaa has
+   # to come out the same with one thread and with several, differ from the
+   # plain 2x2 it starts from, and a sample count it does not take has to be
+   # refused rather than quietly replaced.
+   add_test(NAME adaptive_render
+            COMMAND ${CMAKE_COMMAND}
+                    -DXAOS=$<TARGET_FILE:XaoS>
+                    -DPOSITION=${CMAKE_CURRENT_SOURCE_DIR}/positions/frequency.xpf
+                    -DWORK=${CMAKE_CURRENT_BINARY_DIR}/adaptive
+                    -P ${CMAKE_CURRENT_SOURCE_DIR}/adaptive_render.cmake)
+   if(UNIX AND NOT APPLE)
+      set_tests_properties(adaptive_render PROPERTIES
                            ENVIRONMENT QT_QPA_PLATFORM=offscreen)
    endif()
 endif()

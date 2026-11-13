@@ -605,8 +605,8 @@ int uih_renderanimation(struct uih_context *gc, const char *basename,
                         const char *extension,
                         const xio_constpath animation, int width, int height,
                         float pixelwidth, float pixelheight, int frametime,
-                        int type, int antialiasing, int slowmode,
-                        int letterspersec, const char *catalog);
+                        int type, int antialiasing, int adaptive,
+                        int slowmode, int letterspersec, const char *catalog);
 
 void uih_initmessages(uih_context *c);
 void uih_destroymessages(uih_context *c);

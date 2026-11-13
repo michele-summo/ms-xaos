@@ -2,7 +2,7 @@
 
 A fork of [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Everything the
 original does, it still does; this describes what has been added or changed,
-and why. Version 2.16.
+and why. Version 2.17.
 
 ## Two binaries
 
@@ -2121,6 +2121,58 @@ averages the sample colours as stored, which darkens edges because the stored
 values are not proportional to light. This converts to linear light, averages
 there, and converts back, so an edge keeps the brightness of what it is
 between.
+
+## Adaptive antialiasing
+
+Render and Render Image have three more choices under Antialiasing:, besides
+No and Yes: **Adaptive, up to 16 samples**, **up to 64** and **up to 256**.
+With `-render`, `-adaptiveaa 16`, `64` or `256` does the same.
+
+Ordinary antialiasing takes the same number of samples in every pixel, and
+memory decides how many: 4×4 only while the enlarged image stays under 15 MB,
+which is about 350×350 pixels, so 2×2 at the size of a screen. At 2×2,
+highlights and filaments stay grainy, while the smooth parts of the picture
+would look the same with a single sample.
+
+Adaptive antialiasing starts from that 2×2 pass, at any size, and looks at it.
+A pixel is busy when, among its four samples and the nearest of its
+neighbours', a channel spreads over more than 8 codes. Busy pixels are
+computed again point by point, through the same function the engine draws a
+pixel with, in rounds of 16, 64 and 256 samples. Each round puts one sample in
+every equal block of the pixel's square and keeps those of the round before,
+so stopping after any round leaves the pixel evenly sampled. A pixel stops
+early when another round could not move its colour by a code; the others go on
+to the samples asked for. The samples are averaged in linear light when
+`-linearaa`, or the menu entry above, is on. The other pixels keep their 2×2.
+
+Memory does not grow with the samples, so there is no size at which it gives
+up, and the same position gives the same picture, to the bit, with any number
+of threads: where a sample falls is worked out from the pixel, not drawn at
+random. The render says how many pixels it took up.
+
+It works on the fractal alone. With another filter or the fast rotation on,
+the render stops with a message rather than drawing something else: those
+change the picture after the point a sample is computed at. It needs a
+truecolor image.
+
+What it costs depends on how much of the picture is busy. A position with a
+user formula, rendered at 960×540 on one core, with 37% of its pixels busy:
+
+| Antialiasing | Time | Distance from 64 samples everywhere |
+| --- | --- | --- |
+| Yes (2×2) | 53 s | 0.027 |
+| 16 samples everywhere | 201 s | 0.016 |
+| Adaptive, up to 16 samples | 165 s | 0.016 |
+| Adaptive, up to 64 samples | 320 s | 0.011 |
+| 64 samples everywhere | 700 s | — |
+
+On a picture busy almost everywhere the saving is gone. Another position, at
+1920×1080 with 74% of its pixels busy, took 4 min 24 s with Yes, 21 min 44 s
+adaptive up to 16 samples and 60 min 41 s up to 64, against 17 min 43 s for 16
+samples everywhere. The adaptive pass works pixel by pixel, without the zoom
+engine's shortcuts (symmetry, the guessing of solid areas), so when most of the
+picture is busy it costs more than sampling everywhere; it still comes out
+closer to the reference.
 
 ## Languages
 

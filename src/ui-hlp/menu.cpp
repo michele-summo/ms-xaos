@@ -51,6 +51,16 @@ static const char *const imgformats[] = {
 static const char *const yesno[] = {QT_TRANSLATE_NOOP("Dialog", "No"),
                                     QT_TRANSLATE_NOOP("Dialog", "Yes"), NULL};
 
+/* The antialiasing of the render dialogs. No and Yes come first and keep the
+ * numbers they had when the choice was yesno, so a render recorded then asks
+ * for the same thing now; aasamples gives the samples of the adaptive ones. */
+static const char *const aachoices[] = {
+    QT_TRANSLATE_NOOP("Dialog", "No"), QT_TRANSLATE_NOOP("Dialog", "Yes"),
+    QT_TRANSLATE_NOOP("Dialog", "Adaptive, up to 16 samples"),
+    QT_TRANSLATE_NOOP("Dialog", "Adaptive, up to 64 samples"),
+    QT_TRANSLATE_NOOP("Dialog", "Adaptive, up to 256 samples"), NULL};
+static const int aasamples[] = {0, 0, 16, 64, 256};
+
 const static char *const lineposs[] = {QT_TRANSLATE_NOOP("Dialog", "screen"),
                                        QT_TRANSLATE_NOOP("Dialog", "scaled"),
                                        QT_TRANSLATE_NOOP("Dialog", "fractal"),
@@ -178,7 +188,7 @@ void uih_registermenudialogs_i18n(void)
     DIALOGFLOAT_I(TR("Dialog", "Pixel height (cm):"), 0.025);
     DIALOGFLOAT_I(TR("Dialog", "Framerate:"), 30);
     DIALOGCHOICE_I(TR("Dialog", "Image type:"), imgtypes, 0);
-    DIALOGCHOICE_I(TR("Dialog", "Antialiasing:"), yesno, 0);
+    DIALOGCHOICE_I(TR("Dialog", "Antialiasing:"), aachoices, 0);
     DIALOGCHOICE_I(TR("Dialog", "Always recalculate:"), yesno, 0);
     DIALOGCHOICE_I(TR("Dialog", "File format:"), imgformats, 0);
     NULL_I();
@@ -190,7 +200,7 @@ void uih_registermenudialogs_i18n(void)
     DIALOGFLOAT_I(TR("Dialog", "Pixel width (cm):"), 0.025);
     DIALOGFLOAT_I(TR("Dialog", "Pixel height (cm):"), 0.025);
     DIALOGCHOICE_I(TR("Dialog", "Image type:"), imgtypes, 0);
-    DIALOGCHOICE_I(TR("Dialog", "Antialiasing:"), yesno, 0);
+    DIALOGCHOICE_I(TR("Dialog", "Antialiasing:"), aachoices, 0);
     DIALOGCHOICE_I(TR("Dialog", "File format:"), imgformats, 0);
     NULL_I();
 
@@ -774,7 +784,8 @@ static void uih_render(struct uih_context *c, dialogparam *d)
         #else
                                 d[7].dint ? C256 : TRUECOLOR,
         #endif
-                                d[8].dint, d[9].dint, c->letterspersec, NULL);
+                                d[8].dint, aasamples[d[8].dint], d[9].dint,
+                                c->letterspersec, NULL);
         free(base_name);
     }
 }
@@ -826,7 +837,8 @@ static void uih_renderimg(struct uih_context *c, dialogparam *d)
     #else
                             d[5].dint ? C256 : TRUECOLOR,
     #endif
-                            d[6].dint, 0, c->letterspersec, NULL);
+                            d[6].dint, aasamples[d[6].dint], 0,
+                            c->letterspersec, NULL);
 
     remove(".xaos_temp.xpf");
 }
