@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Tradução do [guia em inglês](ms-xaos-guide.md) da versão 3.1. Onde
+> Tradução do [guia em inglês](ms-xaos-guide.md) da versão 3.2. Onde
 > diferirem, a referência é o original em inglês.
 
 Um fork do [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tudo o que o
@@ -1763,26 +1763,42 @@ como espelho da outra.
 ### Contornos
 
 **Fractal → Coloração interior → Contornos**, e o mesmo em Coloração exterior,
-desenha desse lado só as linhas onde as suas cores mudam de repente, e nada
-entre elas. O diálogo pergunta a espessura, em píxeis, também em frações de
-píxel; em `0`, onde começa, o lado é colorido por inteiro. Os dois lados são
-separados: contornos no exterior à volta de um conjunto colorido por dentro, o
-contrário, ou contornos em ambos.
+desenha desse lado só as linhas onde as suas cores mudam, e nada entre elas. O
+diálogo pergunta a espessura, em píxeis, também em frações de píxel; em `0`,
+onde começa, o lado é colorido por inteiro. Os dois lados são separados:
+contornos no exterior à volta de um conjunto colorido por dentro, o contrário,
+ou contornos em ambos.
 
-Que linhas há depende do modo de coloração. `iter` dá os contornos das
-iterações e `binary decomposition` também os raios externos; uma armadilha
-orbital dá o contorno da sua forma, e uma pavimentação os seus ladrilhos. Os
-modos suaves do exterior dão os contornos das iterações que suavizam. Um
-gradiente não é um contorno, por mais acentuado que seja, por isso um modo
-interior que só sombreia, como `zmag`, deixa a linha à volta do conjunto. Uma
-linha tem a cor do mais luminoso dos seus dois lados; onde só um lado tem
+Que linhas há depende das cores e de mais nada: olha-se em que ponto da paleta
+está a cor, depois da velocidade da coloração e da função, seja o que for que o
+modo use para a calcular. `iter` dá os contornos das iterações porque aí mudam
+as suas cores, `binary decomposition` também os raios externos, uma
+pavimentação os seus ladrilhos; onde a cor varia aos poucos, como em `smooth`
+ou `zmag`, há uma linha a cada troço da paleta, como as curvas de nível de um
+mapa. A linha à volta do conjunto está sempre lá. Onde a cor muda de repente
+uma linha tem a do mais luminoso dos seus dois lados; onde só um lado tem
 contornos, a linha à volta do conjunto é desenhada só desse lado e tem metade
 da espessura.
 
+**Insensibilidade à variação da paleta** é quanto a cor avança na paleta de uma
+linha à seguinte. `1`, onde começa, é o que vale uma iteração de `iter` com uma
+velocidade da coloração de um; mais deixa de fora as variações menores, menos
+fá-las surgir, e em `0` qualquer variação é um contorno e a imagem está
+inteira. Conta a paleta, por isso uma mais lenta tem menos linhas: com uma
+velocidade da coloração de `0.5`, `iter` conserva uma iteração em cada duas,
+como em `2`. Onde a cor percorre esse troço em menos do que a largura de uma
+linha, as linhas fecham-se e a imagem fica cheia, com as cores que tem sem
+contornos: alguns modos avançam centenas de cores e pedem um número maior. O
+que se mede é o ponto da paleta e não a cor, por isso uma linha continua também
+onde as cores dos seus dois lados são iguais por acaso. A cor verdadeira e a
+imagem de uma armadilha orbital não são lidas da paleta e reconhecem-se pelas
+suas cores, onde mudam de repente, seja qual for a definição.
+
 A espessura é em píxeis da imagem terminada, a mesma em qualquer ampliação e
 com qualquer antialiasing ou sem ele: o antialiasing só suaviza as linhas.
-Durante um zoom, os pontos que ele conserva têm as linhas do tamanho a que
-foram calculados, e quando a vista para são todos desenhados de novo.
+Durante um zoom as linhas crescem e encolhem com a imagem, são desenhadas de
+novo quando chegam ao dobro ou a dois terços da espessura, e mais uma vez
+quando a vista para.
 
 Entre as linhas não há nada: veem-se as camadas de baixo, ou o fundo, ou, com
 **Vista → Camadas → Transparente**, o xadrez, e a imagem guardada é
@@ -1791,8 +1807,9 @@ tem os seus. Cada ponto é comparado com os que o rodeiam, por isso uma imagem
 com contornos demora várias vezes mais.
 
 Uma posição guarda-os como `(outedge 2.5)` e `(inedge 1)`, só quando não são
-zero. Tomam o lugar dos dois filtros de contornos, que trabalhavam sobre a
-imagem terminada; os outros filtros desse tipo, 3D, campo de estrelas,
+zero, e a insensibilidade como `(outedgeleast 4)` e `(inedgeleast 0.25)`, só
+quando não é um. Tomam o lugar dos dois filtros de contornos, que trabalhavam
+sobre a imagem terminada; os outros filtros desse tipo, 3D, campo de estrelas,
 estereograma, entrelaçamento, desfoque de movimento e relevo, também já não
 existem. Um ficheiro que usa um deles continua a abrir e é desenhado sem ele, e
 um que usa um filtro de contornos é desenhado com contornos de um píxel dos
@@ -1857,6 +1874,12 @@ selecionada: a sua coloração, a sua paleta, a sua armadilha. A marca mostra e
 oculta uma camada, um duplo clique muda-lhe o nome, e cada alteração é um passo
 do histórico de anulação.
 
+As teclas do programa funcionam também no painel, sobre a camada selecionada:
+`P` para outra paleta, `+` e `-` para a deslocar em um, e as outras que os
+menus mostram. Ao painel fica só o que serve à parte em que se está:
+algarismos, `+` e `-` num número, as setas para cima e para baixo numa lista,
+um nome enquanto se escreve.
+
 **Adicionar** cria uma camada que partilha o cálculo: outra coloração das
 mesmas órbitas, calculadas uma só vez seja qual for o número destas camadas.
 Mudar a fórmula, as iterações ou o raio de fuga muda-as todas. **Adicionar
@@ -1867,13 +1890,20 @@ olham para o mesmo sítio; por isso, enquanto alguma for independente, escolher
 uma fórmula mantém a vista em vez de ir para a própria da fórmula.
 
 Cada camada tem uma opacidade e uma fusão: normal, multiplicar, divisão,
-sobrepor, somar, diferença, clarear, escurecer, subtrair, luz direta, luz suave
-e luz pontual. Fundem-se os valores das cores tal como são, como nos editores
-de imagem; subtrair está centrada no cinzento, pelo que duas cores iguais dão
-um cinzento médio e não preto. As duas últimas, que deslocam a paleta, são
-descritas mais abaixo. Por baixo da camada mais baixa está a cor de fundo ou,
-com **Transparente**, nada: o ecrã mostra aí um xadrez, e as imagens PNG e WebP
-mantêm a transparência.
+sobrepor, somar, diferença, clarear, escurecer, subtrair, luz direta, luz
+suave, luz pontual, subexposição de cor, sobre-exposição de cor, exclusão,
+matiz, saturação, cor e luminosidade. Fundem-se os valores das cores tal como
+são, como nos editores de imagem; subtrair está centrada no cinzento, pelo que
+duas cores iguais dão um cinzento médio e não preto. Por baixo da camada mais
+baixa está a cor de fundo ou, com **Transparente**, nada: o ecrã mostra aí um
+xadrez, e as imagens PNG e WebP mantêm a transparência.
+
+As quatro a partir de matiz decompõem as cores: cada uma tira da camada aquilo
+que lhe dá o nome, e o resto do que está por baixo. Assim **cor** dá à imagem
+de baixo a matiz e a saturação da camada e deixa como estão as suas luzes e
+sombras, e **luminosidade** faz o contrário; um cinzento não tem matiz para
+dar, e deixa cinzento aquilo que cobre. As duas que deslocam a paleta, últimas
+da lista, são descritas mais abaixo.
 
 ### Deslocar a paleta de uma camada
 

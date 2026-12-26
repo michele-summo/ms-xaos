@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Traduzione della [guida in inglese](ms-xaos-guide.md) della versione 3.1.
+> Traduzione della [guida in inglese](ms-xaos-guide.md) della versione 3.2.
 > Dove le due differiscono, fa fede l'originale inglese.
 
 Un fork di [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tutto ciò che fa
@@ -1810,26 +1810,43 @@ disegnarne una metà come specchio dell'altra.
 ### Bordi
 
 **Frattale → Colorazione interna → Bordi**, e lo stesso sotto Colorazione
-esterna, disegna di quel lato solo le linee dove i colori cambiano di colpo, e
-nulla in mezzo. La finestra chiede quanto sono spesse, in pixel, anche in
-frazioni di pixel; a `0`, dove parte, il lato è colorato per intero. I due lati
-sono separati: bordi all'esterno attorno a un insieme colorato all'interno, il
+esterna, disegna di quel lato solo le linee dove i colori cambiano, e nulla in
+mezzo. La finestra chiede quanto sono spesse, in pixel, anche in frazioni di
+pixel; a `0`, dove parte, il lato è colorato per intero. I due lati sono
+separati: bordi all'esterno attorno a un insieme colorato all'interno, il
 contrario, oppure bordi su entrambi.
 
-Quali linee ci sono lo decide la modalità di colorazione. `iter` dà i bordi
-delle iterazioni e `binary decomposition` anche i raggi esterni; una trappola
-orbitale dà il contorno della sua forma, e una tassellazione le sue tessere. Le
-modalità sfumate all'esterno danno i bordi delle iterazioni che sfumano. Una
-sfumatura non è un bordo, per quanto ripida, quindi una modalità interna che si
-limita a sfumare, come `zmag`, lascia la linea attorno all'insieme. Una linea
-ha il colore del più luminoso dei suoi due lati; dove solo un lato ha i bordi,
-la linea attorno all'insieme è disegnata su quel lato soltanto, ed è spessa la
-metà.
+Quali linee ci sono lo decidono i colori e nient'altro: si guarda a che punto
+della tavolozza è il colore, dopo la velocità della colorazione e la funzione,
+da qualunque cosa la modalità lo ricavi. `iter` dà i bordi delle iterazioni
+perché lì cambiano i suoi colori, `binary decomposition` anche i raggi esterni,
+una tassellazione le sue tessere; dove il colore varia per gradi, come in
+`smooth` o `zmag`, c'è una linea a ogni tratto di tavolozza, come le curve di
+livello di una mappa. La linea attorno all'insieme c'è sempre. Dove il colore
+cambia di colpo una linea ha quello del più luminoso dei suoi due lati; dove
+solo un lato ha i bordi, la linea attorno all'insieme è disegnata su quel lato
+soltanto, ed è spessa la metà.
+
+**Insensibilità alla variazione di tavolozza** è di quanto il colore avanza
+sulla tavolozza da una linea alla successiva. `1`, dove parte, è quanto vale
+un'iterazione di `iter` con velocità della colorazione uno; di più tralascia le
+variazioni minori, di meno le fa emergere, e a `0` qualunque variazione è un
+bordo e l'immagine è intera. Conta la tavolozza, quindi se scorre più lenta le
+linee sono meno: con velocità della colorazione `0.5`, `iter` tiene
+un'iterazione sì e una no, come fa a `2`. Dove il colore percorre quel tratto
+in meno della larghezza di una linea, le linee si chiudono e l'immagine è
+piena, con i colori che ha senza bordi: alcune modalità avanzano di centinaia
+di colori e vogliono un numero più grande. Si misura il punto della tavolozza e
+non il colore, quindi una linea continua anche dove i colori ai suoi lati sono
+per caso uguali. Il colore reale e l'immagine di una trappola orbitale non sono
+letti dalla tavolozza e si riconoscono dai colori, dove cambiano di colpo,
+qualunque sia l'impostazione.
 
 Lo spessore è in pixel dell'immagine finita, lo stesso a ogni ingrandimento e
 con qualunque antialiasing o senza: l'antialiasing rende solo più morbide le
-linee. Durante uno zoom i punti che si conservano hanno le linee della scala a
-cui sono stati calcolati, e quando la vista si ferma sono ridisegnati tutti.
+linee. Durante uno zoom le linee crescono e calano con l'immagine, sono
+ridisegnate quando arrivano al doppio o a due terzi dello spessore, e ancora
+una volta quando la vista si ferma.
 
 Fra le linee non c'è nulla: si vedono i livelli sotto, o lo sfondo, oppure, con
 **Vista → Livelli → Trasparente**, la scacchiera, e lì l'immagine salvata è
@@ -1838,12 +1855,13 @@ suoi. Ogni punto è confrontato con quelli attorno, quindi un'immagine con i
 bordi richiede un tempo diverse volte più lungo.
 
 Una posizione li salva come `(outedge 2.5)` e `(inedge 1)`, solo quando non
-sono a zero. Prendono il posto dei due filtri dei bordi, che lavoravano
-sull'immagine finita; anche gli altri filtri di quel tipo, 3D, campo stellare,
-stereogramma, interlacciamento, sfocatura da movimento e rilievo, non ci sono
-più. Un file che usa uno di questi si apre ancora ed è disegnato senza, e uno
-che usa un filtro dei bordi è disegnato con bordi di un pixel su entrambi i
-lati.
+sono a zero, e l'insensibilità come `(outedgeleast 4)` e `(inedgeleast 0.25)`,
+solo quando non è uno. Prendono il posto dei due filtri dei bordi, che
+lavoravano sull'immagine finita; anche gli altri filtri di quel tipo, 3D, campo
+stellare, stereogramma, interlacciamento, sfocatura da movimento e rilievo, non
+ci sono più. Un file che usa uno di questi si apre ancora ed è disegnato senza,
+e uno che usa un filtro dei bordi è disegnato con bordi di un pixel su entrambi
+i lati.
 
 ## Trappole orbitali
 
@@ -1905,6 +1923,12 @@ quello su cui agisce ogni menu: la sua colorazione, la sua tavolozza, la sua
 trappola. La spunta mostra e nasconde un livello, un doppio clic lo rinomina, e
 ogni modifica è un passo della cronologia di annullamento.
 
+I tasti del programma funzionano anche nel pannello, sul livello selezionato:
+`P` per un'altra tavolozza, `+` e `-` per spostarla di uno, e gli altri che i
+menu mostrano. Resta al pannello solo ciò che serve alla parte su cui ci si
+trova: cifre, `+` e `-` in un numero, le frecce su e giù in un elenco, un nome
+mentre lo si scrive.
+
 **Aggiungi** crea un livello che condivide il calcolo: un'altra colorazione
 delle stesse orbite, calcolate una volta sola qualunque sia il numero di questi
 livelli. Cambiare la formula, le iterazioni o la soglia di fuga li cambia
@@ -1917,12 +1941,19 @@ a quella propria della formula.
 
 Ogni livello ha un'opacità e una fusione: normale, moltiplica, scolora,
 sovrapponi, somma, differenza, schiarisci, scurisci, sottrai, luce pesante,
-luce tenue e luce puntiforme. Si fondono sui valori dei colori così come sono,
-come nei programmi di grafica; sottrai è centrata sul grigio, quindi due colori
-uguali danno un grigio medio e non il nero. Le ultime due, che spostano la
-tavolozza, sono descritte più sotto. Sotto il livello più basso c'è il colore
-di sfondo, oppure nulla con **Trasparente**: lo schermo lì mostra la
-scacchiera, e le immagini PNG e WebP conservano la trasparenza.
+luce tenue, luce puntiforme, colore scherma, colore brucia, esclusione,
+tonalità, saturazione, colore e luminosità. Si fondono sui valori dei colori
+così come sono, come nei programmi di grafica; sottrai è centrata sul grigio,
+quindi due colori uguali danno un grigio medio e non il nero. Sotto il livello
+più basso c'è il colore di sfondo, oppure nulla con **Trasparente**: lo schermo
+lì mostra la scacchiera, e le immagini PNG e WebP conservano la trasparenza.
+
+Le quattro da tonalità in poi scompongono i colori: ciascuna prende dal livello
+ciò di cui porta il nome, e il resto da quello che c'è sotto. Così **colore**
+dà all'immagine sottostante la tonalità e la saturazione del livello e ne
+lascia intatte luci e ombre, e **luminosità** fa il contrario; un grigio non ha
+una tonalità da dare, e lascia grigio ciò su cui è steso. Le due che spostano
+la tavolozza, ultime dell'elenco, sono descritte più sotto.
 
 ### Spostare la tavolozza di un livello
 

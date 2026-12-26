@@ -614,6 +614,7 @@ void MainWindow::showLayers(bool shown)
                 menuActivate(item, d);
             },
             [this](const char *name) { showDialog(name); }, this);
+        sharesKeys(layerPanel);
         QSettings settings;
         if (!layerPanel->restoreGeometry(
                 settings.value("LayerPanel/geometry").toByteArray())) {
@@ -638,6 +639,7 @@ void MainWindow::showJulia(bool shown)
     if (shown && juliaWindow == nullptr) {
         juliaWindow =
             new JuliaWindow(uih, [this]() { uih_disablejulia(uih); }, this);
+        sharesKeys(juliaWindow);
         QSettings settings;
         if (!juliaWindow->restoreGeometry(
                 settings.value("JuliaWindow/geometry").toByteArray())) {
@@ -1901,6 +1903,43 @@ void MainWindow::showStatus(const char *text)
 #endif
 }
 
+void MainWindow::sharesKeys(QWidget *window)
+{
+    window->installEventFilter(this);
+    for (QWidget *part : window->findChildren<QWidget *>())
+        part->installEventFilter(this);
+}
+
+/* Whether a key pressed in a window that shares them is the picture's. A name
+ * being typed never gets here: its editor comes and goes, and takes its keys
+ * itself. */
+static bool forThePicture(QObject *part, const QKeyEvent *key)
+{
+    /* with these held it is a shortcut of the menus, and has its own way */
+    if (key->modifiers() &
+        (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier))
+        return false;
+    const bool number = qobject_cast<QAbstractSpinBox *>(part) != nullptr;
+    const bool slides = qobject_cast<QAbstractSlider *>(part) != nullptr;
+    const bool chooses = qobject_cast<QAbstractItemView *>(part) != nullptr ||
+                         qobject_cast<QComboBox *>(part) != nullptr;
+    switch (key->key()) {
+        case Qt::Key_Left:
+        case Qt::Key_Right:
+            return !number && !slides;
+        case Qt::Key_Up:
+        case Qt::Key_Down:
+            return !number && !slides && !chooses;
+        default:
+            break;
+    }
+    /* a space ticks and presses what it is on */
+    const QString text = key->text();
+    if (text.isEmpty() || !text[0].isPrint() || text[0].isSpace())
+        return false;
+    return !number || !(text[0].isDigit() || QString("+-.,").contains(text[0]));
+}
+
 /* Keys typed at the progress window belong to the fractal: it is a
  * read-out of a calculation, and the keys one reaches for while a
  * calculation is running are the ones that steer or stop it. Passing them
@@ -1915,6 +1954,16 @@ bool MainWindow::eventFilter(QObject *object, QEvent *event)
         }
         if (event->type() == QEvent::KeyRelease) {
             keyReleaseEvent(static_cast<QKeyEvent *>(event));
+            return true;
+        }
+    } else if (event->type() == QEvent::KeyPress ||
+               event->type() == QEvent::KeyRelease) {
+        QKeyEvent *key = static_cast<QKeyEvent *>(event);
+        if (forThePicture(object, key)) {
+            if (event->type() == QEvent::KeyPress)
+                keyPressEvent(key);
+            else
+                keyReleaseEvent(key);
             return true;
         }
     }

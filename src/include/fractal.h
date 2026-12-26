@@ -337,10 +337,17 @@ struct fractal_context {
      * was; the modes that do not repeat never read it. */
     int incolorperiodicfun;
     /* How thick the edges of each side's colouring are drawn, in pixels of
-     * the finished picture, with nothing between them: whatever the mode, the
-     * lines are where its colours change at once. Nought, where they start,
-     * and the side is coloured whole. */
+     * the finished picture, with nothing between them. Nought, where they
+     * start, and the side is coloured whole. And how many entries of the
+     * palette the colour goes on by from one edge to the next, whatever the
+     * mode, its speed and its function make them of: one, where it starts, is
+     * an iteration of iter. */
     number_t inedge, outedge;
+    number_t inedgeleast, outedgeleast;
+    /* While a zoom runs, the size of a pixel the edges are as thick for: that
+     * of the points it keeps, for the new ones among them to have the same.
+     * Nought is that of the picture. Never saved. */
+    number_t edgepixel;
     /* The decompositions' settings, a side at a time: binary decomposition
      * and color decomposition outside, sign(imag), Decomposition-like and
      * fbm + decomposition inside.

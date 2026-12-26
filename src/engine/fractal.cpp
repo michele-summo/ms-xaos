@@ -510,6 +510,7 @@ fractal_context *make_fractalc(const int formula, float wi, float he)
     new_ctxt->incolorspeed = 1.0f;
     new_ctxt->incolorshift = 0;
     new_ctxt->incolorfrequency = 1;
+    new_ctxt->inedgeleast = new_ctxt->outedgeleast = 1;
     new_ctxt->incolorperiodicfun = 0;
     /* The decompositions' cut at nought, as calloc leaves it, and their walk
      * along the palette at one, right, one: where they start. */

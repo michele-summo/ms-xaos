@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Traducción de la [guía en inglés](ms-xaos-guide.md) de la versión 3.1. Donde
+> Traducción de la [guía en inglés](ms-xaos-guide.md) de la versión 3.2. Donde
 > difieran, la referencia es el original en inglés.
 
 Un fork de [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Todo lo que hace
@@ -1805,27 +1805,42 @@ espejo de la otra.
 ### Bordes
 
 **Fractal → Coloreado interior → Bordes**, y lo mismo bajo Coloreado exterior,
-dibuja de ese lado solo las líneas donde sus colores cambian de golpe, y nada
-entre ellas. El diálogo pregunta su grosor, en píxeles, también en fracciones
-de píxel; en `0`, donde empieza, el lado se colorea entero. Los dos lados van
-por separado: bordes en el exterior alrededor de un conjunto coloreado por
-dentro, al revés, o bordes en ambos.
+dibuja de ese lado solo las líneas donde sus colores cambian, y nada entre
+ellas. El diálogo pregunta su grosor, en píxeles, también en fracciones de
+píxel; en `0`, donde empieza, el lado se colorea entero. Los dos lados van por
+separado: bordes en el exterior alrededor de un conjunto coloreado por dentro,
+al revés, o bordes en ambos.
 
-Qué líneas hay lo decide el modo de coloreado. `iter` da los bordes de las
-iteraciones y `binary decomposition` además los rayos externos; una trampa
-orbital da el contorno de su forma, y un teselado sus teselas. Los modos suaves
-del exterior dan los bordes de las iteraciones que suavizan. Un degradado no es
-un borde, por muy pronunciado que sea, así que un modo interior que solo
-sombrea, como `zmag`, deja la línea alrededor del conjunto. Una línea tiene el
-color del más luminoso de sus dos lados; donde solo un lado tiene bordes, la
-línea alrededor del conjunto se dibuja solo en ese lado y tiene la mitad de
-grosor.
+Qué líneas hay lo deciden los colores y nada más: se mira en qué punto de la
+paleta está el color, después de la velocidad del coloreado y de la función, lo
+calcule el modo a partir de lo que lo calcule. `iter` da los bordes de las
+iteraciones porque ahí cambian sus colores, `binary decomposition` además los
+rayos externos, un teselado sus teselas; donde el color varía poco a poco, como
+en `smooth` o `zmag`, hay una línea en cada tramo de la paleta, como las curvas
+de nivel de un mapa. La línea alrededor del conjunto está siempre. Donde el
+color cambia de golpe una línea tiene el del más luminoso de sus dos lados;
+donde solo un lado tiene bordes, la línea alrededor del conjunto se dibuja solo
+en ese lado y tiene la mitad de grosor.
+
+**Insensibilidad al cambio de paleta** es cuánto avanza el color por la paleta
+de una línea a la siguiente. `1`, donde empieza, es lo que vale una iteración
+de `iter` con una velocidad del coloreado de uno; más omite los cambios
+menores, menos los hace aparecer, y en `0` cualquier cambio es un borde y la
+imagen está entera. Cuenta la paleta, así que una más lenta tiene menos líneas:
+con una velocidad del coloreado de `0.5`, `iter` conserva una iteración de cada
+dos, como en `2`. Donde el color recorre ese tramo en menos del ancho de una
+línea, las líneas se cierran y la imagen queda llena, con los colores que tiene
+sin bordes: algunos modos avanzan cientos de colores y piden un número mayor.
+Lo que se mide es el punto de la paleta y no el color, así que una línea sigue
+también donde los colores de sus dos lados son iguales por casualidad. El color
+verdadero y la imagen de una trampa orbital no se leen de la paleta y se
+reconocen por sus colores, donde cambian de golpe, sea cual sea el ajuste.
 
 El grosor está en píxeles de la imagen terminada, el mismo en cualquier
 ampliación y con cualquier antialiasing o sin él: el antialiasing solo suaviza
-las líneas. Durante un zoom, los puntos que conserva tienen las líneas del
-tamaño al que se calcularon, y cuando la vista se detiene se dibujan todos de
-nuevo.
+las líneas. Durante un zoom las líneas crecen y menguan con la imagen, se
+dibujan de nuevo cuando llegan al doble o a dos tercios del grosor, y una vez
+más cuando la vista se detiene.
 
 Entre las líneas no hay nada: se ven las capas de debajo, o el fondo, o, con
 **Vista → Capas → Transparente**, el tablero de ajedrez, y la imagen guardada
@@ -1834,11 +1849,13 @@ tiene los suyos. Cada punto se compara con los que lo rodean, así que una
 imagen con bordes tarda varias veces más.
 
 Una posición los guarda como `(outedge 2.5)` y `(inedge 1)`, solo cuando no son
-cero. Ocupan el lugar de los dos filtros de bordes, que trabajaban sobre la
-imagen terminada; los demás filtros de ese tipo, 3D, campo de estrellas,
-estereograma, entrelazado, desenfoque de movimiento y relieve, tampoco están
-ya. Un archivo que usa uno de ellos sigue abriéndose y se dibuja sin él, y uno
-que usa un filtro de bordes se dibuja con bordes de un píxel en ambos lados.
+cero, y la insensibilidad como `(outedgeleast 4)` y `(inedgeleast 0.25)`, solo
+cuando no es uno. Ocupan el lugar de los dos filtros de bordes, que trabajaban
+sobre la imagen terminada; los demás filtros de ese tipo, 3D, campo de
+estrellas, estereograma, entrelazado, desenfoque de movimiento y relieve,
+tampoco están ya. Un archivo que usa uno de ellos sigue abriéndose y se dibuja
+sin él, y uno que usa un filtro de bordes se dibuja con bordes de un píxel en
+ambos lados.
 
 ## Trampas orbitales
 
@@ -1899,6 +1916,12 @@ la seleccionada: su coloreado, su paleta, su trampa. La marca muestra y oculta
 una capa, un doble clic le cambia el nombre, y cada cambio es un paso del
 historial de deshacer.
 
+Las teclas del programa funcionan también en el panel, sobre la capa
+seleccionada: `P` para otra paleta, `+` y `-` para desplazarla en uno, y las
+demás que muestran los menús. Al panel le queda solo lo que necesita la parte
+en la que se está: cifras, `+` y `-` en un número, las flechas arriba y abajo
+en una lista, un nombre mientras se escribe.
+
 **Añadir** crea una capa que comparte el cálculo: otro coloreado de las mismas
 órbitas, que se calculan una sola vez sea cual sea el número de estas capas.
 Cambiar la fórmula, las iteraciones o el radio de escape las cambia todas.
@@ -1911,12 +1934,19 @@ de la fórmula.
 
 Cada capa tiene una opacidad y una fusión: normal, multiplicar, trama,
 superponer, sumar, diferencia, aclarar, oscurecer, restar, luz fuerte, luz
-suave y luz focal. Se funden los valores de los colores tal como son, igual que
-en los editores de imágenes; restar está centrada en el gris, de modo que dos
-colores iguales dan un gris medio y no negro. Las dos últimas, que desplazan la
-paleta, se describen más abajo. Debajo de la capa más baja está el color de
-fondo o, con **Transparente**, nada: la pantalla muestra allí un damero, y las
-imágenes PNG y WebP conservan la transparencia.
+suave, luz focal, sobreexponer color, subexponer color, exclusión, tono,
+saturación, color y luminosidad. Se funden los valores de los colores tal como
+son, igual que en los editores de imágenes; restar está centrada en el gris, de
+modo que dos colores iguales dan un gris medio y no negro. Debajo de la capa
+más baja está el color de fondo o, con **Transparente**, nada: la pantalla
+muestra allí un damero, y las imágenes PNG y WebP conservan la transparencia.
+
+Las cuatro a partir de tono descomponen los colores: cada una toma de la capa
+aquello que le da nombre, y el resto de lo que hay debajo. Así **color** da a
+la imagen de debajo el tono y la saturación de la capa y deja como están sus
+luces y sombras, y **luminosidad** hace lo contrario; un gris no tiene tono que
+dar, y deja gris aquello sobre lo que está. Las dos que desplazan la paleta,
+últimas de la lista, se describen más abajo.
 
 ### Desplazar la paleta de una capa
 

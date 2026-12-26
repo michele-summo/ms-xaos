@@ -63,6 +63,9 @@ class MainWindow : public QMainWindow
     void keyPressEvent(QKeyEvent *event);
     void keyReleaseEvent(QKeyEvent *event);
     bool eventFilter(QObject *object, QEvent *event) override;
+    /* The keys pressed in a window beside the picture are the picture's, but
+     * for those the part of it they are pressed in has a use for. */
+    void sharesKeys(QWidget *window);
     void resizeEvent(QResizeEvent *event);
 #ifndef Q_OS_MACOS
     void mouseMoveEvent(QMouseEvent *event);

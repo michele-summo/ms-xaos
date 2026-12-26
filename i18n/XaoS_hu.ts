@@ -159,7 +159,7 @@
     </message>
     <message>
         <location filename="../src/ui-hlp/menu.cpp" line="233"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="765"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="768"/>
         <source>Color:</source>
         <translation>Szín:</translation>
     </message>
@@ -690,7 +690,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="754"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="751"/>
+        <source>Insensitivity to palette change (1 = one iteration):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="757"/>
         <source>Algorithm number:</source>
         <translation>Algoritmus száma:</translation>
     </message>
@@ -699,7 +704,7 @@
         <location filename="../src/ui-hlp/menu.cpp" line="378"/>
         <location filename="../src/ui-hlp/menu.cpp" line="390"/>
         <location filename="../src/ui-hlp/menu.cpp" line="399"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="755"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="758"/>
         <source>Seed:</source>
         <translation>Mag:</translation>
     </message>
@@ -817,11 +822,46 @@
     </message>
     <message>
         <location filename="../src/engine/layers.cpp" line="47"/>
-        <source>shift-palette-up</source>
+        <source>color-dodge</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/engine/layers.cpp" line="48"/>
+        <source>color-burn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="49"/>
+        <source>exclusion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="50"/>
+        <source>hue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="51"/>
+        <source>saturation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="52"/>
+        <source>color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="53"/>
+        <source>luminosity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="54"/>
+        <source>shift-palette-up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="55"/>
         <source>shift-palette-down</source>
         <translation type="unfinished"></translation>
     </message>
@@ -909,7 +949,7 @@
     </message>
     <message>
         <location filename="../src/ui-hlp/menu.cpp" line="489"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="756"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="759"/>
         <source>Shift:</source>
         <translation>Eltolás:</translation>
     </message>
@@ -919,61 +959,61 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="760"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="763"/>
         <source>Visualiser:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="770"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="773"/>
         <source>Palette:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="774"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="777"/>
         <source>Load Palette Config</source>
         <translation>Palettakonfiguráció betöltése</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="778"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="781"/>
         <source>Save Palette Config</source>
         <translation>Palettakonfiguráció mentése</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="782"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="785"/>
         <source>Frames per second:</source>
         <translation>Másodpercenkénti képkockaszám:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="787"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="790"/>
         <source>Formula</source>
         <translation>Képlet</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="791"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="794"/>
         <source>Initialization:</source>
         <translation>Alapérték:</translation>
     </message>
     <message>
         <location filename="../src/ui/customdialog.cpp" line="286"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1475"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1480"/>
         <source>Algorithm</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/customdialog.cpp" line="288"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1477"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1482"/>
         <source>Seed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/customdialog.cpp" line="290"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1479"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1484"/>
         <source>Shift</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/ui/customdialog.cpp" line="411"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1706"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1711"/>
         <source>Formula reference...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1018,19 +1058,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="1612"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1613"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1617"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1618"/>
         <source>Older formula (Up)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="1618"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1619"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1623"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1624"/>
         <source>Newer formula (Down)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="1689"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1694"/>
         <source>History...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1476,95 +1516,95 @@
 <context>
     <name>Error</name>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="847"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="850"/>
         <source>No file selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="853"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="923"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="856"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="926"/>
         <source>renderanim: Width parameter must be positive integer in the range 0..4096</source>
         <translation>renderanim: A szélességnek 0..4096 közötti pozitív egésznek kell lennie</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="860"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="930"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="863"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="933"/>
         <source>renderanim: Height parameter must be positive integer in the range 0..4096</source>
         <translation>renderanim: A magasságnak 0..4096 közötti pozitív egésznek kell lennie</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="866"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="936"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="869"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="939"/>
         <source>renderanim: Invalid real width and height dimensions</source>
         <translation>renderanim: Érvénytelen szélesség vagy magasság</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="871"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="874"/>
         <source>renderanim: invalid framerate</source>
         <translation>renderanim: hibás képkocka-ráta</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="876"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="942"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="879"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="945"/>
         <source>renderanim: antialiasing not supported in 256 color mode</source>
         <translation>renderanim: az élsimítás 256 színű módban nem támogatott</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="913"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="916"/>
         <source>Could not render the image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="993"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="1006"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="996"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1009"/>
         <source>animateview: Invalid viewpoint</source>
         <translation>animateview: Érvénytelen nézőpont</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1019"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1022"/>
         <source>Invalid viewpoint</source>
         <translation>Érvénytelen nézőpont</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1423"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="1452"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1426"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1455"/>
         <source>Unknown palette type</source>
         <translation>Ismeretlen paletta típus</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2053"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2102"/>
         <source>Corrupted palette file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2067"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2116"/>
         <source>RGB out of range. Failed to load palette.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2083"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2132"/>
         <source>Failed to open palette configuration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2112"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2161"/>
         <source>Failed to save palette configuration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2206"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2221"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2255"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2270"/>
         <source>Initialization of color cycling failed.</source>
         <translation>A színforgatás nem inicializálható.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2208"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2223"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2257"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2272"/>
         <source>Try to enable palette emulation filter</source>
         <translation>Próbáld bekapcsolni a paletta emulációs szűrőt</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2328"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2377"/>
         <source>Algorithm:%i seed:%i size:%i</source>
         <translation>Algoritmus:%i mag:%i méret:%i</translation>
     </message>
@@ -1838,7 +1878,7 @@
         <translation>A kép nem tölthető be</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="1720"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="1728"/>
         <source>The palette cannot be read here</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1876,18 +1916,18 @@
     </message>
     <message>
         <location filename="../src/ui/image_qt.cpp" line="323"/>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3494"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3521"/>
         <source>Cartesian grid not supported on zoom &gt; 100000x</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="1116"/>
+        <location filename="../src/ui-hlp/save.cpp" line="1122"/>
         <source>Recording is already enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="1121"/>
-        <location filename="../src/ui-hlp/save.cpp" line="1128"/>
+        <location filename="../src/ui-hlp/save.cpp" line="1127"/>
+        <location filename="../src/ui-hlp/save.cpp" line="1134"/>
         <source>File could not be opened or out of memory</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3285,336 +3325,336 @@
 <context>
     <name>Menu</name>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2384"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2433"/>
         <source>Root menu</source>
         <translation>Főmenü</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2385"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2434"/>
         <source>Animation root menu</source>
         <translation>Animáció főmenü</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2386"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2435"/>
         <source>Replay only commands</source>
         <translation>Csak visszajátszó parancsok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2389"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2438"/>
         <source>Line drawing functions</source>
         <translation>Vonalrajzoló függvények</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2390"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2439"/>
         <source>Line</source>
         <translation>Vonal</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2392"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2441"/>
         <source>Morph line</source>
         <translation>Átalakuló vonal</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2394"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2443"/>
         <source>Morph last line</source>
         <translation>Az utolsó vonal átalakítása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2396"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2445"/>
         <source>Set line key</source>
         <translation>Vonalkulcs beállítása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2398"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2447"/>
         <source>Clear line</source>
         <translation>Vonal törlése</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2400"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2449"/>
         <source>Clear all lines</source>
         <translation>Minden vonal törlése</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2402"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2451"/>
         <source>Animation functions</source>
         <translation>Animációs függvények</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2403"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2485"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2514"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2637"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2639"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2452"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2534"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2563"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2686"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2688"/>
         <source>View</source>
         <translation>Nézet</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2405"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2454"/>
         <source>Morph view</source>
         <translation>Átalakítás nézet</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2407"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2456"/>
         <source>Morph julia</source>
         <translation>Átalakítás Julia</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2409"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2458"/>
         <source>Move view</source>
         <translation>Mozgatás nézet</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2411"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2460"/>
         <source>Morph angle</source>
         <translation>Átalakítás szög</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2413"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2462"/>
         <source>Zoom center</source>
         <translation>Nagyítási centrum</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2415"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2490"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2464"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2539"/>
         <source>Zoom</source>
         <translation>Nagyítás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2416"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2465"/>
         <source>Un-zoom</source>
         <translation>Kicsinyítés</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2418"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2467"/>
         <source>Stop zooming</source>
         <translation>Belenagyítás leállítása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2420"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2469"/>
         <source>Smooth morphing parameters</source>
         <translation>Simítási paraméterek</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2422"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2471"/>
         <source>Timing functions</source>
         <translation>Időzítő függvények</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2423"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2472"/>
         <source>Usleep</source>
         <translation>Várakozás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2425"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2474"/>
         <source>Wait for text</source>
         <translation>Szövegre várakozás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2427"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2476"/>
         <source>Wait for complete image</source>
         <translation>A kép kirajzolása folyamatban</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2429"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2478"/>
         <source>Include file</source>
         <translation>Fájl csatolása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2431"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2696"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2480"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2745"/>
         <source>Default palette</source>
         <translation>Alapértelmezett színek</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2435"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2484"/>
         <source>Precision</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2437"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2486"/>
         <source>Formula</source>
         <translation>Képlet</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2439"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2488"/>
         <source>Maximal zooming step</source>
         <translation>Maximális nagyítási lépték</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2441"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2490"/>
         <source>Zooming speedup</source>
         <translation>Belenagyítás gyorsasága</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2443"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2492"/>
         <source>Filter</source>
         <translation>Szűrő</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2448"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2497"/>
         <source>Antialiasing in linear light</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2454"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2456"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2503"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2505"/>
         <source>Letters per second</source>
         <translation>Másodpercenkénti betűszám</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2458"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2852"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2507"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2901"/>
         <source>Interrupt</source>
         <translation>Megszakítás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2461"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2470"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2510"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2519"/>
         <source>Status</source>
         <translation>Jellemzők</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2464"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2474"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2513"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2523"/>
         <source>Ministatus</source>
         <translation>Főbb jellemzők</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2466"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2476"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2515"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2525"/>
         <source>Cartesian Grid</source>
         <translation>Descartes koordináta-rendszer</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2479"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2508"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2528"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2557"/>
         <source>File</source>
         <translation>Fájl</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2480"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2529"/>
         <source>Edit</source>
         <translation>Szerkesztés</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2481"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2530"/>
         <source>Fractal</source>
         <translation>Fraktál</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2482"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2531"/>
         <source>Calculation</source>
         <translation>Számítás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2483"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2532"/>
         <source>Filters</source>
         <translation>Szűrők</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2484"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2533"/>
         <source>Action</source>
         <translation>Művelet</translation>
     </message>
     <message>
         <location filename="../src/ui/main.cpp" line="665"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2506"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2515"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2555"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2564"/>
         <source>Help</source>
         <translation>Segítség</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2507"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2556"/>
         <source>Tutorials</source>
         <translation>Útmutatók</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2512"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2561"/>
         <source>Stop replay</source>
         <translation>Visszajátszás leállítása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2516"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2565"/>
         <source>Command</source>
         <translation>Parancs</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2518"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2567"/>
         <source>Play string</source>
         <translation>Karakterlánc lejátszása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2521"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2570"/>
         <source>Clear screen</source>
         <translation>Képernyőtörlés</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2523"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2572"/>
         <source>Display fractal</source>
         <translation>Fraktál megjelenítése</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2526"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2575"/>
         <source>Display text</source>
         <translation>Szöveg megjelenítése</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2529"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2578"/>
         <source>Text color</source>
         <translation>Szöveg színe</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2531"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2580"/>
         <source>Horizontal text position</source>
         <translation>Szöveg vízszintes pozíciója</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2533"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2582"/>
         <source>Vertical text position</source>
         <translation>Szöveg függőleges pozíciója</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2534"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2583"/>
         <source>Text position</source>
         <translation>Szöveg pozíciója</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2537"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2586"/>
         <source>Message</source>
         <translation>Felirat</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2556"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2605"/>
         <source>New</source>
         <translation>Új</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2557"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2606"/>
         <source>Open</source>
         <translation>Megnyitás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2560"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2609"/>
         <source>Save</source>
         <translation>Mentés</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2562"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2611"/>
         <source>Save as</source>
         <translation>Mentés másként</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2563"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2612"/>
         <source>PNG</source>
         <translation>PNG</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2573"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2622"/>
         <source>Record</source>
         <translation>Felvétel</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2575"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2624"/>
         <source>Replay</source>
         <translation>Visszajátszás</translation>
     </message>
@@ -3627,837 +3667,841 @@
         <translation type="vanished">Kép mentése</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2491"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2540"/>
         <source>Selection zoom (drag a rectangle)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2495"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2544"/>
         <source>Zoom in 2x</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2497"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2546"/>
         <source>Zoom in 10x</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2499"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2548"/>
         <source>Zoom out 2x</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2501"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2550"/>
         <source>Zoom out 10x</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2503"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2552"/>
         <source>Palette probe (click a point)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2555"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2604"/>
         <source>Initstate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2567"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2616"/>
         <source>WebP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2569"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2618"/>
         <source>Embed trap images in positions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2582"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2631"/>
         <source>Render</source>
         <translation>Film legyártása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2584"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2633"/>
         <source>Render Image</source>
         <translation>Kép legyártása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2588"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2637"/>
         <source>Load random example</source>
         <translation>Egy mintapélda betöltése</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2590"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2639"/>
         <source>Save configuration</source>
         <translation>Beállítások mentése</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2593"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2642"/>
         <source>Undo</source>
         <translation>Visszavonás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2597"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2646"/>
         <source>Redo</source>
         <translation>Mégis</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2603"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2652"/>
         <source>Formulae</source>
         <translation>Képletek</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2604"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2653"/>
         <source>More formulae</source>
         <translation>További képletek</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2609"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2658"/>
         <source>User formula</source>
         <translation>Egyedi képlet</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2611"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2660"/>
         <source>User initialization</source>
         <translation>Egyedi képlet alapérték</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2613"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2662"/>
         <source>Set p values on first iteration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2615"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2664"/>
         <source>Newton mode simulation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2620"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2669"/>
         <source>Incoloring mode</source>
         <translation>Belső színezési mód</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2621"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2670"/>
         <source>Outcoloring mode</source>
         <translation>Külső színezési mód</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2623"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2672"/>
         <source>Plane</source>
         <translation>Sík</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2624"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2673"/>
         <source>Palette</source>
         <translation>Színpaletta</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2627"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2676"/>
         <source>Mandelbrot mode</source>
         <translation>Mandelbrot-mód</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2630"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2679"/>
         <source>Julia mode</source>
         <translation>Julia-mód</translation>
     </message>
     <message>
-        <location filename="../src/ui/juliawindow.cpp" line="25"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2633"/>
+        <location filename="../src/ui/juliawindow.cpp" line="24"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2682"/>
         <source>Fast julia mode</source>
         <translation>Gyors Julia-mód</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2642"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2691"/>
         <source>Rotation</source>
         <translation>Forgatás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2643"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2692"/>
         <source>Set angle</source>
         <translation>Szög beállítása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2646"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2695"/>
         <source>Set plane</source>
         <translation>Sík beállítása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2649"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2698"/>
         <source>Inside coloring mode</source>
         <translation>Belső színezési módok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2652"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2701"/>
         <source>Outside coloring mode</source>
         <translation>Külső színezési módok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2657"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2795"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2706"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2844"/>
         <source>Bailout mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2660"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2709"/>
         <source>Inside truecolor coloring mode</source>
         <translation>Belső truecolor színezési mód</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2663"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2712"/>
         <source>Outside truecolor coloring mode</source>
         <translation>Külső truecolor színezési mód</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2666"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2715"/>
         <source>Inside coloring speed function</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2669"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2718"/>
         <source>Outside coloring speed function</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2672"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2721"/>
         <source>Inside coloring speed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2675"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2724"/>
         <source>Outside coloring speed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2678"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2727"/>
         <source>Inside coloring shift</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2681"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2730"/>
         <source>Outside coloring shift</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2686"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2735"/>
         <source>Inside coloring frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2690"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2739"/>
         <source>Inside coloring periodic function</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2693"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2742"/>
         <source>Julia seed</source>
         <translation>Julia-sebesség</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2698"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2747"/>
         <source>Random palette</source>
         <translation>Véletlen színek</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2700"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2702"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2749"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2751"/>
         <source>Custom palette</source>
         <translation>Felhasználói színek</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2705"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2754"/>
         <source>Palette Colors</source>
         <translation>A paletta színei</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2708"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2757"/>
         <source>Transparency palette</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2713"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2762"/>
         <source>Add layer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2715"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2764"/>
         <source>Select layer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2717"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2766"/>
         <source>Delete layer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2719"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2768"/>
         <source>Move layer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2721"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2770"/>
         <source>Layer settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2723"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2772"/>
         <source>Layer calculation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2725"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2774"/>
         <source>Layers background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2728"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2777"/>
         <source>Transparent background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2731"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2780"/>
         <source>Layer palette shift</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2734"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2783"/>
         <source>Layers as light</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2736"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2785"/>
         <source>One layer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2739"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2788"/>
         <source>Palette Editor</source>
         <translation>Palettaszerkesztő</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2741"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2790"/>
         <source>Load Palette Config</source>
         <translation>Palettakonfiguráció betöltése</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2743"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2792"/>
         <source>Save Palette Config</source>
         <translation>Palettakonfiguráció mentése</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2746"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2795"/>
         <source>Color cycling</source>
         <translation>Színforgatás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2748"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2797"/>
         <source>Reversed color cycling</source>
         <translation>Színforgatás visszafelé</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2751"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2800"/>
         <source>Color cycling speed</source>
         <translation>Színforgatási sebesség</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2754"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2803"/>
         <source>Shift palette</source>
         <translation>Színpaletta eltolása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2756"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2805"/>
         <source>Shift one forward</source>
         <translation>Eggyel előreléptetés</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2758"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2807"/>
         <source>Shift one backward</source>
         <translation>Eggyel visszaléptetés</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2760"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2809"/>
         <source>Solid guessing</source>
         <translation>Egyszerű találgatás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2761"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2810"/>
         <source>Disable solid guessing</source>
         <translation>Egyszerű találgatás kikapcsolva</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2764"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2813"/>
         <source>Guess 2x2 rectangles</source>
         <translation>2x2 téglalap</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2766"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2815"/>
         <source>Guess 3x3 rectangles</source>
         <translation>3x3 téglalap</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2768"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2817"/>
         <source>Guess 4x4 rectangles</source>
         <translation>4x4 téglalap</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2770"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2819"/>
         <source>Guess 5x5 rectangles</source>
         <translation>5x5 téglalap</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2772"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2821"/>
         <source>Guess 6x6 rectangles</source>
         <translation>6x6 téglalap</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2774"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2823"/>
         <source>Guess 7x7 rectangles</source>
         <translation>7x7 téglalap</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2776"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2825"/>
         <source>Guess 8x8 rectangles</source>
         <translation>8x8 téglalap</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2778"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2827"/>
         <source>Guess unlimited rectangles</source>
         <translation>Korlátlan téglalapszám</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2780"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2829"/>
         <source>Dynamic resolution</source>
         <translation>Dinamikus felbontás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2781"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2830"/>
         <source>Periodicity checking</source>
         <translation>Periodicitás vizsgálata</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2784"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2833"/>
         <source>Threads</source>
         <translation>Végrehajtási szálak</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2786"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2835"/>
         <source>Iterations</source>
         <translation>Iterációk</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2788"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2837"/>
         <source>Bailout</source>
         <translation>Szökés</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2803"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2852"/>
         <source>Circle (classic)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2804"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2853"/>
         <source>Square</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2805"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2854"/>
         <source>Diamond</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2806"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2855"/>
         <source>Real axis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2807"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2856"/>
         <source>Imaginary axis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2808"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2857"/>
         <source>Both axes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2809"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2858"/>
         <source>Triangle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2810"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2859"/>
         <source>Hexagon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2811"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2860"/>
         <source>Octagon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2812"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2816"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2861"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2865"/>
         <source>0 degrees</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2813"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2817"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2862"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2866"/>
         <source>90 degrees</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2814"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2863"/>
         <source>180 degrees</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2815"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2864"/>
         <source>-90 degrees</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2819"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2868"/>
         <source>Newton convergence</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2821"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2824"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2901"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2870"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2873"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2950"/>
         <source>Perturbation</source>
         <translation>Perturbáció</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2828"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2877"/>
         <source>Zooming speed</source>
         <translation>Belenagyítás gyorsasága</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2830"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2879"/>
         <source>Fixed step</source>
         <translation>Rögzített lépték</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2833"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2882"/>
         <source>Solid guessing range</source>
         <translation>Találgatási intervallum</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2835"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2884"/>
         <source>Disable rotation</source>
         <translation>Forgatás kikapcsolva</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2838"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2887"/>
         <source>Continuous rotation</source>
         <translation>Folyamatos forgatás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2840"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2889"/>
         <source>Rotate by mouse</source>
         <translation>Forgatás egérrel</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2842"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2891"/>
         <source>Rotation speed</source>
         <translation>Forgatás gyorsasága</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2844"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2893"/>
         <source>Automatic rotation</source>
         <translation>Automatikus forgatás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2846"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2895"/>
         <source>Fast rotation mode</source>
         <translation>Gyors forgatási mód</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2850"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2899"/>
         <source>Recalculate</source>
         <translation>Újraszámolás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2854"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2903"/>
         <source>Disable dynamic resolution</source>
         <translation>Dinamikus felbontás kikapcsolva</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2857"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2906"/>
         <source>Use only during animation</source>
         <translation>Csak az animáció alatt</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2859"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2908"/>
         <source>Use also for new images</source>
         <translation>Új képeknél is így legyen</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2861"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2910"/>
         <source>Dynamic resolution mode</source>
         <translation>Dinamikus felbontási mód</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2868"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2917"/>
         <source>Autopilot</source>
         <translation>Robotpilóta</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2871"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2920"/>
         <source>Hide Messages</source>
         <translation>Üzenetek némítása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2874"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2923"/>
         <source>An introduction to fractals</source>
         <translation>Bevezetés a fraktálok világába</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2876"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2925"/>
         <source>XaoS features overview</source>
         <translation>Tippek és trükkök</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2877"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2926"/>
         <source>Math behind fractals</source>
         <translation>A fraktálok matematikája</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2878"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2909"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2927"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2958"/>
         <source>Other fractal types in XaoS</source>
         <translation>A XaoS további fraktáltípusai</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2880"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2929"/>
         <source>What&apos;s new?</source>
         <translation>Újdonságok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2882"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2904"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2931"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2953"/>
         <source>Whole story</source>
         <translation>Minden fejezet</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2884"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2933"/>
         <source>Introduction</source>
         <translation>Bevezetés</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2885"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2934"/>
         <source>Mandelbrot set</source>
         <translation>Mandelbrot-halmaz</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2886"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2935"/>
         <source>Julia set</source>
         <translation>Julia-halmaz</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2887"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2936"/>
         <source>Higher power Mandelbrots</source>
         <translation>Magasabb rendű Mandelbrotok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2888"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2937"/>
         <source>Newton&apos;s method</source>
         <translation>Newton eljárása</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2889"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2938"/>
         <source>Barnsley&apos;s formula</source>
         <translation>A Barnsley-formula</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2890"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2939"/>
         <source>Phoenix</source>
         <translation>Phoenix</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2891"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2940"/>
         <source>Octo</source>
         <translation>Octo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2892"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2941"/>
         <source>Magnet</source>
         <translation>Mágnes</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2893"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2942"/>
         <source>All features</source>
         <translation>Az összes jellemző</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2895"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2944"/>
         <source>Outcoloring modes</source>
         <translation>Külső színezési módok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2896"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2945"/>
         <source>Incoloring modes</source>
         <translation>Belső színezési módok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2897"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2946"/>
         <source>True-color coloring modes</source>
         <translation>Truecolor színezési módok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2898"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2947"/>
         <source>Planes</source>
         <translation>Síkok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2899"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2948"/>
         <source>Animations and position files</source>
         <translation>Animációk és pozíciófájlok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2902"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2951"/>
         <source>Random palettes</source>
         <translation>Véletlen színpaletták</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2903"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2952"/>
         <source>Other noteworthy features</source>
         <translation>További apróságok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2906"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2955"/>
         <source>The definition and fractal dimension</source>
         <translation>Definíció és fraktáldimenzió</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2908"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2957"/>
         <source>Escape time fractals</source>
         <translation>Szökési időn alapuló fraktálok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2911"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2960"/>
         <source>Triceratops and Catseye fractals</source>
         <translation>A Triceratops és a Catseye fraktálok</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2913"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2962"/>
         <source>Mandelbar, Lambda, Manowar and Spider</source>
         <translation>Mandelbar, Lambda, Manowar és Spider</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2915"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2964"/>
         <source>Sierpinski Gasket, S.Carpet, Koch Snowflake</source>
         <translation>Sierpinski-háromszög, -szőnyeg, Koch-hópehely</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2917"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2966"/>
         <source>What&apos;s new in 3.0?</source>
         <translation>Újdonságok a 3.0-s verzióban</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2918"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2967"/>
         <source>What&apos;s new in 4.0?</source>
         <translation>Újdonságok a 4.0-s verzióban</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2939"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2940"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2988"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2989"/>
         <source>Other coloring mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2941"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2990"/>
         <source>True-color incoloring mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2942"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2991"/>
         <source>True-color outcoloring mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2979"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2984"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2987"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2990"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2994"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2999"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3028"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3033"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3036"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3039"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3043"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3048"/>
         <source>Tessellation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="3004"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="3007"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="3010"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3053"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3056"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3059"/>
         <source>Orbit trap</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="3014"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="3018"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="3022"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="3026"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3063"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3067"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3071"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3075"/>
         <source>Orbit trap image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="3031"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="3034"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="3052"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="3055"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3080"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3083"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3113"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3116"/>
         <source>Coloring speed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="3038"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="3041"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3087"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3090"/>
         <source>Decomposition</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="3044"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="3047"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3093"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3096"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3099"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3102"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3105"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3108"/>
         <source>Edges</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="3058"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="3061"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3119"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3122"/>
         <source>Coloring shift</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2950"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2954"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2962"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2966"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2972"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2999"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3003"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3011"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3015"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3021"/>
         <source>Fractional Brownian Motion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="3259"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3320"/>
         <source>Speed change after ITER</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="3271"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3332"/>
         <source>Speed change after ITER (groups)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="3283"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3344"/>
         <source>Speed change after ITER (speeds)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="3295"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3356"/>
         <source>Speed change after ITER (1.8.0)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="3307"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3368"/>
         <source>Speed change after ITER (two groups, no radius)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4530,7 +4574,7 @@
         <translation>Teljes képernyő</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2601"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2650"/>
         <source>Copy position URL</source>
         <translation>Pozíció-URL másolása</translation>
     </message>
@@ -4648,12 +4692,12 @@
         <translation>A mentés félbeszakadt</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1728"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1731"/>
         <source>The trap has no image yet: choose one in the Orbit trap dialog</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2108"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2157"/>
         <location filename="../src/ui-hlp/ui_helper.cpp" line="606"/>
         <location filename="../src/ui-hlp/ui_helper.cpp" line="625"/>
         <location filename="../src/ui-hlp/ui_helper.cpp" line="757"/>
@@ -4671,70 +4715,70 @@
         <translation>A(z) %s fájlba történő felvétel elindítva.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="1727"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="1735"/>
         <source>Palette place none</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="1739"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="1747"/>
         <source>Palette place %.3f</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3170"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3197"/>
         <source>%s %.2f times (%.1fE) %2.2f frames/sec %c %i %i %i %u            </source>
         <translation>%s %.2f-szoros (%.1fE) %2.2f kép/mp %c %i %i %i %u            </translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3172"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3199"/>
         <source>unzoomed</source>
         <translation>kicsinyítés</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3172"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3199"/>
         <source>zoomed</source>
         <translation>nagyítás</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3178"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3205"/>
         <source>framerate:%f
 </source>
         <translation>képfrissítés:%f
 </translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3227"/>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3296"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3254"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3323"/>
         <source>Formula:</source>
         <translation type="unfinished">Képlet:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3231"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3258"/>
         <source>(%i characters)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3289"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3316"/>
         <source>Fractal name:%s</source>
         <translation>Fraktál neve:%s</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3304"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3331"/>
         <source>Fractal type:%s</source>
         <translation>Fraktál típusa:%s</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3305"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3332"/>
         <source>Mandelbrot</source>
         <translation>Mandelbrot</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3306"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3333"/>
         <source>Julia</source>
         <translation>Julia</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3392"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3419"/>
         <source>Mouse:[%s,%s]</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4751,52 +4795,52 @@
         <translation type="vanished">Méret:[%1.12fx%1.12f]</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3337"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3364"/>
         <source>Rotation:%4.2f   Screen size:%i:%i</source>
         <translation>Forgatás:%4.2f   Képernyőméret:%i:%i</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3343"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3370"/>
         <source>Iterations:%-4u Palette size:%i</source>
         <translation>Iterációk száma:%-4u Színpaletta-méret:%i</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3348"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3375"/>
         <source>Bailout:%4.2f</source>
         <translation>Szökés:%4.2f</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3353"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3380"/>
         <source>Autopilot:%-4s  Plane:%s</source>
         <translation>Robotpilóta:%-4s  Sík:%s</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3354"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3381"/>
         <source>On</source>
         <translation>Be</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3354"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3381"/>
         <source>Off</source>
         <translation>Ki</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3359"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3386"/>
         <source>incoloring:%s    outcoloring:%s</source>
         <translation>belső színezés:%s    külső színezés:%s</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3365"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3392"/>
         <source>zoomspeed:%f</source>
         <translation>belenagyítási sebesség:%f</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3370"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3397"/>
         <source>Parameter:none</source>
         <translation>Paraméter:nincs</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3372"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3399"/>
         <source>Parameter:[%f,%f]</source>
         <translation>Paraméter:[%f,%f]</translation>
     </message>
@@ -4853,12 +4897,12 @@
         <translation>sebesség:%2.2f </translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="737"/>
+        <location filename="../src/ui/mainwindow.cpp" line="742"/>
         <source>Please wait while calculating %s</source>
         <translation>Kérem várjon, a %s fraktál előállítása folyamatban...</translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="848"/>
+        <location filename="../src/ui/mainwindow.cpp" line="853"/>
         <source>Welcome to %s version %s</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4917,18 +4961,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1317"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1320"/>
         <source>XaoS must restart to change the thread count.</source>
         <translation>A programot újra kell indítani a tevékenységi szálak módosításához.</translation>
     </message>
     <message>
         <location filename="../src/ui/main.cpp" line="439"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="1318"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1321"/>
         <source>Do you want to quit now?</source>
         <translation>Kilép a programból?</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2079"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2128"/>
         <source>File %s opened.</source>
         <translation>A(z) %s fájl megnyitva.</translation>
     </message>
@@ -4938,12 +4982,12 @@
         <translation>A vágólap tartalma: %s.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3325"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3352"/>
         <source>View:[%s,%s]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3331"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3358"/>
         <source>size:[%s,%s]</source>
         <translation type="unfinished"></translation>
     </message>

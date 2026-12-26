@@ -2479,12 +2479,16 @@ void orbit_paint(const struct orbit &orbit, const struct trap_hit *hit,
         (palette.type & (TRUECOLOR | TRUECOLOR24 | TRUECOLOR16)) != 0;
     paint->own = 0;
     paint->alpha = 1;
+    paint->placed = 0;
+    paint->place = 0;
     if (trapped && hit != NULL && hit->hit) {
         number_t value = trap_value(*hit, inset, context);
         color_precalc(value, inset, context);
         paint->pixel = color_at_place(value, palette);
         paint->alpha = alpha_at(context, palette, value);
         paint_place(paint, palette, shift, light);
+        paint->placed = 1;
+        paint->place = value;
         return;
     }
     const int caught =
@@ -2530,6 +2534,8 @@ void orbit_paint(const struct orbit &orbit, const struct trap_hit *hit,
                                orbit.iter, context, palette);
             paint->alpha = alpha_at(context, palette, color_place);
             paint_place(paint, palette, shift, light);
+            paint->placed = 1;
+            paint->place = color_place;
         }
     } else if (context.coloringmode == OutColormodeType::ColOut_True_color) {
         paint->pixel =
@@ -2550,6 +2556,8 @@ void orbit_paint(const struct orbit &orbit, const struct trap_hit *hit,
                                         context, palette);
         paint->alpha = alpha_at(context, palette, color_place);
         paint_place(paint, palette, shift, light);
+        paint->placed = !caught;
+        paint->place = color_place;
     }
 
     if (caught) {

@@ -2,7 +2,7 @@
 
 A fork of [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Everything the
 original does, it still does; this describes what has been added or changed,
-and why. Version 3.1.
+and why. Version 3.2.
 
 ## Two binaries
 
@@ -1707,25 +1707,41 @@ the other.
 ### Edges
 
 **Fractal → Incoloring mode → Edges**, and the same under Outcoloring mode,
-draws of that side only the lines where its colours change at once, and nothing
-between them. The dialog asks how thick they are, in pixels, parts of a pixel
-too; at `0`, where it starts, the side is coloured whole. The two sides are
-apart: edges outside round a set coloured inside, the other way round, or edges
-on both.
+draws of that side only the lines where its colours change, and nothing between
+them. The dialog asks how thick they are, in pixels, parts of a pixel too; at
+`0`, where it starts, the side is coloured whole. The two sides are apart:
+edges outside round a set coloured inside, the other way round, or edges on
+both.
 
-Which lines there are is up to the colouring mode. `iter` gives the edges of
-the iterations and `binary decomposition` the external rays with them; an orbit
-trap gives the outline of its shape, and a tessellation its tiles. The smooth
-modes outside give the edges of the iterations they smooth. A gradient is no
-edge, however steep, so an inside mode that only shades, such as `zmag`, leaves
-the line round the set. A line has the colour of the brighter of its two sides;
-where only one side has edges, the line round the set is drawn on that side
-alone, and is half as thick.
+Which lines there are is up to the colours and to nothing else: they are told
+by how far along the palette the colour is, after the coloring speed and the
+function, whatever the mode works it out from. `iter` gives the edges of the
+iterations because its colours change there, `binary decomposition` the
+external rays with them, a tessellation its tiles; where the colour goes on by
+degrees, as in `smooth` or `zmag`, there is a line at every so much of the way,
+as a map has its contours. The line round the set is always there. Where the
+colour changes at once a line has that of the brighter of its two sides; where
+only one side has edges, the line round the set is drawn on that side alone,
+and is half as thick.
+
+**Insensitivity to palette change** is how far the colour goes along the
+palette from one line to the next. `1`, where it starts, is what an iteration
+of `iter` is at a coloring speed of one; more leaves out the smaller changes,
+less brings them out, and at `0` any change at all is an edge and the picture
+is whole. It goes by the palette, so a slower one has fewer lines: at a
+coloring speed of `0.5`, `iter` keeps every other iteration, as it does at `2`.
+Where the colour runs through so much in less than a line is wide the lines
+close up and the picture is filled, with the colours it has without edges: some
+modes go by hundreds of colours, and ask for a greater number. What is measured
+is how far along, not the colour itself, so a line goes on where the colours
+either side of it happen to be the same. True colour and the picture of an
+orbit trap are not read from the palette and are told by their colours, where
+they change at once, whatever it is set to.
 
 The thickness is in pixels of the finished picture, the same at every zoom and
 with any antialiasing or none: the antialiasing only smooths the lines. While a
-zoom runs, the points it keeps have the lines of the size they were worked out
-at, and when the view rests all are drawn again.
+zoom runs the lines grow and shrink with the picture, are drawn anew when they
+are twice as thick or two thirds, and once more when the view rests.
 
 Between the lines there is nothing: the layers under show through, or the
 background, or, with **View → Layers → Transparent**, the chequerboard, and the
@@ -1734,11 +1750,12 @@ layer has its own. Each point is compared with those around it, so a picture
 with edges takes several times as long.
 
 A position saves them as `(outedge 2.5)` and `(inedge 1)`, only when they are
-not nought. They take the place of the two edge filters, which worked on the
-finished picture; the other filters of that kind, 3D, starfield, stereogram,
-interlacing, motion blur and emboss, are gone too. A file that uses one of
-those still opens and is drawn without it, and one that uses an edge filter is
-drawn with edges of one pixel on both sides.
+not nought, and the insensitivity as `(outedgeleast 4)` and
+`(inedgeleast 0.25)`, only when it is not one. They take the place of the two
+edge filters, which worked on the finished picture; the other filters of that
+kind, 3D, starfield, stereogram, interlacing, motion blur and emboss, are gone
+too. A file that uses one of those still opens and is drawn without it, and one
+that uses an edge filter is drawn with edges of one pixel on both sides.
 
 ## Orbit traps
 
@@ -1797,6 +1814,12 @@ every menu works on: its colouring, its palette, its trap. The tick shows and
 hides a layer, a double click renames it, and each change is a step of the undo
 history.
 
+The keys of the program work in the panel too, on the layer selected: `P` for
+another palette, `+` and `-` to shift it by one, and the rest that the menus
+show. Only what the part one is on has a use for stays with it: digits, `+` and
+`-` in a number, the up and down arrows in a list, a name while it is being
+typed.
+
 **Add** makes a layer that shares the calculation: another colouring of the
 same orbits, which are worked out once whatever the number of such layers.
 Changing the formula, the iterations or the bailout changes all of them. **Add
@@ -1808,12 +1831,20 @@ independent choosing a formula keeps the view instead of going to that
 formula's own.
 
 Each layer has an opacity and a blending: normal, multiply, screened, overlay,
-add, difference, lighten, darken, subtract, hard light, soft light and pin
-light. They blend in the colour values as they are, the way image editors do;
-subtract is centred on grey, so that two equal colours give a middle grey and
-not black. The last two, which shift the palette, are told below. Under the
-lowest is the background colour, or nothing with **Transparent**: the screen
-shows a chequerboard there, and PNG and WebP images keep the transparency.
+add, difference, lighten, darken, subtract, hard light, soft light, pin light,
+color dodge, color burn, exclusion, hue, saturation, color and luminosity. They
+blend in the colour values as they are, the way image editors do; subtract is
+centred on grey, so that two equal colours give a middle grey and not black.
+Under the lowest is the background colour, or nothing with **Transparent**: the
+screen shows a chequerboard there, and PNG and WebP images keep the
+transparency.
+
+The four from hue on take the colours apart: each has what it is named after
+from the layer, and the rest from what is under it. So **color** gives the
+picture below the hue and the saturation of the layer and leaves its lights and
+darks as they are, and **luminosity** does the opposite; a grey has no hue to
+give, and leaves grey what it is laid over. The two that shift the palette,
+last in the list, are told below.
 
 ### Shifting the palette of a layer
 

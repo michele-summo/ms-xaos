@@ -40,11 +40,21 @@
 #define BLEND_HARD_LIGHT 9
 #define BLEND_SOFT_LIGHT 10
 #define BLEND_PIN_LIGHT 11
+#define BLEND_COLOR_DODGE 12
+#define BLEND_COLOR_BURN 13
+#define BLEND_EXCLUSION 14
+/* These take a colour apart, into its hue, how much of it there is and how
+ * bright it is, and have what they are named after from the layer and the rest
+ * from what is under it. */
+#define BLEND_HUE 15
+#define BLEND_SATURATION 16
+#define BLEND_COLOR 17
+#define BLEND_LUMINOSITY 18
 /* Not painted at all: how bright the layer is moves another one along its
  * palette, on or back. */
-#define BLEND_SHIFT_UP 12
-#define BLEND_SHIFT_DOWN 13
-#define BLENDS 14
+#define BLEND_SHIFT_UP 19
+#define BLEND_SHIFT_DOWN 20
+#define BLENDS 21
 static inline int blend_shifts(int blend)
 {
     return blend == BLEND_SHIFT_UP || blend == BLEND_SHIFT_DOWN;
@@ -110,6 +120,10 @@ struct layer_paint {
      * nought to one, and pixel nothing */
     int own;
     float rgb[3];
+    /* What the colour was read by, in 256ths of an entry of the palette and as
+     * many times round it as it went, if placed says there is such a value. */
+    number_t place;
+    int placed;
 };
 
 /* The orbit, painted by one layer's settings and palette. smooth says the
@@ -189,8 +203,15 @@ void layer_copy_view(struct fractal_context *to,
 
 /* The thickest an edge can be. */
 #define EDGE_MOST 1000
-/* How far apart, in steps of 255, the colours either side have to be. */
+/* The most of the palette that can be asked for from one to the next. */
+#define EDGE_LEAST_MOST 1000000
+/* How far apart, in steps of 255, the colours either side have to be, where
+ * they are all there is to go by. */
 #define EDGE_STEP 5
+/* And where there is a place on the palette: how often the way across is halved
+ * to tell a jump from a gradient, and how far along a place there can be. */
+#define EDGE_HALVES 3
+#define EDGE_VALUE 1e15
 /* The side of a pixel of the finished picture on the plane, when a layer that
  * is seen draws edges: they are as thick as they were asked for only in a
  * picture whose points were all worked out at one size. Nought when none is,

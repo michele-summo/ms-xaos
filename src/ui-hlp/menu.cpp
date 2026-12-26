@@ -748,6 +748,9 @@ void uih_registermenudialogs_i18n(void)
     /* And the edges, for either side; see inedge. */
     Register(uih_edgedialog);
     DIALOGFLOAT_I(TR("Dialog", "Thickness in pixels (0 = no edges):"), 0);
+    DIALOGFLOAT_I(TR("Dialog",
+                     "Insensitivity to palette change (1 = one iteration):"),
+                  1);
     NULL_I();
 
     Register(palettedialog);
@@ -1932,17 +1935,55 @@ static menudialog *uih_getoutdecompdialog(struct uih_context *c)
     }
     return uih_outdecompdialog;
 }
-static menudialog *uih_getinedgedialog(struct uih_context *c)
+static menudialog *edgedialog(struct uih_context *c, int inset)
+{
+    if (c != NULL) {
+        const struct fractal_context *f = c->fcontext;
+        uih_edgedialog[0].deffloat = inset ? f->inedge : f->outedge;
+        uih_edgedialog[1].deffloat = inset ? f->inedgeleast : f->outedgeleast;
+    }
+    return uih_edgedialog;
+}
+static menudialog *uih_getinedgesdialog(struct uih_context *c)
+{
+    return edgedialog(c, 1);
+}
+static menudialog *uih_getoutedgesdialog(struct uih_context *c)
+{
+    return edgedialog(c, 0);
+}
+static void uih_setinedges(uih_context *c, dialogparam *p)
+{
+    uih_setedge(c, 1, (number_t)p[0].number);
+    uih_setedgeleast(c, 1, (number_t)p[1].number);
+}
+static void uih_setoutedges(uih_context *c, dialogparam *p)
+{
+    uih_setedge(c, 0, (number_t)p[0].number);
+    uih_setedgeleast(c, 0, (number_t)p[1].number);
+}
+/* What a position saves of them, a number each. */
+static menudialog *edgenumber(struct uih_context *c, number_t fractal_context::*n)
 {
     if (c != NULL)
-        uih_edgedialog[0].deffloat = c->fcontext->inedge;
-    return uih_edgedialog;
+        uih_fpdialog[0].deffloat = c->fcontext->*n;
+    return uih_fpdialog;
+}
+static menudialog *uih_getinedgedialog(struct uih_context *c)
+{
+    return edgenumber(c, &fractal_context::inedge);
 }
 static menudialog *uih_getoutedgedialog(struct uih_context *c)
 {
-    if (c != NULL)
-        uih_edgedialog[0].deffloat = c->fcontext->outedge;
-    return uih_edgedialog;
+    return edgenumber(c, &fractal_context::outedge);
+}
+static menudialog *uih_getinedgeleastdialog(struct uih_context *c)
+{
+    return edgenumber(c, &fractal_context::inedgeleast);
+}
+static menudialog *uih_getoutedgeleastdialog(struct uih_context *c)
+{
+    return edgenumber(c, &fractal_context::outedgeleast);
 }
 static void uih_setinedge(uih_context *c, number_t thickness)
 {
@@ -1951,6 +1992,14 @@ static void uih_setinedge(uih_context *c, number_t thickness)
 static void uih_setoutedge(uih_context *c, number_t thickness)
 {
     uih_setedge(c, 0, thickness);
+}
+static void uih_setinedgeleast(uih_context *c, number_t least)
+{
+    uih_setedgeleast(c, 1, least);
+}
+static void uih_setoutedgeleast(uih_context *c, number_t least)
+{
+    uih_setedgeleast(c, 0, least);
 }
 static void uih_setindecomp(uih_context *c, dialogparam *p)
 {
@@ -3042,11 +3091,23 @@ static menuitem menuitems2[] = {
                 "outdecomposition", MENUFLAG_INTERRUPT, uih_setoutdecomp,
                 uih_getoutdecompdialog),
     MENUCDIALOG("mincoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Edges"),
-                "inedge", MENUFLAG_INTERRUPT, uih_setinedge,
-                uih_getinedgedialog),
+                "inedges", MENUFLAG_INTERRUPT, uih_setinedges,
+                uih_getinedgesdialog),
     MENUCDIALOG("moutcoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Edges"),
-                "outedge", MENUFLAG_INTERRUPT, uih_setoutedge,
-                uih_getoutedgedialog),
+                "outedges", MENUFLAG_INTERRUPT, uih_setoutedges,
+                uih_getoutedgesdialog),
+    MENUCDIALOG("mincoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Edges"),
+                "inedge", MENUFLAG_INTERRUPT | MENUFLAG_NOMENU,
+                uih_setinedge, uih_getinedgedialog),
+    MENUCDIALOG("mincoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Edges"),
+                "inedgeleast", MENUFLAG_INTERRUPT | MENUFLAG_NOMENU,
+                uih_setinedgeleast, uih_getinedgeleastdialog),
+    MENUCDIALOG("moutcoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Edges"),
+                "outedge", MENUFLAG_INTERRUPT | MENUFLAG_NOMENU,
+                uih_setoutedge, uih_getoutedgedialog),
+    MENUCDIALOG("moutcoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Edges"),
+                "outedgeleast", MENUFLAG_INTERRUPT | MENUFLAG_NOMENU,
+                uih_setoutedgeleast, uih_getoutedgeleastdialog),
     /* What the menu had before that dialog, a dialog for the speed and one
      * for the shift; out of the menu, and still commands a script may name. */
     MENUCDIALOG("mincoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Coloring speed"), "mincolorspeed",

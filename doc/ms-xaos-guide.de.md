@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Übersetzung der [englischen Anleitung](ms-xaos-guide.md) der Version 3.1. Wo
+> Übersetzung der [englischen Anleitung](ms-xaos-guide.md) der Version 3.2. Wo
 > sie voneinander abweichen, gilt das englische Original.
 
 Ein Fork von [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Alles, was das
@@ -1870,26 +1870,43 @@ eine Hälfte als Spiegelbild der anderen zu zeichnen.
 ### Kanten
 
 **Fraktal → Innere Färbung → Kanten**, und dasselbe unter Äußere Färbung,
-zeichnet von dieser Seite nur die Linien, an denen ihre Farben auf einmal
-wechseln, und nichts dazwischen. Der Dialog fragt, wie dick sie sind, in
-Pixeln, auch in Teilen eines Pixels; bei `0`, dem Anfangswert, wird die Seite
-ganz gefärbt. Die beiden Seiten sind getrennt: Kanten außen um eine innen
-gefärbte Menge, umgekehrt, oder Kanten auf beiden.
+zeichnet von dieser Seite nur die Linien, an denen ihre Farben wechseln, und
+nichts dazwischen. Der Dialog fragt, wie dick sie sind, in Pixeln, auch in
+Teilen eines Pixels; bei `0`, dem Anfangswert, wird die Seite ganz gefärbt. Die
+beiden Seiten sind getrennt: Kanten außen um eine innen gefärbte Menge,
+umgekehrt, oder Kanten auf beiden.
 
-Welche Linien es gibt, bestimmt der Färbungsmodus. `iter` gibt die Kanten der
-Iterationen und `binary decomposition` dazu die externen Strahlen; eine
-Orbitfalle gibt den Umriss ihrer Form und eine Kachelung ihre Kacheln. Die
-glatten Modi außen geben die Kanten der Iterationen, die sie glätten. Ein
-Verlauf ist keine Kante, wie steil er auch ist, also lässt ein innerer Modus,
-der nur schattiert, wie `zmag`, die Linie um die Menge übrig. Eine Linie hat
-die Farbe der helleren ihrer beiden Seiten; wo nur eine Seite Kanten hat, wird
-die Linie um die Menge nur auf dieser Seite gezeichnet und ist halb so dick.
+Welche Linien es gibt, bestimmen die Farben und sonst nichts: es zählt, wie
+weit die Farbe auf der Palette ist, nach der Färbungsgeschwindigkeit und der
+Funktion, woraus auch immer der Modus sie berechnet. `iter` gibt die Kanten der
+Iterationen, weil dort seine Farben wechseln, `binary decomposition` dazu die
+externen Strahlen, eine Kachelung ihre Kacheln; wo die Farbe allmählich
+verläuft, wie bei `smooth` oder `zmag`, gibt es bei jedem solchen Stück der
+Palette eine Linie, wie die Höhenlinien einer Karte. Die Linie um die Menge ist
+immer da. Wo die Farbe auf einmal wechselt, hat eine Linie die der helleren
+ihrer beiden Seiten; wo nur eine Seite Kanten hat, wird die Linie um die Menge
+nur auf dieser Seite gezeichnet und ist halb so dick.
+
+**Unempfindlichkeit gegen Palettenänderung** ist, wie weit die Farbe von einer
+Linie zur nächsten auf der Palette geht. `1`, der Anfangswert, ist, was eine
+Iteration von `iter` bei der Färbungsgeschwindigkeit eins ist; mehr lässt die
+kleineren Änderungen aus, weniger bringt sie hervor, und bei `0` ist jede
+Änderung eine Kante und das Bild ist ganz. Es zählt die Palette, also hat eine
+langsamere weniger Linien: bei der Färbungsgeschwindigkeit `0.5` behält `iter`
+jede zweite Iteration, wie bei `2`. Wo die Farbe dieses Stück in weniger als
+der Breite einer Linie durchläuft, schließen sich die Linien und das Bild ist
+gefüllt, mit den Farben, die es ohne Kanten hat: manche Modi gehen um Hunderte
+von Farben weiter und brauchen eine größere Zahl. Gemessen wird die Stelle auf
+der Palette und nicht die Farbe, also läuft eine Linie auch dort weiter, wo die
+Farben auf ihren beiden Seiten zufällig gleich sind. Echtfarben und das Bild
+einer Orbitfalle werden nicht aus der Palette gelesen und werden an ihren
+Farben erkannt, wo sie auf einmal wechseln, wie sie auch eingestellt ist.
 
 Die Dicke gilt in Pixeln des fertigen Bildes, gleich bei jeder Vergrößerung und
 mit jedem Antialiasing oder ohne: das Antialiasing glättet die Linien nur.
-Während eines Zooms haben die Punkte, die er behält, die Linien der Größe, für
-die sie berechnet wurden, und wenn die Ansicht ruht, werden alle neu
-gezeichnet.
+Während eines Zooms wachsen und schrumpfen die Linien mit dem Bild, werden neu
+gezeichnet, wenn sie doppelt so dick oder zwei Drittel so dick sind, und noch
+einmal, wenn die Ansicht ruht.
 
 Zwischen den Linien ist nichts: die Ebenen darunter scheinen durch, oder der
 Hintergrund, oder, mit **Ausschnitt → Ebenen → Transparent**, das Schachbrett,
@@ -1898,12 +1915,13 @@ also hat jede Ebene ihre eigenen. Jeder Punkt wird mit denen um ihn herum
 verglichen, also dauert ein Bild mit Kanten mehrmals so lange.
 
 Eine Position speichert sie als `(outedge 2.5)` und `(inedge 1)`, nur wenn sie
-nicht null sind. Sie treten an die Stelle der beiden Kantenfilter, die auf dem
-fertigen Bild arbeiteten; auch die anderen Filter dieser Art, 3D, Sternenfeld,
-Stereogramm, Zeilensprung, Bewegungsunschärfe und Relief, gibt es nicht mehr.
-Eine Datei, die einen davon benutzt, lässt sich weiterhin öffnen und wird ohne
-ihn gezeichnet, und eine, die einen Kantenfilter benutzt, mit Kanten von einem
-Pixel auf beiden Seiten.
+nicht null sind, und die Unempfindlichkeit als `(outedgeleast 4)` und
+`(inedgeleast 0.25)`, nur wenn sie nicht eins ist. Sie treten an die Stelle der
+beiden Kantenfilter, die auf dem fertigen Bild arbeiteten; auch die anderen
+Filter dieser Art, 3D, Sternenfeld, Stereogramm, Zeilensprung,
+Bewegungsunschärfe und Relief, gibt es nicht mehr. Eine Datei, die einen davon
+benutzt, lässt sich weiterhin öffnen und wird ohne ihn gezeichnet, und eine,
+die einen Kantenfilter benutzt, mit Kanten von einem Pixel auf beiden Seiten.
 
 ## Orbitfallen
 
@@ -1967,6 +1985,12 @@ die ausgewählte wirkt jedes Menü: ihre Färbung, ihre Palette, ihre Falle. Das
 Häkchen blendet eine Ebene ein und aus, ein Doppelklick benennt sie um, und
 jede Änderung ist ein Schritt des Verlaufs zum Rückgängigmachen.
 
+Die Tasten des Programms wirken auch im Fenster der Ebenen, auf die gewählte
+Ebene: `P` für eine andere Palette, `+` und `-`, um sie um eins zu verschieben,
+und die übrigen, die die Menüs zeigen. Nur was der Teil braucht, auf dem man
+gerade ist, bleibt bei ihm: Ziffern, `+` und `-` in einer Zahl, die Pfeile nach
+oben und unten in einer Liste, ein Name, während er geschrieben wird.
+
 **Hinzufügen** erzeugt eine Ebene, die die Berechnung teilt: eine andere
 Färbung derselben Orbits, die nur einmal berechnet werden, wie viele solcher
 Ebenen es auch gibt. Eine Änderung der Formel, der Iterationen oder des
@@ -1979,13 +2003,21 @@ Formel daher den Ausschnitt bei, statt zu dem der Formel zu wechseln.
 
 Jede Ebene hat eine Deckkraft und einen Mischmodus: normal, multiplizieren,
 negativ multiplizieren, überlagern, addieren, Differenz, aufhellen, abdunkeln,
-subtrahieren, hartes Licht, weiches Licht und punktuelles Licht. Gemischt
-werden die Farbwerte, wie sie sind, so wie in Bildbearbeitungen; subtrahieren
-ist auf Grau zentriert, sodass zwei gleiche Farben ein mittleres Grau ergeben
-und nicht Schwarz. Die letzten beiden, die die Palette verschieben, sind weiter
-unten beschrieben. Unter der untersten Ebene liegt die Hintergrundfarbe oder,
-mit **Transparent**, nichts: Der Bildschirm zeigt dort ein Schachbrett, und
-PNG- und WebP-Bilder behalten die Transparenz.
+subtrahieren, hartes Licht, weiches Licht, punktuelles Licht, farbig abwedeln,
+farbig nachbelichten, Ausschluss, Farbton, Sättigung, Farbe und Luminanz.
+Gemischt werden die Farbwerte, wie sie sind, so wie in Bildbearbeitungen;
+subtrahieren ist auf Grau zentriert, sodass zwei gleiche Farben ein mittleres
+Grau ergeben und nicht Schwarz. Unter der untersten Ebene liegt die
+Hintergrundfarbe oder, mit **Transparent**, nichts: Der Bildschirm zeigt dort
+ein Schachbrett, und PNG- und WebP-Bilder behalten die Transparenz.
+
+Die vier ab Farbton zerlegen die Farben: jeder nimmt das, wonach er benannt
+ist, von der Ebene und den Rest von dem, was darunter liegt. So gibt **Farbe**
+dem Bild darunter den Farbton und die Sättigung der Ebene und lässt seine
+Lichter und Schatten, wie sie sind, und **Luminanz** tut das Gegenteil; ein
+Grau hat keinen Farbton zu geben und lässt grau, worüber es liegt. Die beiden,
+die die Palette verschieben, die letzten der Liste, sind weiter unten
+beschrieben.
 
 ### Die Palette einer Ebene verschieben
 

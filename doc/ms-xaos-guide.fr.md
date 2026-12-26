@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Traduction du [guide en anglais](ms-xaos-guide.md) de la version 3.1. En cas
+> Traduction du [guide en anglais](ms-xaos-guide.md) de la version 3.2. En cas
 > de différence, l'original anglais fait foi.
 
 Un fork de [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tout ce que fait
@@ -1841,27 +1841,44 @@ dessiner une moitié comme le miroir de l'autre.
 ### Bords
 
 **Fractale → Coloriage intérieur → Bords**, et de même sous Coloriage
-extérieur, ne dessine de ce côté que les lignes où ses couleurs changent d'un
-coup, et rien entre elles. La boîte de dialogue demande leur épaisseur, en
-pixels, y compris en fractions de pixel ; à `0`, sa valeur de départ, le côté
-est colorié en entier. Les deux côtés sont séparés : des bords à l'extérieur
-autour d'un ensemble colorié à l'intérieur, l'inverse, ou des bords des deux
-côtés.
+extérieur, ne dessine de ce côté que les lignes où ses couleurs changent, et
+rien entre elles. La boîte de dialogue demande leur épaisseur, en pixels, y
+compris en fractions de pixel ; à `0`, sa valeur de départ, le côté est colorié
+en entier. Les deux côtés sont séparés : des bords à l'extérieur autour d'un
+ensemble colorié à l'intérieur, l'inverse, ou des bords des deux côtés.
 
-Les lignes dépendent du mode de coloriage. `iter` donne les bords des
-itérations et `binary decomposition` y ajoute les rayons externes ; un piège à
-orbite donne le contour de sa forme, et un pavage ses pavés. Les modes lisses
-de l'extérieur donnent les bords des itérations qu'ils lissent. Un dégradé
-n'est pas un bord, si raide soit-il, donc un mode intérieur qui ne fait que
-nuancer, comme `zmag`, laisse la ligne autour de l'ensemble. Une ligne a la
-couleur du plus lumineux de ses deux côtés ; là où un seul côté a des bords, la
-ligne autour de l'ensemble n'est dessinée que de ce côté, et elle est moitié
-moins épaisse.
+Les lignes dépendent des couleurs et de rien d'autre : ce qui compte est
+l'endroit de la palette où est la couleur, après la vitesse de coloration et la
+fonction, quoi que le mode utilise pour la calculer. `iter` donne les bords des
+itérations parce que ses couleurs y changent, `binary decomposition` y ajoute
+les rayons externes, un pavage donne ses pavés ; là où la couleur varie peu à
+peu, comme dans `smooth` ou `zmag`, il y a une ligne à chaque tronçon de
+palette, comme les courbes de niveau d'une carte. La ligne autour de l'ensemble
+est toujours là. Là où la couleur change d'un coup, une ligne a celle du plus
+lumineux de ses deux côtés ; là où un seul côté a des bords, la ligne autour de
+l'ensemble n'est dessinée que de ce côté, et elle est moitié moins épaisse.
+
+**Insensibilité au changement de palette** est ce dont la couleur avance sur la
+palette d'une ligne à la suivante. `1`, sa valeur de départ, est ce que vaut
+une itération de `iter` à une vitesse de coloration de un ; plus laisse de côté
+les petits changements, moins les fait ressortir, et à `0` tout changement est
+un bord et l'image est entière. C'est la palette qui compte, donc une palette
+plus lente a moins de lignes : à une vitesse de coloration de `0.5`, `iter`
+garde une itération sur deux, comme à `2`. Là où la couleur parcourt ce tronçon
+en moins que la largeur d'une ligne, les lignes se referment et l'image est
+pleine, avec les couleurs qu'elle a sans bords : certains modes avancent de
+centaines de couleurs et demandent un nombre plus grand. Ce qui est mesuré est
+l'endroit de la palette et non la couleur, donc une ligne continue aussi là où
+les couleurs de ses deux côtés sont égales par hasard. La couleur vraie et
+l'image d'un piège à orbite ne sont pas lues dans la palette et se
+reconnaissent à leurs couleurs, là où elles changent d'un coup, quel que soit
+le réglage.
 
 L'épaisseur est en pixels de l'image finie, la même à tout grossissement et
 avec n'importe quel anticrénelage ou sans : l'anticrénelage ne fait qu'adoucir
-les lignes. Pendant un zoom, les points qu'il garde ont les lignes de la taille
-à laquelle ils ont été calculés, et quand la vue s'arrête tous sont redessinés.
+les lignes. Pendant un zoom, les lignes grandissent et rétrécissent avec
+l'image, sont redessinées quand elles atteignent le double ou les deux tiers de
+leur épaisseur, et encore une fois quand la vue s'arrête.
 
 Entre les lignes il n'y a rien : on voit les calques du dessous, ou
 l'arrière-plan, ou, avec **Vue → Calques → Transparent**, le damier, et l'image
@@ -1870,12 +1887,13 @@ calque a les siens. Chaque point est comparé à ceux qui l'entourent, donc une
 image avec des bords demande plusieurs fois plus de temps.
 
 Une position les enregistre comme `(outedge 2.5)` et `(inedge 1)`, seulement
-quand ils ne sont pas nuls. Ils prennent la place des deux filtres de bords,
-qui travaillaient sur l'image finie ; les autres filtres de ce genre, 3D, champ
-d'étoiles, stéréogramme, entrelacement, flou de mouvement et relief, ont
-disparu aussi. Un fichier qui utilise l'un d'eux s'ouvre toujours et est
-dessiné sans lui, et un fichier qui utilise un filtre de bords est dessiné avec
-des bords d'un pixel des deux côtés.
+quand ils ne sont pas nuls, et l'insensibilité comme `(outedgeleast 4)` et
+`(inedgeleast 0.25)`, seulement quand elle ne vaut pas un. Ils prennent la
+place des deux filtres de bords, qui travaillaient sur l'image finie ; les
+autres filtres de ce genre, 3D, champ d'étoiles, stéréogramme, entrelacement,
+flou de mouvement et relief, ont disparu aussi. Un fichier qui utilise l'un
+d'eux s'ouvre toujours et est dessiné sans lui, et un fichier qui utilise un
+filtre de bords est dessiné avec des bords d'un pixel des deux côtés.
 
 ## Pièges à orbite
 
@@ -1937,6 +1955,12 @@ menus agissent sur celui qui est sélectionné : son coloriage, sa palette, son
 piège. La coche affiche et masque un calque, un double clic le renomme, et
 chaque changement est une étape de l'historique d'annulation.
 
+Les touches du programme marchent aussi dans le panneau, sur le calque
+sélectionné : `P` pour une autre palette, `+` et `-` pour la décaler de un, et
+les autres que montrent les menus. Seul reste au panneau ce dont a besoin la
+partie où l'on se trouve : les chiffres, `+` et `-` dans un nombre, les flèches
+haut et bas dans une liste, un nom pendant qu'on l'écrit.
+
 **Ajouter** crée un calque qui partage le calcul : un autre coloriage des mêmes
 orbites, calculées une seule fois quel que soit le nombre de ces calques.
 Changer la formule, les itérations ou le rayon d'échappement les change tous.
@@ -1949,13 +1973,21 @@ de la formule.
 
 Chaque calque a une opacité et une fusion : normal, produit, écran,
 incrustation, addition, différence, éclaircir, obscurcir, soustraire, lumière
-crue, lumière tamisée et lumière ponctuelle. Ce sont les valeurs des couleurs
-telles quelles qui se fondent, comme dans les logiciels de retouche ;
-soustraire est centrée sur le gris, si bien que deux couleurs égales donnent un
-gris moyen et non du noir. Les deux dernières, qui décalent la palette, sont
-décrites plus bas. Sous le calque le plus bas se trouve la couleur de fond ou,
-avec **Transparent**, rien : l'écran y montre un damier, et les images PNG et
-WebP gardent la transparence.
+crue, lumière tamisée, lumière ponctuelle, densité couleur -, densité couleur
++, exclusion, teinte, saturation, couleur et luminosité. Ce sont les valeurs
+des couleurs telles quelles qui se fondent, comme dans les logiciels de
+retouche ; soustraire est centrée sur le gris, si bien que deux couleurs égales
+donnent un gris moyen et non du noir. Sous le calque le plus bas se trouve la
+couleur de fond ou, avec **Transparent**, rien : l'écran y montre un damier, et
+les images PNG et WebP gardent la transparence.
+
+Les quatre à partir de teinte décomposent les couleurs : chacune prend au
+calque ce dont elle porte le nom, et le reste à ce qui est dessous. Ainsi
+**couleur** donne à l'image du dessous la teinte et la saturation du calque et
+laisse telles quelles ses lumières et ses ombres, et **luminosité** fait
+l'inverse ; un gris n'a pas de teinte à donner, et laisse gris ce qu'il
+recouvre. Les deux qui décalent la palette, dernières de la liste, sont
+décrites plus bas.
 
 ### Décaler la palette d'un calque
 

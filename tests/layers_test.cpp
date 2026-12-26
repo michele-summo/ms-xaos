@@ -440,7 +440,9 @@ static void test_blending(void)
     static const float want[BLENDS] = {0.5f,   0.125f, 0.625f, 0.25f,
                                        0.75f,  0.25f,  0.5f,   0.25f,
                                        0.375f, 0.25f,  0.25f,  0.25f,
-                                       0.5f,   0.5f};
+                                       0.5f,   0,      0.5f,   0.25f,
+                                       0.25f,  0.25f,  0.5f,   0.5f,
+                                       0.5f};
     int right = 0;
     for (int b = 0; b < BLENDS; b++) {
         float over[3] = {0.5f, 0.5f, 0.5f}, seen[4] = {0.25f, 0.25f, 0.25f, 1};
@@ -461,6 +463,13 @@ static void test_blending(void)
                 {BLEND_PIN_LIGHT, 0.7f, 0.8f, 0.7f},
                 {BLEND_PIN_LIGHT, 0.9f, 0.1f, 0.2f},
                 {BLEND_PIN_LIGHT, 0.1f, 0.1f, 0.1f},
+                {BLEND_COLOR_DODGE, 0.2f, 0.6f, 0.5f},
+                {BLEND_COLOR_DODGE, 0, 1, 0},
+                {BLEND_COLOR_DODGE, 0.1f, 1, 1},
+                {BLEND_COLOR_BURN, 0.8f, 0.4f, 0.5f},
+                {BLEND_COLOR_BURN, 1, 0, 1},
+                {BLEND_COLOR_BURN, 0.9f, 0, 0},
+                {BLEND_EXCLUSION, 0.2f, 0.8f, 0.68f},
                 {BLEND_SUBTRACT, 0.2f, 0.8f, 0.2f},
                 {BLEND_SUBTRACT, 0.8f, 0.2f, 0.8f},
                 {BLEND_SUBTRACT, 0.3f, 0.3f, 0.5f}};
@@ -472,7 +481,7 @@ static void test_blending(void)
         right += near(seen[0], m.want) && near(seen[2], m.want);
     }
     check(right == (int)(sizeof(more) / sizeof(more[0])),
-          "subtract and the hard, the soft and the pin light, by hand");
+          "subtract, the lights, dodge, burn and exclusion, by hand");
     /* no way leaves the range a screen has */
     right = 1;
     for (int b = 0; b < BLENDS; b++)
@@ -705,6 +714,87 @@ static int furthest(const struct view &a, const struct view &b)
     return most;
 }
 
+/* The ways that take a colour apart: what each has from the layer, and what
+ * from under it. */
+static float bright(const float c[3])
+{
+    return 0.299f * c[0] + 0.587f * c[1] + 0.114f * c[2];
+}
+static float tinted(const float c[3])
+{
+    return fmaxf(c[0], fmaxf(c[1], c[2])) - fminf(c[0], fminf(c[1], c[2]));
+}
+/* Whether two have the same hue: the same way off their greys. */
+static int same_hue(const float a[3], const float b[3])
+{
+    float x[3], y[3], apart = 0;
+    for (int k = 0; k < 3; k++) {
+        x[k] = (a[k] - bright(a)) / tinted(a);
+        y[k] = (b[k] - bright(b)) / tinted(b);
+        apart = fmaxf(apart, fabsf(x[k] - y[k]));
+    }
+    return apart < 0.01f;
+}
+static void test_colour_blending(void)
+{
+    static const int ways[4] = {BLEND_HUE, BLEND_SATURATION, BLEND_COLOR,
+                                BLEND_LUMINOSITY};
+    static const char *const say[4] = {
+        "hue has the layer's hue, and the rest from below",
+        "saturation the layer's, and the hue and the brightness from below",
+        "color the layer's hue and saturation, and the brightness from below",
+        "luminosity the layer's brightness, and the colour from below"};
+    int good[4] = {1, 1, 1, 1}, range = 1, met = 0;
+    for (int n = 0; n < 15625; n++) {
+        float c[6];
+        for (int k = 0, m = n; k < 6; k++, m /= 5)
+            c[k] = (m % 5) / 4.f;
+        const float *over = c, *under = c + 3;
+        for (int w = 0; w < 4; w++) {
+            float seen[4] = {under[0], under[1], under[2], 1};
+            layer_blend(ways[w], 1, over, seen);
+            for (int k = 0; k < 3; k++)
+                range &= seen[k] >= -1e-6f && seen[k] <= 1 + 1e-6f;
+            const float *light = w == 3 ? over : under;
+            const float *hue = w == 0 || w == 2 ? over : under;
+            const float *tint = w == 1 || w == 2 ? over : under;
+            good[w] &= fabsf(bright(seen) - bright(light)) < 1e-4f;
+            if (tinted(hue) == 0 || tinted(tint) == 0) {
+                /* a grey has no hue to give, nor any tint */
+                good[w] &= tinted(seen) < 1e-4f;
+                continue;
+            }
+            if (tinted(seen) < 0.01f)
+                continue;
+            good[w] &= same_hue(seen, hue);
+            /* as much of the tint as fits, and all of it where it does */
+            good[w] &= tinted(seen) <= tinted(tint) + 1e-4f;
+            int fits = 1;
+            for (int k = 0; k < 3; k++) {
+                const float whole =
+                    bright(light) + (hue[k] - bright(hue)) *
+                                        (tinted(tint) / tinted(hue));
+                fits &= whole >= 0 && whole <= 1;
+            }
+            met += fits;
+            good[w] &= !fits || fabsf(tinted(seen) - tinted(tint)) < 1e-3f;
+        }
+    }
+    for (int w = 0; w < 4; w++)
+        check(good[w], say[w]);
+    check(range && met > 1000, "and none of the four goes out of range");
+    /* a grey that remembers a tint gives none before it is asked for */
+    float grey[3] = {0.5f, 0.501f, 0.4995f}, seen[4] = {0.8f, 0.4f, 0.2f, 1};
+    layer_blend(BLEND_HUE, 1, grey, seen);
+    check(tinted(seen) < 1e-4f, "a grey that remembers a hue is a grey to them");
+    /* by hand, red over a dark blue, half of it there and half of the layer */
+    float red[3] = {1, 0, 0}, half[4] = {0, 0, 0.25f, 0.5f};
+    layer_blend(BLEND_COLOR, 0.5f, red, half);
+    const float y = 0.114f * 0.5f, r = y + 0.701f * (y / 0.299f);
+    check(near(half[0], 0.5f * (0.5f + 0.5f * r)) && near(half[1], 0) &&
+              near(half[2], 0.125f) && near(half[3], 0.75f),
+          "color over what is half there, by hand");
+}
 static void test_film(void)
 {
     int right = 1, back = 1;
@@ -773,7 +863,7 @@ static void test_light(void)
      * a black that remembers that much over nought, and a difference sums the
      * three of them: two steps at the most, but where the way itself is steep: overlay and the hard light double it at
      * each layer, and the soft light has four of it near black. */
-    int worst = 0, steep = 0;
+    int worst = 0, steep = 0, divides = 0;
     for (int way = 0; way < BLENDS; way++) {
         if (way == BLEND_ADD)
             continue;
@@ -785,14 +875,19 @@ static void test_light(void)
         const struct view was = drawn_view(c, &palettes[0]);
         l->light = light_as_it_is(1);
         const int d = furthest(drawn_view(c, &palettes[0]), was);
-        int &most_of = doubles ? steep : worst;
+        /* these divide by what may be next to nothing: the dodge and the burn
+         * by how far the layer is from white or black, the hue by how much
+         * tint it has */
+        const int parts = way == BLEND_COLOR_DODGE || way == BLEND_COLOR_BURN ||
+                          way == BLEND_HUE || way == BLEND_SATURATION;
+        int &most_of = parts ? divides : doubles ? steep : worst;
         most_of = d > most_of ? d : most_of;
     }
     snprintf(what, sizeof(what),
-             "and so are three layers, laid any way but added (%i, and %i "
-             "where the way is steep)",
-             worst, steep);
-    check(worst <= 2 && steep <= 4, what);
+             "and so are three layers, laid any way but added (%i, %i "
+             "where the way is steep, %i where it divides)",
+             worst, steep, divides);
+    check(worst <= 2 && steep <= 4 && divides <= 16, what);
     /* nothing of it stays for a picture without layers drawn after it */
     c->coloringmode = OutColormodeType::ColOut_trap;
     c->layers = NULL;
@@ -1663,9 +1758,15 @@ static void test_edges(void)
     c->outedge = (number_t)2.5;
     check(abs(line_width(c, 1, 4) - 10) <= 1, "in parts of a pixel too");
     c->outedge = 4;
-    set_colouring(c, OutColormodeType::ColOut_smooth, 0);
-    check(abs(line_width(c, 1, 2) - 8) <= 1,
-          "a smooth mode has the edges of what it smooths");
+    /* the points a zoom adds: as thick as those it keeps */
+    set_colouring(c, OutColormodeType::ColOut_iter, 0);
+    good = 1;
+    for (int times = 1; times <= 3; times++) {
+        c->edgepixel = times * (number_t)1 / 400;
+        good &= abs(line_width(c, 1, 2) - 4 * times) <= 1;
+    }
+    c->edgepixel = 0;
+    check(good, "and as wide on the plane as the points a zoom keeps have it");
 
     /* looked for at the point itself, the line is where the lattice has it */
     set_colouring(c, OutColormodeType::ColOut_iter, 0);
@@ -1708,6 +1809,252 @@ static void test_edges(void)
     free_fractalc(c);
 }
 
+/* A small picture point by point: where there is paint. */
+#ifdef USE_FLOAT128
+#define ACROSS 80
+#else
+#define ACROSS 200
+#endif
+struct drawing {
+    unsigned char on[ACROSS * ACROSS];
+};
+static struct drawing edges_drawn(struct fractal_context *c, struct palette *p,
+                                  number_t cr, number_t ci, number_t range)
+{
+    static struct drawing d;
+    const int width = picture.width, height = picture.height;
+    picture.width = picture.height = ACROSS;
+    picture.palette = p;
+    c->s.cr = cr;
+    c->s.ci = ci;
+    c->s.rr = c->s.ri = range;
+    set_fractalc(c, &picture);
+    for (int j = 0; j < ACROSS; j++)
+        for (int i = 0; i < ACROSS; i++)
+            d.on[j * ACROSS + i] =
+                calculate_layered(c->rs.nc + i * range / ACROSS,
+                                  c->rs.ni + j * range / ACROSS) != 0;
+    picture.width = width;
+    picture.height = height;
+    picture.palette = &palettes[0];
+    return d;
+}
+static int drawn(const struct drawing &d)
+{
+    int n = 0;
+    for (int k = 0; k < ACROSS * ACROSS; k++)
+        n += d.on[k];
+    return n;
+}
+/* How much of one is not in another. */
+static int beyond(const struct drawing &d, const struct drawing &other)
+{
+    int n = 0;
+    for (int k = 0; k < ACROSS * ACROSS; k++)
+        n += d.on[k] && !other.on[k];
+    return n;
+}
+/* Edges are told by how far along the palette the colours are. */
+static void test_edge_values(void)
+{
+    struct fractal_context *c = context(0);
+    c->layers = stack(1, 0);
+    c->layers->transparent = 1;
+    c->incoloringmode = 0;
+    c->outedge = 4;
+    const number_t cr = (number_t)-1.1, ci = (number_t)0.9, range = 1;
+
+    /* at one, iter has all its bands */
+    set_colouring(c, OutColormodeType::ColOut_iter, 0);
+    const struct drawing counts = edges_drawn(c, &palettes[0], cr, ci, range);
+    check(drawn(counts) > ACROSS && drawn(counts) < ACROSS * ACROSS / 2,
+          "a picture of the edges of the counts");
+    /* It is the palette that is measured, however the mode comes by it: twice
+     * the speed is half the way from one line to the next, on either side. */
+    for (int inset = 0; inset < 2; inset++)
+        for (int m = 0; m <= (inset ? 30 : OutColormodeClass::ColOut_tessell_iter);
+             m++) {
+            if (!inset && m == OutColormodeClass::ColOut_True_color)
+                continue;
+            set_colouring(c, inset ? 0 : m, inset ? m : 0);
+            c->outedge = inset ? 0 : 1;
+            c->inedge = inset;
+            number_t &least = inset ? c->inedgeleast : c->outedgeleast;
+            auto &speed = inset ? c->incolorspeed : c->outcolorspeed;
+            /* and half the speed twice the way, which is the same again */
+            struct drawing d[4];
+            const int all = m < 3 ? 4 : 2;
+            for (int k = 0; k < all; k++) {
+                speed = k == 1 ? 2 : k == 3 ? (number_t)0.5 : 1;
+                least = k == 0 ? (number_t)0.5 : k == 2 ? 2 : 1;
+                d[k] = edges_drawn(c, &palettes[0], inset ? (number_t)-0.4 : cr,
+                                   inset ? (number_t)0.4 : ci, range);
+            }
+            speed = 1;
+            least = 1;
+            snprintf(what, sizeof(what),
+                     "%s %d has its lines by the palette and its speed",
+                     inset ? "inside" : "outside", m);
+            check(!memcmp(&d[0], &d[1], sizeof(d[0])) &&
+                      (all < 4 || !memcmp(&d[2], &d[3], sizeof(d[0]))),
+                  what);
+        }
+    c->inedge = 0;
+    c->outedge = 4;
+    /* and where the colours all but stand still there are none, count or no
+     * count */
+    for (int m : {0, 7, 9, 11, 18}) {
+        set_colouring(c, m, 0);
+        c->outcolorspeed = (number_t)1e-6;
+        snprintf(what, sizeof(what), "outside %d has none in a single colour",
+                 m);
+        check(!drawn(edges_drawn(c, &palettes[0], 2, 2, 2)), what);
+        c->outcolorspeed = 1;
+    }
+    static unsigned int one[249];
+    for (int i = 0; i < 249; i++)
+        one[i] = 0xff808080;
+    struct palette grey = palettes[0];
+    grey.pixels = one;
+    set_colouring(c, OutColormodeType::ColOut_iter, 0);
+    const struct drawing same_colour = edges_drawn(c, &grey, cr, ci, range);
+    check(!beyond(counts, same_colour) && !beyond(same_colour, counts),
+          "nor when every colour is the same");
+
+    /* There is one at every so much, though the colour gets there by degrees:
+     * twice as many at half the step, those there were among them. */
+    for (int m : {1, 2, 7, 9, 10, 12, 18, 19}) {
+        set_colouring(c, m, 0);
+        c->outedge = 1;
+        /* this one spreads over as many entries as the palette has, which are
+         * few here, but in 256ths of one */
+        c->outcolorspeed =
+            m == OutColormodeClass::ColOut_smooth_log ? 32 : 1;
+        struct drawing before = edges_drawn(c, &palettes[0], -2, 2, 2);
+        const int first = drawn(before);
+        int within = 1;
+        for (int k = 0; k < 3; k++) {
+            c->outedgeleast /= 2;
+            const struct drawing d = edges_drawn(c, &palettes[0], -2, 2, 2);
+            within &= !beyond(before, d);
+            before = d;
+        }
+        snprintf(what, sizeof(what),
+                 "outside %d has more lines the finer the step", m);
+        check(within && drawn(before) > first + ACROSS, what);
+        c->outedgeleast = 1;
+        c->outcolorspeed = 1;
+    }
+    /* and in the right place: iter+imag so far out that the orbit is over when
+     * it begins, and what is coloured is the imag of the point itself */
+    set_colouring(c, OutColormodeType::ColOut_iter_plus_imag, 0);
+    c->outedgeleast = (number_t)0.25;
+    int placed = 1, lines = 0;
+    picture.width = picture.height = 200;
+    c->s.cr = 3;
+    c->s.ci = (number_t)1.0007;
+    c->s.rr = c->s.ri = 1;
+    set_fractalc(c, &picture);
+    for (int j = 2; j < 198; j++) {
+        const number_t half = (number_t)1 / 400;
+        const number_t y = c->rs.ni + j * (number_t)1 / 200;
+        const auto step = [&](number_t v) {
+            return (int)nfloor(v * 4);
+        };
+        const int edge = step(y - half) != step(y + half) ||
+                         step(y) != step(y - half);
+        lines += edge;
+        placed &= !edge || calculate_layered(3, y) != 0;
+    }
+    check(placed && lines > 1, "at every quarter of what is added");
+    /* where they close up it is the picture there would be without them,
+     * the way up to infinity and all */
+    for (int m : {3, 4}) {
+        set_colouring(c, m, 0);
+        c->outedgeleast = 1;
+        c->s.cr = 3;
+        c->s.ci = (number_t)0.0007;
+        c->s.rr = c->s.ri = (number_t)0.05;
+        unsigned int with[200];
+        int full = 1, near = 0;
+        c->outedge = 4;
+        set_fractalc(c, &picture);
+        for (int j = 0; j < 200; j++)
+            with[j] = calculate_layered(
+                3, c->rs.ni + j * (number_t)0.05 / 200);
+        c->outedge = 0;
+        set_fractalc(c, &picture);
+        layers_prepare(c, &picture);
+        for (int j = 0; j < 200; j++) {
+            const number_t y = c->rs.ni + j * (number_t)0.05 / 200;
+            /* but for the one line where it changes sides */
+            if (nfabs(y) < (number_t)0.05 / 60)
+                continue;
+            near += with[j] != 0;
+            full &= with[j] == 0 || with[j] == calculate_layered(3, y);
+        }
+        snprintf(what, sizeof(what),
+                 "outside %d has its own colours where the lines close up", m);
+        check(full && near > 150, what);
+    }
+    /* any change at all is an edge at nought */
+    set_colouring(c, OutColormodeType::ColOut_iter_plus_imag, 0);
+    c->outedge = 4;
+    c->outedgeleast = 0;
+    check(drawn(edges_drawn(c, &palettes[0], 3, (number_t)1.0007, 1)) ==
+              ACROSS * ACROSS,
+          "at none the picture is whole");
+    c->outedgeleast = 1;
+
+    /* and a line beside a break keeps the colour it has: that is no running */
+    set_colouring(c, OutColormodeType::ColOut_binary_decomposition, 0);
+    picture.width = picture.height = 200;
+    c->s.cr = 3;
+    c->s.ci = 0;
+    c->s.rr = c->s.ri = 1;
+    c->outedge = 0;
+    set_fractalc(c, &picture);
+    layers_prepare(c, &picture);
+    const unsigned int up = calculate_layered(3, (number_t)0.1),
+                       down = calculate_layered(3, (number_t)-0.1);
+    c->outedge = 4;
+    set_fractalc(c, &picture);
+    int kept = up != down;
+    for (int j = -1; j <= 1; j++) {
+        const unsigned int on = calculate_layered(3, (number_t)j / 200);
+        kept &= on == up || on == down;
+    }
+    check(kept, "a line has the colour of one of its two sides");
+    picture.width = 320;
+    picture.height = 240;
+
+    /* a step of more than one */
+    set_colouring(c, OutColormodeType::ColOut_iter, 0);
+    c->outedgeleast = 2;
+    const struct drawing seconds =
+        edges_drawn(c, &palettes[0], cr, ci, range);
+    check(drawn(seconds) > ACROSS && !beyond(seconds, counts) &&
+              drawn(seconds) < drawn(counts),
+          "a step of two leaves out every other count");
+    /* a little more than one leaves out one now and then, and not them all */
+    c->outedgeleast = (number_t)1.1;
+    const struct drawing most = edges_drawn(c, &palettes[0], cr, ci, range);
+    check(!beyond(most, counts) && drawn(most) * 10 > drawn(counts) * 8,
+          "and one a little over one, few");
+    c->outedgeleast = 2;
+    set_colouring(c, OutColormodeType::ColOut_binary_decomposition, 0);
+    const struct drawing rays = edges_drawn(c, &palettes[0], 2, 0, 1);
+    c->outedgeleast = 1;
+    const struct drawing both = edges_drawn(c, &palettes[0], 2, 0, 1);
+    check(drawn(rays) && drawn(rays) < drawn(both) && !beyond(rays, both),
+          "but not the rays, which are more");
+    c->outedgeleast = 1000;
+    check(!drawn(edges_drawn(c, &palettes[0], 2, 0, 1)),
+          "until more than they are is asked for");
+    c->layers = NULL;
+    free_fractalc(c);
+}
+
 /* The palette probe asks about the layer edited, whatever is over it. */
 static void test_probe(void)
 {
@@ -1741,6 +2088,7 @@ int main(void)
     test_blending();
     test_background();
     test_shifting();
+    test_colour_blending();
     test_film();
     test_light();
     test_remembering();
@@ -1751,6 +2099,7 @@ int main(void)
     test_drawings();
     test_julia_window();
     test_edges();
+    test_edge_values();
     test_probe();
     printf(failures ? "\n%d failed\n" : "\nall passed\n", failures);
     return failures != 0;

@@ -868,6 +868,12 @@ static void save_state(struct uih_context *uih)
     if (s->fcontext->inedge != uih->fcontext->inedge)
         save_floatc(uih, "inedge", uih->fcontext->inedge),
             s->fcontext->inedge = uih->fcontext->inedge;
+    if (s->fcontext->outedgeleast != uih->fcontext->outedgeleast)
+        save_floatc(uih, "outedgeleast", uih->fcontext->outedgeleast),
+            s->fcontext->outedgeleast = uih->fcontext->outedgeleast;
+    if (s->fcontext->inedgeleast != uih->fcontext->inedgeleast)
+        save_floatc(uih, "inedgeleast", uih->fcontext->inedgeleast),
+            s->fcontext->inedgeleast = uih->fcontext->inedgeleast;
     save_traps(uih);
     if (s->fcontext->pndefault != uih->fcontext->pndefault)
         save_onoffc(uih, "pndefault", uih->fcontext->pndefault),
@@ -1163,6 +1169,7 @@ int uih_save_enable(struct uih_context *uih, xio_file f, int mode)
     s->fcontext->incolorfrequency = 1;
     s->fcontext->incolorperiodicfun = 0;
     s->fcontext->inedge = s->fcontext->outedge = 0;
+    s->fcontext->inedgeleast = s->fcontext->outedgeleast = 1;
     s->fcontext->indecompsectors = s->fcontext->outdecompsectors = 0;
     s->fcontext->indecomprotation = s->fcontext->outdecomprotation = 0;
     s->fcontext->indecompof = 0;

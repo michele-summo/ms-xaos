@@ -1134,6 +1134,18 @@ void uih_do_fractal(uih_context *c)
     }
 
     tl_reset_timer(c->doittimer);
+    if (c->edgeversion != c->fcontext->version)
+        c->edgesize = 0;
+    const number_t edges = layers_edged(c->fcontext, c->image);
+    if (edges > 0 && c->edgesize > 0 && 2 * edges < 3 * c->edgesize &&
+        2 * edges > c->edgesize)
+        c->fcontext->edgepixel = c->edgesize;
+    else {
+        if (edges > 0 && c->edgesize > 0)
+            c->fcontext->version++;
+        c->edgesize = edges;
+    }
+    c->edgeversion = c->fcontext->version;
     c->indofractal = 1;
     if (c->recalculatemode < UIH_PALETTEDRAW) {
         if (c->queue->palettechg != NULL)
@@ -1146,10 +1158,7 @@ void uih_do_fractal(uih_context *c)
             c->uifilter->previous, c->interruptiblemode ? INTERRUPTIBLE : 0,
             time);
     c->indofractal = 0;
-    if (c->edgeversion != c->fcontext->version) {
-        c->edgeversion = c->fcontext->version;
-        c->edgesize = layers_edged(c->fcontext, c->image);
-    }
+    c->fcontext->edgepixel = 0;
 
     if (!(c->flags & ROTATE_INSIDE_CALCULATION))
         uih_cycling_continue(c);
@@ -1989,10 +1998,11 @@ int uih_update(uih_context *c, int mousex, int mousey, int mousebuttons)
         inmovement = 1;
     if (!inmovement && !c->recalculatemode && !c->display && !c->play) {
         /* A zoom keeps the points it has, with the edges as thick as they
-         * were for the size it had then. Once it rests they are drawn again,
-         * all for this one. */
+         * were for the size it had then, and draws the new ones the same. Once
+         * it rests they are drawn again, all for this one. */
         const number_t size = layers_edged(c->fcontext, c->image);
-        if (size > 0 && nfabs(size - c->edgesize) > size * (number_t)1e-6) {
+        if (size > 0 &&
+            nfabs(size - c->edgesize) > size * (number_t)1e-6) {
             uih_recalculate(c);
             inmovement = 1;
         }
@@ -2245,6 +2255,22 @@ void uih_setedge(uih_context *c, int inset, number_t thickness)
         thickness = EDGE_MOST;
     if (*edge != thickness) {
         *edge = thickness;
+        c->fcontext->version++;
+        uih_newimage(c);
+    }
+}
+
+/* And how far from one to the next; see inedgeleast. */
+void uih_setedgeleast(uih_context *c, int inset, number_t least)
+{
+    number_t *now =
+        inset ? &c->fcontext->inedgeleast : &c->fcontext->outedgeleast;
+    if (!(least > 0))
+        least = 0;
+    if (least > EDGE_LEAST_MOST)
+        least = EDGE_LEAST_MOST;
+    if (*now != least) {
+        *now = least;
         c->fcontext->version++;
         uih_newimage(c);
     }
@@ -2981,6 +3007,8 @@ void uih_initstate(struct uih_context *uih)
     uih_setincolorperiodicfun(uih, 0);
     uih_setedge(uih, 1, 0);
     uih_setedge(uih, 0, 0);
+    uih_setedgeleast(uih, 1, 1);
+    uih_setedgeleast(uih, 0, 1);
     uih_setoutcolorspeed(uih, 1.0);
     uih_setoutcolorfun(uih, 0);
     uih_setoutcolorshift(uih, 0);

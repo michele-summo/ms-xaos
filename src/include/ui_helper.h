@@ -167,7 +167,9 @@ struct uih_context {
     int dirty;      /*1 if image is inexact */
     int inanimation;              /*1 if uih_update wants to be called soon */
     /* the calculation the image on the screen began with, and the size its
-     * pixels had then, for the edges of a layer: see layers_edged */
+     * pixels had then, for the edges of a layer: see layers_edged. A zoom draws
+     * the points it adds for that size too, until it is half what it was or
+     * half as much again, and then all of them for the one there is */
     int edgeversion;
     number_t edgesize;
     int fastanimation;            /*1 if animation needs to be fast */
@@ -472,6 +474,7 @@ void uih_setincolorfun(uih_context *c, int func);
 void uih_setincolorshift(uih_context *c, int shift);
 void uih_setincolorfrequency(uih_context *c, number_t frequency);
 void uih_setedge(uih_context *c, int inset, number_t thickness);
+void uih_setedgeleast(uih_context *c, int inset, number_t least);
 void uih_setincolorperiodicfun(uih_context *c, int func);
 void uih_setdecomposition(uih_context *c, int inset, int sectors,
                           number_t rotation, int of, int radial,

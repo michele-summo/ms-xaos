@@ -44,6 +44,13 @@ const char *const layer_blends[] = {
     QT_TRANSLATE_NOOP("Dialog", "hard-light"),
     QT_TRANSLATE_NOOP("Dialog", "soft-light"),
     QT_TRANSLATE_NOOP("Dialog", "pin-light"),
+    QT_TRANSLATE_NOOP("Dialog", "color-dodge"),
+    QT_TRANSLATE_NOOP("Dialog", "color-burn"),
+    QT_TRANSLATE_NOOP("Dialog", "exclusion"),
+    QT_TRANSLATE_NOOP("Dialog", "hue"),
+    QT_TRANSLATE_NOOP("Dialog", "saturation"),
+    QT_TRANSLATE_NOOP("Dialog", "color"),
+    QT_TRANSLATE_NOOP("Dialog", "luminosity"),
     QT_TRANSLATE_NOOP("Dialog", "shift-palette-up"),
     QT_TRANSLATE_NOOP("Dialog", "shift-palette-down"), NULL};
 
@@ -65,6 +72,9 @@ struct plan_layer {
      * lattice; nought paints that side whole. And a number no other layer of
      * the plan has */
     number_t reach[2];
+    /* and how much of the palette, in 256ths of an entry, there is from one
+     * edge to the next */
+    double least[2];
     int id;
     /* its palette as light, while the colours are kept so */
     struct light_table light;
@@ -93,11 +103,13 @@ static struct {
 #define EDGE_REACH (EDGE_MOST * 4)
 #define EDGE_FURTHEST ((1 << 20) - 4 * EDGE_REACH)
 struct edge_kept {
-    std::atomic<uint64_t> check, colour;
+    std::atomic<uint64_t> check, colour, place;
 };
 static struct {
     number_t x, y, dx, dy;
     int exact; /* no lattice: a point is looked around where it stands */
+    /* how many times the size of the picture's own pixels the edges go by is */
+    number_t scale;
     unsigned int picture;
     /* what is kept lies as the picture does, in rows that take the place of
      * those far enough above them, so that what is near is near in memory;
@@ -308,6 +320,8 @@ static void add_layer(struct plan_layer *l, const struct fractal_context *from,
      * wide a line is drawn along it */
     l->reach[0] = l->context.outedge * img->samples;
     l->reach[1] = l->context.inedge * img->samples;
+    l->least[0] = (double)l->context.outedgeleast * 256;
+    l->least[1] = (double)l->context.inedgeleast * 256;
     l->id = id;
     l->smooth = wants_smooth(&l->context, palette) &&
                 g->context.currentformula->smooth_calculate != NULL;
@@ -322,7 +336,14 @@ static void edges_prepare(const struct fractal_context *context,
                           const struct image *img)
 {
     lattice.exact = 0;
-    if (!(layers_edged(context, img) > 0)) {
+    lattice.scale = 1;
+    const number_t pixel = layers_edged(context, img);
+    if (pixel > 0 && context->edgepixel > 0 &&
+        nfabs(context->edgepixel - pixel) > pixel * (number_t)1e-6) {
+        lattice.exact = 1;
+        lattice.scale = context->edgepixel / pixel;
+    }
+    if (!(pixel > 0)) {
         if (!lattice.kept.empty())
             std::vector<struct edge_kept>().swap(lattice.kept);
         return;
@@ -332,13 +353,13 @@ static void edges_prepare(const struct fractal_context *context,
     lattice.dx = (context->rs.mc - context->rs.nc) / img->width / 2;
     lattice.dy = (context->rs.mi - context->rs.ni) / img->height / 2;
     /* All of a small picture, and of a large one the rows around the one being
-     * drawn, in 64 megabytes. */
+     * drawn, in 48 megabytes. */
     lattice.across = 64;
     while (lattice.across < 2 * img->width)
         lattice.across *= 2;
     lattice.down = 64;
     while (lattice.down < 2 * img->height &&
-           (size_t)lattice.down * lattice.across < (size_t)1 << 22)
+           (size_t)lattice.down * lattice.across < (size_t)1 << 21)
         lattice.down *= 2;
     const size_t places = (size_t)lattice.down * lattice.across;
     /* What was kept for another picture is told by its number; only when the
@@ -504,13 +525,17 @@ static float luma(const float rgb[3])
 /* --- the edges ------------------------------------------------------------
  *
  * A layer that draws its edges is looked at around each point as well as at
- * it, on opposite sides at half the thickness. Three points in a row with an
- * edge among them are two of one colour and one of another, and the middle
- * one is not half way between its neighbours; along a gradient it is, however
- * steep. Where a gradient bends it is not either, and that is told from an
- * edge by looking closer: a gradient has the less of a step in it the shorter
- * the way, and an edge all of it. So bands have edges, and the pictures of
- * traps, and a smooth colouring only where it breaks off.
+ * it, on opposite sides at half the thickness. What is compared is not the
+ * colours, which may happen to be the same either side of an edge, but where on
+ * the palette they were read, before that was wrapped round it: after the
+ * colouring speed, the function and the shift, and with nothing said of how the
+ * mode came by it. There is an edge at every so many entries, as a map has its
+ * contours, whether the place gets there by degrees or at once: they are the
+ * outlines the picture would have with so many entries made one. At one, iter
+ * has all its bands; with the palette going by at half the speed, every other.
+ * Beside those there is the line round the set. Only what has no place on the
+ * palette, a picture that traps or true colour, is told by its colours, and
+ * there a step has to be taken at once.
  *
  * It is each point's own business, worked out from the fractal and not from
  * the pixels around: the antialiasing takes its samples of the lines as of
@@ -519,20 +544,12 @@ static float luma(const float rgb[3])
  * The points around one are around its neighbours too. They are all taken from
  * a lattice of half the distance between the picture's own, and what was seen
  * there is kept, so that a picture takes the time of two or three and not of
- * nine. A zoom draws points off the lattice, which are taken for the nearest
- * on it until the view rests and all are drawn again. */
+ * nine. A zoom draws points off the lattice, which are looked around where they
+ * stand, as far as the points it keeps were (edgepixel), until the view rests
+ * and all are drawn again. */
 
-static float paint_step(const float a[4], const float b[4])
-{
-    float step = 0;
-    for (int k = 0; k < 4; k++)
-        step = std::fabs(a[k] - b[k]) > step ? std::fabs(a[k] - b[k]) : step;
-    return step;
-}
-
-/* What a layer paints at a place on the lattice, or between two; and whether
- * that is inside. A smooth colouring runs on from one count to the next and
- * has no edges: they are those of the counts, which it smooths. */
+/* What a layer paints at a place on the lattice, or between two, as it would
+ * without edges; and whether that is inside. */
 static int edge_paint(const struct plan_layer &l, number_t i, number_t j,
                        const struct palette &palette, number_t shift,
                        struct layer_paint *p)
@@ -542,16 +559,35 @@ static int edge_paint(const struct plan_layer &l, number_t i, number_t j,
     rotateback(l.context, x, y);
     follow(plan.groups[l.group], x, y, orbit);
     paint(l, orbit, palette, p, shift,
-          l.smooth && (orbit.inside || !(l.reach[0] > 0)));
+          l.smooth);
     return orbit.inside;
 }
 
 /* What is seen there: a colour by how much there is of it, that, and whether it
- * is inside, sixteen bits a part, less one for the side. */
-static uint64_t edge_look(const struct plan_layer &l, number_t i, number_t j)
+ * is inside, sixteen bits a part, less one for the side; or, where the image
+ * holds entries of a palette, the entry and the side. Then the place on the
+ * palette it was read at, in 256ths of an entry, and no number where there is
+ * none. */
+struct edge_point {
+    uint64_t colour;
+    double place;
+};
+static struct edge_point edge_look(const struct plan_layer &l, number_t i,
+                                   number_t j)
 {
     struct layer_paint p;
+    struct edge_point point;
     const int inside = edge_paint(l, i, j, l.palette, 0, &p);
+    /* held to what a double tells apart, and what is no number to nought */
+    point.place = !p.placed              ? NAN
+                  : !(p.place == p.place) ? 0
+                  : p.place > EDGE_VALUE  ? EDGE_VALUE
+                  : p.place < -EDGE_VALUE ? -EDGE_VALUE
+                                          : (double)p.place;
+    if (!truecolour(&l.palette)) {
+        point.colour = (uint64_t)p.pixel << 1 | (uint64_t)(inside != 0);
+        return point;
+    }
     const float a = p.alpha < 0 ? 0 : p.alpha > 1 ? 1 : p.alpha;
     float rgb[3] = {0, 0, 0};
     uint64_t colour = 0;
@@ -563,45 +599,118 @@ static uint64_t edge_look(const struct plan_layer &l, number_t i, number_t j)
                  (uint64_t)((part < 0 ? 0 : part > 1 ? 1 : part) * 65535 +
                             0.5f);
     }
-    return colour << 16 | (uint64_t)(a * 32767 + 0.5f) << 1 |
-           (uint64_t)(inside != 0);
+    point.colour = colour << 16 | (uint64_t)(a * 32767 + 0.5f) << 1 |
+                   (uint64_t)(inside != 0);
+    return point;
 }
-static int edge_side(uint64_t colour) { return (int)(colour & 1); }
-static void edge_parts(uint64_t colour, float seen[4])
+static int edge_side(const struct edge_point &p) { return (int)(p.colour & 1); }
+static void edge_parts(const struct edge_point &p, float seen[4])
 {
     for (int k = 0; k < 3; k++)
-        seen[k] = (float)(int)(colour >> (48 - 16 * k) & 65535) / 65535;
-    seen[3] = (float)(int)(colour >> 1 & 32767) / 32767;
+        seen[k] = (float)(int)(p.colour >> (48 - 16 * k) & 65535) / 65535;
+    seen[3] = (float)(int)(p.colour >> 1 & 32767) / 32767;
 }
 
 /* The same through what is kept. Any thread may be writing an entry while
- * another reads it: the two halves then do not belong together, which the
- * first, being the place combined with the second, tells. */
-static uint64_t edge_seen(const struct plan_layer &l, int i, int j)
+ * another reads it: the parts then do not belong together, which the first,
+ * being the place combined with the others, tells. */
+static struct edge_point edge_seen(const struct plan_layer &l, int i, int j)
 {
     const uint64_t place = (uint64_t)lattice.picture << 45 |
                            (uint64_t)l.id << 40 |
                            (uint64_t)(uint32_t)(i + 2 * EDGE_REACH) << 20 |
                            (uint64_t)(uint32_t)(j + 2 * EDGE_REACH);
+    const auto together = [](uint64_t a, uint64_t b) {
+        return a ^ (b << 21 | b >> 43);
+    };
     /* the layers take turns at the rows; a place with no room of its own is
      * only worked out more than once */
     const int row = (int)((unsigned)j + (unsigned)l.id * 13) & (lattice.down - 1);
     struct edge_kept &kept =
         lattice.kept[(size_t)row * lattice.across + (i & (lattice.across - 1))];
-    uint64_t colour = kept.colour.load(std::memory_order_relaxed);
-    if ((kept.check.load(std::memory_order_relaxed) ^ colour) != place) {
-        colour = edge_look(l, i, j);
-        kept.colour.store(colour, std::memory_order_relaxed);
-        kept.check.store(place ^ colour, std::memory_order_relaxed);
+    struct edge_point point;
+    point.colour = kept.colour.load(std::memory_order_relaxed);
+    uint64_t value = kept.place.load(std::memory_order_relaxed);
+    if ((kept.check.load(std::memory_order_relaxed) ^
+         together(point.colour, value)) != place) {
+        point = edge_look(l, i, j);
+        memcpy(&value, &point.place, sizeof(value));
+        kept.colour.store(point.colour, std::memory_order_relaxed);
+        kept.place.store(value, std::memory_order_relaxed);
+        kept.check.store(place ^ together(point.colour, value),
+                         std::memory_order_relaxed);
+        return point;
     }
-    return colour;
+    memcpy(&point.place, &value, sizeof(value));
+    return point;
 }
 
-/* Whether the step from one point to another, di and dj on, is taken at once:
- * the way is halved three times, keeping to the half with more of it. */
-static int edge_breaks(const struct plan_layer &l, number_t i, number_t j,
-                       number_t di, number_t dj, const float from[4],
-                       const float to[4])
+/* Whether two points are apart: on two sides, one with a place on the palette
+ * and one with none, or with an edge between their places. */
+static int edge_apart(const struct plan_layer &l, const struct edge_point &a,
+                      const struct edge_point &b)
+{
+    if (edge_side(a) != edge_side(b) ||
+        std::isnan(a.place) != std::isnan(b.place))
+        return 1;
+    if (std::isnan(a.place) || a.place == b.place)
+        return 0;
+    const double step = l.least[edge_side(a)];
+    /* any change at all, at nought; and a place that is meant to be at an edge
+     * and misses it by its last digit is there */
+    return !(step > 0) || std::floor(a.place / step + 1e-6) !=
+                              std::floor(b.place / step + 1e-6);
+}
+
+/* Whether the place on the palette jumps between a point and one of those di
+ * and dj off it on either side, and does not get there by degrees: a jump is
+ * all in one half of the way, however short the way. */
+static int edge_jumps(const struct plan_layer &l, number_t i, number_t j,
+                      number_t di, number_t dj, struct edge_point from,
+                      const struct edge_point side[2])
+{
+    for (int k = 0; k < 2; k++)
+        if (edge_side(side[k]) != edge_side(from) ||
+            std::isnan(side[k].place) || std::isnan(from.place))
+            return 1;
+    const double way[2] = {std::fabs(side[0].place - from.place),
+                           std::fabs(side[1].place - from.place)};
+    const int back = way[1] > way[0];
+    /* flat on one side, or as steep on both */
+    if (way[!back] == 0)
+        return 1;
+    if (way[back] < 1.25 * way[!back])
+        return 0;
+    struct edge_point to = side[back];
+    if (back)
+        di = -di, dj = -dj;
+    for (int half = 0; half < EDGE_HALVES; half++) {
+        di /= 2;
+        dj /= 2;
+        const struct edge_point middle = edge_look(l, i + di, j + dj);
+        if (std::isnan(middle.place))
+            return 1;
+        if (std::fabs(middle.place - from.place) >
+            std::fabs(to.place - middle.place))
+            to = middle;
+        else
+            from = middle, i += di, j += dj;
+    }
+    return std::fabs(to.place - from.place) > way[back] / 2;
+}
+
+/* The same for what has only a colour: whether the step from one point to
+ * another is taken at once. */
+static float paint_step(const float a[4], const float b[4])
+{
+    float step = 0;
+    for (int k = 0; k < 4; k++)
+        step = std::fabs(a[k] - b[k]) > step ? std::fabs(a[k] - b[k]) : step;
+    return step;
+}
+static int edge_steps(const struct plan_layer &l, number_t i, number_t j,
+                      number_t di, number_t dj, const float from[4],
+                      const float to[4])
 {
     const float all = paint_step(from, to);
     float a[4], b[4], step = all;
@@ -622,25 +731,33 @@ static int edge_breaks(const struct plan_layer &l, number_t i, number_t j,
     return step * 255 * 2 >= EDGE_STEP && step >= 0.3f * all;
 }
 
-/* Entries of a palette in place of colours: the same or not. */
-static void edge_entries(const struct plan_layer &l, number_t i, number_t j,
-                         number_t reach, struct layer_paint *p)
+/* Whether there is an edge between a point and those di and dj off it on
+ * either side. */
+static int edge_between(const struct plan_layer &l, number_t i, number_t j,
+                        number_t di, number_t dj, const struct edge_point &here,
+                        const struct edge_point side[2])
 {
-    struct layer_paint side;
-    const int inside = edge_paint(l, i, j, l.palette, 0, p);
-    for (int look = 0; look < 4; look++) {
-        const number_t by = look & 1 ? -reach : reach;
-        const int there = edge_paint(l, look < 2 ? i + by : i,
-                                     look < 2 ? j : j + by, l.palette, 0,
-                                     &side);
-        if (side.pixel != p->pixel) {
-            if (p->pixel == l.palette.pixels[0] &&
-                (there == inside || l.reach[there] > 0))
-                *p = side;
-            return;
-        }
+    if (edge_apart(l, here, side[0]) || edge_apart(l, here, side[1]))
+        return 1;
+    if (!std::isnan(here.place))
+        return 0;
+    if (side[0].colour == here.colour && side[1].colour == here.colour)
+        return 0;
+    if (!truecolour(&l.palette))
+        return 1;
+    float middle[4], seen[2][4], step = 0;
+    edge_parts(here, middle);
+    edge_parts(side[0], seen[0]);
+    edge_parts(side[1], seen[1]);
+    for (int k = 0; k < 4; k++) {
+        const float bend = std::fabs(seen[0][k] - 2 * middle[k] + seen[1][k]);
+        step = bend > step ? bend : step;
     }
-    p->pixel = l.palette.pixels[0];
+    if (step * 255 < EDGE_STEP)
+        return 0;
+    const int back = paint_step(middle, seen[1]) > paint_step(middle, seen[0]);
+    return edge_steps(l, i, j, back ? -di : di, back ? -dj : dj, middle,
+                      seen[back]);
 }
 
 /* The edges of a layer at a point, given as calculate_layered is, as far off
@@ -651,75 +768,85 @@ static void paint_edge(const struct plan_layer &l, number_t x, number_t y,
     my_rotate(l.context, x, y);
     number_t i = (x - lattice.x) / lattice.dx;
     number_t j = (y - lattice.y) / lattice.dy;
-    if (!truecolour(&l.palette)) {
-        edge_entries(l, i, j, reach, p);
-        return;
-    }
     number_t slope = reach * nsqrt((number_t)0.5);
-    if (!lattice.exact) {
+    /* A line as wide as the points are apart is as good as they can show it
+     * along the axes; a wider one is to be as wide across a slope. */
+    const int looks = nfloor(reach + (number_t)0.5) < 3 ? 2 : 4;
+    if (!lattice.exact || lattice.scale != 1) {
+        reach = nfloor(reach + (number_t)0.5);
+        reach = reach < 1 ? (number_t)1 : reach;
+        slope = nfloor(slope + (number_t)0.5);
+    }
+    if (lattice.exact) {
+        reach *= lattice.scale;
+        slope *= lattice.scale;
+    } else {
         i = nfloor(i / 2 + (number_t)0.5) * 2;
         j = nfloor(j / 2 + (number_t)0.5) * 2;
         /* and the view may have run off the picture it began as */
         if (!(i > -EDGE_REACH && i < EDGE_FURTHEST && j > -EDGE_REACH &&
               j < EDGE_FURTHEST))
             i = j = 0;
-        reach = nfloor(reach + (number_t)0.5);
-        reach = reach < 1 ? (number_t)1 : reach;
-        slope = nfloor(slope + (number_t)0.5);
     }
     const auto see = [&](number_t di, number_t dj) {
         return lattice.exact ? edge_look(l, i + di, j + dj)
                              : edge_seen(l, (int)(i + di), (int)(j + dj));
     };
-    /* A line as wide as the points are apart is as good as they can show it
-     * along the axes; a wider one is to be as wide across a slope. */
-    const int looks = reach < 3 ? 2 : 4;
-    const uint64_t middle = see(0, 0);
-    float here[4], seen[2][4];
-    edge_parts(middle, here);
+    const struct edge_point here = see(0, 0);
     for (int look = 0; look < looks; look++) {
         const number_t di = look == 0 ? reach : look == 1 ? (number_t)0 : slope;
         const number_t dj = look == 0   ? (number_t)0
                             : look == 1 ? reach
                             : look == 2 ? slope
                                         : -slope;
-        const uint64_t side[2] = {see(di, dj), see(-di, -dj)};
-        if (side[0] == middle && side[1] == middle)
+        const struct edge_point side[2] = {see(di, dj), see(-di, -dj)};
+        if (!edge_between(l, i, j, di, dj, here, side))
             continue;
-        edge_parts(side[0], seen[0]);
-        edge_parts(side[1], seen[1]);
-        float step = 0;
-        for (int k = 0; k < 4; k++) {
-            const float bend =
-                std::fabs(seen[0][k] - 2 * here[k] + seen[1][k]);
-            step = bend > step ? bend : step;
+        /* Where the colour got here by degrees it is the one there would be
+         * without edges: where such lines close up it is the picture there
+         * was. */
+        if (!edge_jumps(l, i, j, di, dj, here, side)) {
+            edge_paint(l, i, j, l.palette, shift, p);
+            p->placed = 0;
+            return;
         }
-        if (step * 255 < EDGE_STEP)
-            continue;
-        const int back = paint_step(here, seen[1]) > paint_step(here, seen[0]);
-        if (!edge_breaks(l, i, j, back ? -di : di, back ? -dj : dj, here,
-                         seen[back]))
-            continue;
         /* One colour all the way across, the brighter of the two: half of a
          * line round the set would be as black as the set is. But not that of a
          * side painted whole, which would grow by it. */
-        const float *best = here;
+        const struct edge_point *best = &here;
         int at = 0;
-        for (int k = 0; k < 2; k++)
-            if ((edge_side(side[k]) == edge_side(middle) ||
-                 l.reach[edge_side(side[k])] > 0) &&
-                (seen[k][3] > best[3] ||
-                 (seen[k][3] == best[3] && luma(seen[k]) > luma(best))))
-                best = seen[k], at = k ? -1 : 1;
+        float most[4], seen[4];
+        edge_parts(here, most);
+        for (int k = 0; k < 2; k++) {
+            if (edge_side(side[k]) != edge_side(here) &&
+                !(l.reach[edge_side(side[k])] > 0))
+                continue;
+            edge_parts(side[k], seen);
+            if (truecolour(&l.palette)
+                    ? seen[3] > most[3] ||
+                          (seen[3] == most[3] && luma(seen) > luma(most))
+                    : best->colour >> 1 == l.palette.pixels[0]) {
+                best = &side[k];
+                at = k ? -1 : 1;
+                edge_parts(*best, most);
+            }
+        }
         if (shift != 0) {
             edge_paint(l, i + at * di, j + at * dj, l.palette, shift, p);
             return;
         }
+        p->placed = 0;
+        if (!truecolour(&l.palette)) {
+            p->own = 0;
+            p->alpha = 1;
+            p->pixel = (unsigned int)(best->colour >> 1);
+            return;
+        }
         p->own = 1;
         p->pixel = l.palette.pixels[0];
-        p->alpha = best[3];
+        p->alpha = most[3];
         for (int k = 0; k < 3; k++)
-            p->rgb[k] = best[3] > 0 ? best[k] / best[3] : 0;
+            p->rgb[k] = most[3] > 0 ? most[k] / most[3] : 0;
         return;
     }
     p->pixel = l.palette.pixels[0];
@@ -907,6 +1034,10 @@ void light_show(const struct layer_light &light, float rgb[3])
         rgb[k] = y + (rgb[k] - y) * by;
 }
 
+/* What the screen shows as black, or short of white by as much: a colour that
+ * is kept as light is not nought or one to the last digit. */
+#define NEXT_TO_NONE (0.5f / 255)
+
 static float blended(int blend, float under, float over, int light)
 {
     switch (blend) {
@@ -937,6 +1068,18 @@ static float blended(int blend, float under, float over, int light)
             if (light)
                 return light_film(light_unfilm(under) + light_unfilm(over));
             return under + over > 1 ? 1 : under + over;
+        case BLEND_COLOR_DODGE:
+            /* black stays, even under white */
+            if (under <= NEXT_TO_NONE)
+                return under;
+            return under >= 1 - over ? 1 : under / (1 - over);
+        case BLEND_COLOR_BURN:
+            /* and white, even under black */
+            if (under >= 1 - NEXT_TO_NONE)
+                return under;
+            return 1 - under >= over ? 0 : 1 - (1 - under) / over;
+        case BLEND_EXCLUSION:
+            return under + over - 2 * under * over;
         case BLEND_DIFFERENCE:
             return under > over ? under - over : over - under;
         case BLEND_LIGHTEN:
@@ -948,16 +1091,78 @@ static float blended(int blend, float under, float over, int light)
     }
 }
 
+/* A colour as bright as asked for, its tint kept: as much of it as there is
+ * room for between black and white, for none of the three to be cut. */
+static void with_luma(const float rgb[3], float y, float out[3])
+{
+    const float was = luma(rgb);
+    const float up = largest(rgb) - was, down = was - smallest(rgb);
+    float by = 1;
+    if (up > 0 && by * up > 1 - y)
+        by = (1 - y) / up;
+    if (down > 0 && by * down > y)
+        by = y / down;
+    for (int k = 0; k < 3; k++)
+        out[k] = y + (rgb[k] - was) * by;
+}
+
+/* And one with as much tint as asked for, from none in its least to that in its
+ * most. A grey has none to be made more of, nor one that only remembers it:
+ * that is less than a step of the 256. */
+static void with_tint(const float rgb[3], float tint, float out[3])
+{
+    const float least = smallest(rgb), has = largest(rgb) - least;
+    const float by = has > 1.5f * NEXT_TO_NONE ? tint / has : 0;
+    for (int k = 0; k < 3; k++)
+        out[k] = (rgb[k] - least) * by;
+}
+
+/* The ways that need the three at once. */
+static int blends_whole(int blend)
+{
+    return blend >= BLEND_HUE && blend <= BLEND_LUMINOSITY;
+}
+static void blended_whole(int blend, const float under[3], const float over[3],
+                          float out[3])
+{
+    float tinted[3];
+    switch (blend) {
+        case BLEND_HUE:
+            with_tint(over, largest(under) - smallest(under), tinted);
+            with_luma(tinted, luma(under), out);
+            break;
+        case BLEND_SATURATION:
+            with_tint(under, largest(over) - smallest(over), tinted);
+            with_luma(tinted, luma(under), out);
+            break;
+        case BLEND_COLOR:
+            with_luma(over, luma(under), out);
+            break;
+        default:
+            with_luma(under, luma(over), out);
+            break;
+    }
+}
+
 void layer_blend(int blend, float alpha, const float above[3], float below[4],
                  int light)
 {
     const float under = below[3];
+    float whole[3];
+    if (blends_whole(blend) && under > 0) {
+        const float beneath[3] = {below[0] / under, below[1] / under,
+                                  below[2] / under};
+        blended_whole(blend, beneath, above, whole);
+    }
     for (int k = 0; k < 3; k++) {
         float c = above[k];
         /* blended with what is under it for as much of that as there is, and
          * itself over nothing */
         if (blend != BLEND_NORMAL && under > 0)
-            c = (1 - under) * c + under * blended(blend, below[k] / under, c, light);
+            c = (1 - under) * c +
+                under * (blends_whole(blend)
+                             ? whole[k]
+                             : blended(blend, below[k] / under, c, light));
         below[k] = alpha * c + (1 - alpha) * below[k];
     }
     below[3] = alpha + (1 - alpha) * under;
