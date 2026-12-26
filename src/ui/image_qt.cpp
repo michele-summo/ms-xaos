@@ -4,6 +4,7 @@
 #include "grlib.h"
 #include "xio.h"
 #include "misc-f.h"
+#include "trapimage.h"
 #include "i18n.h"
 
 void rgbtohex (int r, int g, int b, char color[6]) {
@@ -115,9 +116,19 @@ int xtextcharw(struct image *image, void *font, const char c)
 
 // Saves the image as png, with the xpf data in a text chunk, or, when the
 // name ends in .webp, as lossless WebP, which has no place for the xpf data
-const char *writeimage(xio_constpath filename, const struct image *image, xio_file xpf_data)
+const char *writeimage(xio_constpath filename, const struct image *image,
+                       xio_file xpf_data, int alpha)
 {
     QImage *qimage = reinterpret_cast<QImage **>(image->data)[image->currimage];
+    /* The same pixels, the spare byte read as what the layers leave there. */
+    QImage clear;
+    if (alpha) {
+        clear = QImage(qimage->constBits(), qimage->width(), qimage->height(),
+                       qimage->bytesPerLine(),
+                       QImage::Format_ARGB32_Premultiplied)
+                    .convertToFormat(QImage::Format_ARGB32);
+        qimage = &clear;
+    }
     if (QString(filename).endsWith(".webp", Qt::CaseInsensitive)) {
         if (!QImageWriter::supportedImageFormats().contains("webp"))
             return TR("Error", "This build of XaoS cannot write WebP images: "
@@ -136,6 +147,118 @@ const char *writeimage(xio_constpath filename, const struct image *image, xio_fi
     if(!qimage->save(filename))
         return "Invalid file extension";
     return NULL;
+}
+
+static bool isdrawing(const QByteArray &format)
+{
+    return format.startsWith("svg");
+}
+
+/* Whether what an SVG refers to is in it: another part of it, or a picture
+ * written out in place, which is not one more SVG that could refer further. */
+static bool within(const QString &reference)
+{
+    const QString r = reference.trimmed();
+    if (r.isEmpty() || r.startsWith('#'))
+        return true;
+    if (!r.startsWith("data:"))
+        return false;
+    const qsizetype comma = r.indexOf(',');
+    QByteArray data = r.mid(comma + 1).toLatin1();
+    data = r.left(comma).contains("base64")
+               ? QByteArray::fromBase64(data)
+               : QByteArray::fromPercentEncoding(data);
+    QBuffer buffer(&data);
+    const QByteArray format = QImageReader(&buffer).format();
+    return comma > 0 && !format.isEmpty() && !isdrawing(format);
+}
+
+/* An SVG without what it would fetch from elsewhere. Qt opens the files that
+ * its pictures and its style sheets name, wherever they are, and a position
+ * that brings an SVG may come from anyone. Empty if it is not one. */
+static QByteArray drawingalone(const QByteArray &svg)
+{
+    QByteArray alone;
+    QXmlStreamReader in(svg);
+    QXmlStreamWriter out(&alone);
+    /* names as they are written: Qt looks for "xlink:href" */
+    in.setNamespaceProcessing(false);
+    while (!in.atEnd()) {
+        switch (in.readNext()) {
+            case QXmlStreamReader::StartElement:
+                out.writeStartElement(in.qualifiedName().toString());
+                for (const QXmlStreamAttribute &a : in.attributes()) {
+                    const QString name = a.qualifiedName().toString();
+                    if ((name == "href" || name.endsWith(":href")) &&
+                        !within(a.value().toString()))
+                        continue;
+                    out.writeAttribute(name, a.value().toString());
+                }
+                break;
+            case QXmlStreamReader::EndElement:
+                out.writeEndElement();
+                break;
+            case QXmlStreamReader::Characters:
+                out.writeCharacters(in.text().toString());
+                break;
+            default:
+                /* the instructions, a style sheet among them; the entities
+                 * have been put in their places */
+                break;
+        }
+    }
+    return in.hasError() ? QByteArray() : alone;
+}
+
+int decodetrapimage(const unsigned char *bytes, size_t nbytes, int longest,
+                    int *width, int *height, unsigned char **rgba)
+{
+    QByteArray array =
+        QByteArray::fromRawData((const char *)bytes, (qsizetype)nbytes);
+    QBuffer buffer(&array);
+    QImageReader reader(&buffer);
+    const bool drawing = isdrawing(reader.format());
+    QImage image;
+    if (drawing) {
+        QByteArray alone = drawingalone(array);
+        QBuffer inside(&alone);
+        QImageReader draw(&inside, "svg");
+        const QSize own = draw.size();
+        if (alone.isEmpty() || own.isEmpty())
+            return 0;
+        const double side = qMax(own.width(), own.height());
+        if (longest <= 0)
+            longest = qMin(side, (double)TRAPIMAGE_DRAWN);
+        draw.setScaledSize(QSize(qMax(1, qRound(own.width() / side * longest)),
+                                 qMax(1, qRound(own.height() / side * longest))));
+        /* the size is the user's to choose, and not the file's */
+        const int limit = QImageReader::allocationLimit();
+        QImageReader::setAllocationLimit(0);
+        image = draw.read();
+        QImageReader::setAllocationLimit(limit);
+    } else {
+        /* a photograph the way up it was taken */
+        reader.setAutoTransform(true);
+        image = reader.read();
+    }
+    if (image.isNull())
+        return 0;
+    if (!drawing &&
+        (image.width() > TRAPIMAGE_LARGEST || image.height() > TRAPIMAGE_LARGEST))
+        image = image.scaled(TRAPIMAGE_LARGEST, TRAPIMAGE_LARGEST,
+                             Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    image.convertTo(QImage::Format_RGBA8888_Premultiplied);
+    if (image.isNull())
+        return 0;
+    const size_t line = (size_t)image.width() * 4;
+    *rgba = (unsigned char *)malloc(line * image.height());
+    if (*rgba == NULL)
+        return 0;
+    for (int y = 0; y < image.height(); y++)
+        memcpy(*rgba + line * y, image.constScanLine(y), line);
+    *width = image.width();
+    *height = image.height();
+    return drawing ? 2 : 1;
 }
 
 // Reads png image and xpf associated data

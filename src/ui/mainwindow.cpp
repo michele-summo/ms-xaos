@@ -4,6 +4,8 @@
 #include <QTimer>
 #include <iostream>
 
+#include "juliawindow.h"
+#include "layerpanel.h"
 #include "mainwindow.h"
 #include "fractalwidget.h"
 #include "customdialog.h"
@@ -582,6 +584,13 @@ void MainWindow::eventLoop()
         processEvents(!inmovement && !uih->inanimation);
         inmovement = 0;
 
+        /* the Julia set beside the picture, only while the engine is not at
+         * work on the picture */
+        if (uih->juliamode && juliaWindow != nullptr && !uih->incalculation &&
+            !uih->display)
+            juliaWindow->follow(widget->mousePosition().toPoint(),
+                                widget->underMouse());
+
         if (shouldResize) {
             resizeImage(widget->imageSize().width(),
                         widget->imageSize().height());
@@ -596,9 +605,77 @@ void MainWindow::eventLoop()
     QCoreApplication::exec();
 }
 
+void MainWindow::showLayers(bool shown)
+{
+    if (shown && layerPanel == nullptr) {
+        layerPanel = new LayerPanel(
+            uih,
+            [this](const menuitem *item, dialogparam *d) {
+                menuActivate(item, d);
+            },
+            [this](const char *name) { showDialog(name); }, this);
+        QSettings settings;
+        if (!layerPanel->restoreGeometry(
+                settings.value("LayerPanel/geometry").toByteArray())) {
+            /* the first time beside the picture where there is room, and
+             * else over its right side */
+            const QSize size = layerPanel->sizeHint();
+            const QRect there = screen()->availableGeometry(),
+                        window = frameGeometry();
+            layerPanel->resize(size);
+            layerPanel->move(
+                qMax(there.left(), qMin(window.right() + 1,
+                                        there.right() - size.width())),
+                qMax(there.top(), window.top()));
+        }
+    }
+    if (layerPanel != nullptr)
+        layerPanel->setVisible(shown);
+}
+
+void MainWindow::showJulia(bool shown)
+{
+    if (shown && juliaWindow == nullptr) {
+        juliaWindow =
+            new JuliaWindow(uih, [this]() { uih_disablejulia(uih); }, this);
+        QSettings settings;
+        if (!juliaWindow->restoreGeometry(
+                settings.value("JuliaWindow/geometry").toByteArray())) {
+            /* beside the picture, below where the layers are */
+            const QSize size = juliaWindow->sizeHint();
+            const QRect there = screen()->availableGeometry(),
+                        window = frameGeometry();
+            juliaWindow->resize(size);
+            juliaWindow->move(
+                qMax(there.left(), qMin(window.right() + 1,
+                                        there.right() - size.width())),
+                qMax(there.top(), qMin(window.bottom() - size.height(),
+                                       there.bottom() - size.height())));
+        }
+    }
+    if (juliaWindow != nullptr)
+        juliaWindow->setVisible(shown);
+    /* not under the layers, which float as well */
+    if (shown)
+        juliaWindow->raise();
+}
+
+bool MainWindow::layersShown() const
+{
+    return layerPanel != nullptr && layerPanel->isVisible();
+}
+
 void MainWindow::updateMenus(const char *name)
 {
     const struct menuitem *item;
+    /* not an entry of a menu, but told the same way */
+    if (name != NULL && !strcmp(name, "layers")) {
+        if (layerPanel != nullptr)
+            layerPanel->changed();
+        return;
+    }
+    if (name != NULL && !strcmp(name, "fastjulia"))
+        showJulia(uih->juliamode);
     if (name == NULL) {
         buildMenu(uih->menuroot);
         return;
@@ -774,6 +851,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     sprintf(welcome, TR("Message", "Welcome to %s version %s"), XaoS_NAME,
             XaoS_VERSION);
     uih_message(uih, welcome);
+    if (settings.value("LayerPanel/visible", false).toBool())
+        showLayers(true);
     if (printspeed)
         printSpeed();
 
@@ -874,6 +953,11 @@ void MainWindow::writeSettings()
     QSettings settings;
     settings.setValue("MainWindow/geometry", saveGeometry());
     settings.setValue("MainWindow/windowState", saveState());
+    settings.setValue("LayerPanel/visible", layersShown());
+    if (layerPanel != nullptr)
+        settings.setValue("LayerPanel/geometry", layerPanel->saveGeometry());
+    if (juliaWindow != nullptr)
+        settings.setValue("JuliaWindow/geometry", juliaWindow->saveGeometry());
 }
 
 void MainWindow::closeEvent(QCloseEvent *)

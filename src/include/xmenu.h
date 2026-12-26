@@ -49,6 +49,9 @@ typedef struct dialog {
      * dialog's alone, set on its first field, as the rule is: it takes no
      * parameter. Nought, as every field is unless told, has none. */
     int reference;
+    /* For a field that names a file, the kinds its "..." button lists, as
+     * "*.png *.jpg". The dialog's alone. NULL lists what XaoS saves. */
+    const char *kinds;
 } menudialog;
 
 typedef char *(*tokenfunc)(struct uih_context *c);
@@ -234,6 +237,11 @@ typedef char *(*tokenfunc)(struct uih_context *c);
  * first field is defined next; see menudialog's reference. */
 #define DIALOGREFERENCE_I(_tab)                                                \
     menudialogs_i18n[no_menudialogs_i18n].reference = _tab;
+
+/* The kinds of file the field defined next is chosen among; see menudialog's
+ * kinds. */
+#define DIALOGKINDS_I(_kinds)                                                  \
+    menudialogs_i18n[no_menudialogs_i18n].kinds = _kinds;
 
 #define NULL_I()                                                               \
     menudialogs_i18n[no_menudialogs_i18n].question = NULL;                     \

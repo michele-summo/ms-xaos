@@ -1307,67 +1307,6 @@ int mkpalette(struct palette *c, int seed, int algorithm)
     return 0;
 }
 
-int mkstereogrampalette(struct palette *c)
-{
-    int i, ncolors = c->size;
-    context = c;
-    needupdate = 0;
-    for (i = 0; i < 16; i++)
-        allocate(i * 4, i * 4, i * 16, i == 0);
-    if (!(c->flags & FINISHLATER)) {
-        if (c->allocfinished != NULL)
-            c->allocfinished(c);
-    } else
-        c->flags |= UNFINISHED;
-    if (context->size != ncolors || needupdate) {
-        context->version++;
-        return 1;
-    }
-    return 0;
-}
-
-int mkstarfieldpalette(struct palette *c)
-{
-    int i, ncolors = c->size;
-    context = c;
-    needupdate = 0;
-    for (i = 0; i < 16; i++)
-        if (i % 2)
-            allocate(i * 4, i * 4, i * 16, i == 0);
-        else
-            allocate(i * 16, i * 16, i * 16, i == 0);
-    if (!(c->flags & FINISHLATER)) {
-        if (c->allocfinished != NULL)
-            c->allocfinished(c);
-    } else
-        c->flags |= UNFINISHED;
-    if (context->size != ncolors || needupdate) {
-        context->version++;
-        return 1;
-    }
-    return 0;
-}
-
-int mkblurpalette(struct palette *c)
-{
-    int i, ncolors = c->size;
-    context = c;
-    needupdate = 0;
-    for (i = 0; i < 63; i++)
-        allocate(i * 2, i * 2, i * 4, i == 0);
-    allocate(i * 2, i * 2, i * 4 - 1, 0);
-    if (!(c->flags & FINISHLATER)) {
-        if (c->allocfinished != NULL)
-            c->allocfinished(c);
-    } else
-        c->flags |= UNFINISHED;
-    if (context->size != ncolors || needupdate) {
-        context->version++;
-        return 1;
-    }
-    return 0;
-}
-
 int mkgraypalette(struct palette *c)
 {
     int i, ncolors = c->size;
@@ -1545,4 +1484,56 @@ int mkcustompalette(struct palette *c, unsigned char newColors[31][3])
         return 1;
     }
     return 0;
+}
+
+int mkrecipepalette(struct palette *c, const struct paletterecipe *recipe)
+{
+    int again;
+    if (recipe->type < 1 || recipe->type > PALGORITHMS)
+        again = mkdefaultpalette(c);
+    else
+        again = mkpalette(c, recipe->seed, recipe->type - 1);
+    again |= shiftpalette(c, recipe->shift);
+    if (recipe->custom) {
+        unsigned char chosen[31][3];
+        memcpy(chosen, recipe->colors, sizeof(chosen));
+        again |= mkcustompalette(c, chosen);
+    }
+    again |= shiftpalette(c, recipe->manualshift);
+    return again;
+}
+
+struct palette *newrecipepalette(const struct palette *like,
+                                 const struct paletterecipe *recipe)
+{
+    if (!(like->type & (TRUECOLOR | TRUECOLOR16 | TRUECOLOR24)))
+        return NULL;
+    union paletteinfo info = like->info;
+    struct palette *made =
+        createpalette(0, 0, like->type, 0, 0, NULL, NULL, NULL, NULL, &info);
+    unsigned char(*kept)[3] = (unsigned char(*)[3])malloc(sizeof(colors));
+    if (made == NULL || kept == NULL) {
+        if (made != NULL)
+            destroypalette(made);
+        free(kept);
+        return NULL;
+    }
+    /* What the generators leave behind is read again: the colours by the
+     * editor and by a position being saved, and the rest by mkpalette, whose
+     * result depends on it. */
+    struct palette *const lastcontext = context;
+    const int lastentries = maxentries, lastupdate = needupdate,
+              lastsegment = segmentsize;
+    memcpy(kept, colors, sizeof(colors));
+    /* mkpalette makes other segments in a palette that holds nothing yet,
+     * and the one in use always holds the last. */
+    mkdefaultpalette(made);
+    mkrecipepalette(made, recipe);
+    memcpy(colors, kept, sizeof(colors));
+    segmentsize = lastsegment;
+    needupdate = lastupdate;
+    maxentries = lastentries;
+    context = lastcontext;
+    free(kept);
+    return made;
 }

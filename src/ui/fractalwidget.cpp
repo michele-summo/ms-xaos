@@ -35,13 +35,42 @@ void FractalWidget::setImage(struct image *image) { m_image = image; }
 
 QSize FractalWidget::sizeHint() const { return QSize(800, 600); }
 
+/* What stands for nothing at all under a transparent picture, as it does in
+ * every painting program: a chequerboard of white and light grey. */
+static QBrush chequers()
+{
+    const int side = 8;
+    QPixmap two(2 * side, 2 * side);
+    two.fill(Qt::white);
+    QPainter painter(&two);
+    painter.fillRect(side, 0, side, side, QColor(204, 204, 204));
+    painter.fillRect(0, side, side, side, QColor(204, 204, 204));
+    painter.end();
+    return QBrush(two);
+}
+
 void FractalWidget::paintEvent(QPaintEvent */*event*/)
 {
     if (m_image) {
         QPainter painter(this);
         QImage *qimage =
             reinterpret_cast<QImage **>(m_image->data)[m_image->currimage];
-        painter.setCompositionMode(QPainter::CompositionMode_Source);
+        /* Without a background the spare byte of a pixel says how much of it
+         * there is, as it does for a picture that is saved: see writeimage. */
+        const bool clear = m_uih != NULL && m_uih->layers != NULL &&
+                           m_uih->layers->transparent;
+        QImage seen;
+        if (clear) {
+            static const QBrush board = chequers();
+            painter.fillRect(rect(), board);
+            seen = QImage(qimage->constBits(), qimage->width(),
+                          qimage->height(), qimage->bytesPerLine(),
+                          QImage::Format_ARGB32_Premultiplied);
+            qimage = &seen;
+        }
+        painter.setCompositionMode(clear
+                                       ? QPainter::CompositionMode_SourceOver
+                                       : QPainter::CompositionMode_Source);
         // The image is calculated in device pixels (see imageSize), so drawing
         // it across the widget's logical rectangle lands it one image pixel
         // per device pixel, with no resampling.

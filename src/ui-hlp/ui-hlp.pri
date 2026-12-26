@@ -7,6 +7,7 @@ SOURCES += $$PWD/autopilot.cpp \
     $$PWD/save.cpp \
     $$PWD/messg.cpp \
     $$PWD/wstack.cpp \
+    $$PWD/layercmd.cpp \
     $$PWD/undo.cpp \
     $$PWD/viewtools.cpp
 

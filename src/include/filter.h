@@ -57,6 +57,9 @@ struct image {
     pixel_t **currlines;
     void (*flip)(struct image *img);
     int width, height, nimages;
+    /* how many of its pixels go side by side into one of the finished
+     * picture: more than one for what the antialiasing makes smaller */
+    int samples;
     int bytesperpixel;
     int currimage;
     int flags;
@@ -238,11 +241,8 @@ struct queue {
      ((f)->imageversion && (f)->imageversion != (i)->image->version))
 /*filter actions */
 
-extern const struct filteraction interlace_filter, stereogram_filter,
-    subwindow_filter, smalliter_filter, julia_filter, blur_filter, edge_filter,
-    edge2_filter, rotate_filter, starfield_filter, truecolor_filter,
-    fixedcolor_filter, bitmap_filter, emboss_filter, palette_filter,
-    antialias_filter, threed_filter;
+extern const struct filteraction rotate_filter, fixedcolor_filter, bitmap_filter,
+    palette_filter, antialias_filter;
 
 /* When set, the antialiasing filter averages its samples in linear light
  * rather than straight on the sRGB codes, which stops edges coming out darker
@@ -329,14 +329,27 @@ struct palette *createpalette(
 void destroypalette(struct palette *palette);
 int mkdefaultpalette(struct palette *palette);
 const char *palette_algorithm_name(int algorithm);
-int mkstereogrampalette(struct palette *palette);
-int mkstarfieldpalette(struct palette *palette);
-int mkblurpalette(struct palette *palette);
 int mkgraypalette(struct palette *palette);
 int mkpalette(struct palette *palette, int seed, int algorithm);
 int shiftpalette(struct palette *palette, int n);
 void preallocpalette(struct palette *pal);
 struct palette *clonepalette(struct palette *palette);
+/* What a palette is made from, as a position saves it: the algorithm counted
+ * from one, or nought for the default palette, and its seed; the shift that
+ * goes with it; the editor's colours instead of both, when custom is set; and
+ * the shift by hand after either. */
+struct paletterecipe {
+    int type, seed, shift, manualshift, custom;
+    unsigned char colors[31][3];
+};
+/* Makes the palette of a recipe in c; returns whether pictures drawn with it
+ * have to be drawn again, as mkpalette does. */
+int mkrecipepalette(struct palette *c, const struct paletterecipe *recipe);
+/* And in a new palette like the given one, which must be a true colour one,
+ * with nothing left behind: the colours the editor shows stay those of the
+ * palette made last by the others. NULL when it cannot. */
+struct palette *newrecipepalette(const struct palette *like,
+                                 const struct paletterecipe *recipe);
 void restorepalette(struct palette *dest, struct palette *src);
 void convertupgeneric(struct filter *f, int *x, int *y);
 void convertdowngeneric(struct filter *f, int *x, int *y);

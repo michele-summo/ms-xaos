@@ -20,6 +20,7 @@
 #include "xthread.h"
 #include "customdialog.h"
 #include "formulahelp.h"
+#include "trapimage.h"
 
 #define LANG(name, name2)                                                      \
     MENUSTRING("lang", NULL, name, name2, 0,                                   \
@@ -83,6 +84,11 @@ static const char *const infbmmodes[] = {QT_TRANSLATE_NOOP("Dialog", "fbm"),
 static const char *const outfbmmodes[] = {QT_TRANSLATE_NOOP("Dialog", "fbm + smooth"),
                                           QT_TRANSLATE_NOOP("Dialog", "fbm + iter"),
                                           QT_TRANSLATE_NOOP("Dialog", "fbm"), NULL};
+/* The two modes of the orbit trap, in the order of the numbers, a side as
+ * the other. */
+static const char *const trap_modes[] = {
+    QT_TRANSLATE_NOOP("Dialog", "orbit trap"),
+    QT_TRANSLATE_NOOP("Dialog", "image orbit trap"), NULL};
 static const char *const outtessellmodes[] = {
     QT_TRANSLATE_NOOP("Dialog", "tessellation + smooth"),
     QT_TRANSLATE_NOOP("Dialog", "tessellation + iter"),
@@ -134,11 +140,17 @@ static menudialog *uih_perturbationdialog, *uih_juliadialog,
     *uih_incolorgroupsdialog, *uih_outcolorgroupsdialog,
     *uih_incolorlineardialog, *uih_outcolorlineardialog,
     *uih_incoloringspeeddialog, *uih_outcoloringspeeddialog,
-    *uih_indecompdialog, *uih_outdecompdialog,
+    *uih_indecompdialog, *uih_outdecompdialog, *uih_edgedialog,
     *uih_fbmscaledialog, *uih_tessellationdialog,
     *uih_intessellationdialog, *uih_intessellstyledialog,
     *uih_intessellintensitydialog, *uih_outtessellationdialog,
-    *uih_outtessellsetdialog,
+    *uih_outtessellsetdialog, *uih_trapdialog, *uih_orbittrapdialog,
+    *uih_trapimagedialog, *uih_trapimagedatadialog, *uih_trapimagekeptdialog,
+    *uih_alphapalettedialog, *uih_layeradddialog,
+    *uih_layerdialog, *uih_layermovedialog, *uih_layersetdialog,
+    *uih_layerowndialog, *uih_layerbackgrounddialog,
+    *uih_layertransparentdialog, *uih_layershiftdialog,
+    *uih_layerlightdialog,
     *uih_renderimgdialog, *palettepickerdialog, *loadgpldialog, *savegpldialog,
     *uih_palettecolorsdialog
 #ifdef USE_SFFE
@@ -421,6 +433,105 @@ void uih_registermenudialogs_i18n(void)
     DIALOGFLOAT_I(TR("Dialog", "Intensity (0 none, 1 standard):"), 1);
     NULL_I();
 
+    /* The orbit trap: the dialog of the menu, which chooses the mode too and
+     * is the same on both sides, the trap being one; and what a position saves
+     * it as, with the picture of the trap in one of three ways -- see
+     * UIH_IMAGES_KEPT and the others. */
+    Register(uih_trapdialog);
+    DIALOGCHOICE_I(TR("Dialog", "Mode:"), trap_modes, 0);
+    DIALOGWHEN_I(1, 1);
+    DIALOGKINDS_I("*.png *.jpg *.jpeg *.webp *.bmp *.gif *.svg");
+    DIALOGIFILE_I(TR("Dialog", "Image:"), "");
+    DIALOGWHEN_I(2, 1);
+    DIALOGINT_I(TR("Dialog", "SVG only, pixels of the longest side:"),
+                TRAPIMAGE_DRAWN);
+    DIALOGWHEN_I(3, 0);
+    DIALOGCHOICE_I(TR("Dialog", "Trap shape:"), trap_shapes, 0);
+    DIALOGCOORD_I(TR("Dialog", "Center:"), 0, 0);
+    DIALOGFLOAT_I(TR("Dialog", "Size (radius, or width of the image):"),
+                  TRAP_SIZE);
+    DIALOGFLOAT_I(TR("Dialog", "Rotation (degrees):"), 0);
+    DIALOGRULE_I();
+    DIALOGCHOICE_I(TR("Dialog", "Pass that counts:"), trap_whiches, 0);
+    DIALOGFLOAT_I(TR("Dialog", "Trap width (0 any distance):"), 0);
+    DIALOGINT_I(TR("Dialog", "Points of the orbit to skip:"), 0);
+    DIALOGWHEN_I(10, 0);
+    DIALOGCHOICE_I(TR("Dialog", "Color from:"), trap_colors, 0);
+    NULL_I();
+    Register(uih_orbittrapdialog);
+    DIALOGCHOICE_I(TR("Dialog", "Trap shape:"), trap_shapes, 0);
+    DIALOGFLOAT_I(TR("Dialog", "X center:"), 0);
+    DIALOGFLOAT_I(TR("Dialog", "Y center:"), 0);
+    DIALOGFLOAT_I(TR("Dialog", "Size (radius, or width of the image):"),
+                  TRAP_SIZE);
+    DIALOGFLOAT_I(TR("Dialog", "Rotation (degrees):"), 0);
+    DIALOGCHOICE_I(TR("Dialog", "Pass that counts:"), trap_whiches, 0);
+    DIALOGFLOAT_I(TR("Dialog", "Trap width (0 any distance):"), 0);
+    DIALOGINT_I(TR("Dialog", "Points of the orbit to skip:"), 0);
+    DIALOGCHOICE_I(TR("Dialog", "Color from:"), trap_colors, 0);
+    NULL_I();
+    Register(uih_trapimagedialog);
+    DIALOGSTR_I(TR("Dialog", "Filename:"), "");
+    NULL_I();
+    Register(uih_trapimagedatadialog);
+    DIALOGSTR_I(TR("Dialog", "Filename:"), "");
+    DIALOGSTR_I(TR("Dialog", "Image:"), "");
+    NULL_I();
+    Register(uih_trapimagekeptdialog);
+    DIALOGSTR_I(TR("Dialog", "Image:"), "");
+    NULL_I();
+
+    /* The transparency palette, and the layers: the panel does what these
+     * do, and a position is made of them. */
+    Register(uih_alphapalettedialog);
+    DIALOGSTR_I(TR("Dialog", "Opacities, 0 to 100 (empty for none):"), "");
+    DIALOGFLOAT_I(TR("Dialog", "Length (palette entries):"), ALPHA_LENGTH);
+    DIALOGFLOAT_I(TR("Dialog", "Shift:"), 0);
+    DIALOGINT_I(TR("Dialog", "Opacity of the flat inside (0 to 100):"), 100);
+    NULL_I();
+    Register(uih_layeradddialog);
+    DIALOGSTR_I(TR("Dialog", "Name:"), "");
+    DIALOGCHOICE_I(TR("Dialog", "Calculation:"), layer_kinds, 0);
+    NULL_I();
+    Register(uih_layerdialog);
+    DIALOGINT_I(TR("Dialog", "Layer:"), 1);
+    NULL_I();
+    Register(uih_layermovedialog);
+    DIALOGINT_I(TR("Dialog", "Layer:"), 1);
+    DIALOGINT_I(TR("Dialog", "New place:"), 1);
+    NULL_I();
+    Register(uih_layersetdialog);
+    DIALOGINT_I(TR("Dialog", "Layer:"), 1);
+    DIALOGSTR_I(TR("Dialog", "Name:"), "");
+    DIALOGONOFF_I(TR("Dialog", "Visible:"), 1);
+    DIALOGINT_I(TR("Dialog", "Opacity (0 to 100):"), 100);
+    DIALOGCHOICE_I(TR("Dialog", "Blending:"), layer_blends, 0);
+    NULL_I();
+    Register(uih_layerowndialog);
+    DIALOGINT_I(TR("Dialog", "Layer:"), 1);
+    DIALOGONOFF_I(TR("Dialog", "Calculation of its own:"), 1);
+    NULL_I();
+    Register(uih_layerbackgrounddialog);
+    DIALOGINT_I(TR("Dialog", "Red (0 to 255):"), 0);
+    DIALOGINT_I(TR("Dialog", "Green (0 to 255):"), 0);
+    DIALOGINT_I(TR("Dialog", "Blue (0 to 255):"), 0);
+    NULL_I();
+    Register(uih_layertransparentdialog);
+    DIALOGONOFF_I(TR("Dialog", "Transparent background:"), 1);
+    NULL_I();
+    Register(uih_layershiftdialog);
+    DIALOGINT_I(TR("Dialog", "Layer:"), 1);
+    DIALOGINT_I(TR("Dialog", "Layer to shift (0 the one below):"), 0);
+    DIALOGFLOAT_I(TR("Dialog", "Multiplier:"), SHIFT_MULTIPLIER);
+    NULL_I();
+    Register(uih_layerlightdialog);
+    DIALOGONOFF_I(TR("Dialog", "Colors as light:"), 1);
+    DIALOGFLOAT_I(TR("Dialog", "Exposure:"), 0);
+    DIALOGFLOAT_I(TR("Dialog", "Contrast:"), 100);
+    DIALOGFLOAT_I(TR("Dialog", "Saturation:"), 1);
+    DIALOGONOFF_I(TR("Dialog", "Remember the tint:"), 0);
+    NULL_I();
+
     /* The outside's tessellation modes: the mode and everything they are
      * drawn by in the dialog the menu opens, as Fractional Brownian Motion...
      * has them, the tiling by its name; and the command a position saves
@@ -632,6 +743,11 @@ void uih_registermenudialogs_i18n(void)
     DIALOGFLOAT_I(TR("Dialog", "Repetitions:"), 1);
     DIALOGCHOICE_I(TR("Dialog", "Direction:"), decomp_ways, 0);
     DIALOGFLOAT_I(TR("Dialog", "Speed (binary: separation):"), 1);
+    NULL_I();
+
+    /* And the edges, for either side; see inedge. */
+    Register(uih_edgedialog);
+    DIALOGFLOAT_I(TR("Dialog", "Thickness in pixels (0 = no edges):"), 0);
     NULL_I();
 
     Register(palettedialog);
@@ -1546,6 +1662,170 @@ static menudialog *uih_getouttessellsetdialog(struct uih_context *c)
     }
     return uih_outtessellsetdialog;
 }
+/* The orbit trap: ticked while either of its modes is in use on that side. */
+static int uih_isintrap(struct uih_context *c)
+{
+    return c != NULL && (c->fcontext->incoloringmode == INCOLORING_TRAP ||
+                         c->fcontext->incoloringmode == INCOLORING_TRAP_IMAGE);
+}
+static int uih_isouttrap(struct uih_context *c)
+{
+    return c != NULL &&
+           (c->fcontext->coloringmode == OutColormodeType::ColOut_trap ||
+            c->fcontext->coloringmode == OutColormodeType::ColOut_trap_image);
+}
+static menudialog *trapdialog(struct uih_context *c, int image)
+{
+    const struct fractal_context *f = c->fcontext;
+    const struct trapimage *t = trapimage_get(f->trapimage);
+    uih_trapdialog[0].defint = image;
+    uih_trapdialog[1].defstr = t != NULL ? t->name : "";
+    uih_trapdialog[2].defint = f->trapresolution;
+    uih_trapdialog[3].defint = f->trapshape;
+    uih_trapdialog[4].deffloat = f->trapx;
+    uih_trapdialog[4].deffloat2 = f->trapy;
+    uih_trapdialog[5].deffloat = f->trapsize;
+    uih_trapdialog[6].deffloat = f->traprotation;
+    uih_trapdialog[7].defint = f->trapwhich;
+    uih_trapdialog[8].deffloat = f->trapwidth;
+    uih_trapdialog[9].defint = f->trapskip;
+    uih_trapdialog[10].defint = f->trapcolor;
+    return uih_trapdialog;
+}
+static menudialog *uih_getintrapdialog(struct uih_context *c)
+{
+    if (c == NULL)
+        return uih_trapdialog;
+    return trapdialog(c, c->fcontext->incoloringmode == INCOLORING_TRAP_IMAGE);
+}
+static menudialog *uih_getouttrapdialog(struct uih_context *c)
+{
+    if (c == NULL)
+        return uih_trapdialog;
+    return trapdialog(c, c->fcontext->coloringmode ==
+                             OutColormodeType::ColOut_trap_image);
+}
+static void settrap(uih_context *c, dialogparam *p)
+{
+    uih_setorbittrap(c, p[3].dint, p[4].dcoord[0], p[4].dcoord[1],
+                     p[5].number, p[6].number, p[7].dint, p[8].number,
+                     p[9].dint, p[10].dint);
+    /* the image is asked for only where its field was to be seen */
+    if (!p[0].dint)
+        return;
+    uih_settrapresolution(c, p[2].dint);
+    switch (trapimage_asked(p[1].dstring, c->fcontext->trapimage)) {
+        case TRAPIMAGE_OPEN:
+            /* says itself what is wrong with a file, and leaves the image
+             * there was */
+            uih_loadtrapimage(c, p[1].dstring);
+            return;
+        case TRAPIMAGE_NONE:
+            uih_settrapimage(c, 0);
+            break;
+    }
+    if (!c->fcontext->trapimage)
+        uih_message(c, TR("Message", "The trap has no image yet: choose one "
+                                     "in the Orbit trap dialog"));
+}
+static void uih_setintrap(uih_context *c, dialogparam *p)
+{
+    uih_setincoloringmode(c, p[0].dint ? INCOLORING_TRAP_IMAGE
+                                       : INCOLORING_TRAP);
+    settrap(c, p);
+}
+static void uih_setouttrap(uih_context *c, dialogparam *p)
+{
+    uih_setoutcoloringmode(c, p[0].dint ? OutColormodeType::ColOut_trap_image
+                                        : OutColormodeType::ColOut_trap);
+    settrap(c, p);
+}
+static void uih_playorbittrap(uih_context *c, dialogparam *p)
+{
+    uih_setorbittrap(c, p[0].dint, p[1].number, p[2].number, p[3].number,
+                     p[4].number, p[5].dint, p[6].number, p[7].dint,
+                     p[8].dint);
+}
+static void uih_trapimagedata(uih_context *c, dialogparam *p)
+{
+    uih_playtrapimagedata(c, p[0].dstring, p[1].dstring);
+}
+/* These say nothing of the picture in hand, and are asked for through a
+ * function because the table they are in is filled before they are. */
+static menudialog *uih_getorbittrapdialog(struct uih_context *)
+{
+    return uih_orbittrapdialog;
+}
+static menudialog *uih_gettrapimagedialog(struct uih_context *)
+{
+    return uih_trapimagedialog;
+}
+static menudialog *uih_gettrapimagedatadialog(struct uih_context *)
+{
+    return uih_trapimagedatadialog;
+}
+static menudialog *uih_gettrapresolutiondialog(struct uih_context *c)
+{
+    if (c != NULL)
+        uih_numdialog[0].defint = c->fcontext->trapresolution;
+    return uih_numdialog;
+}
+static menudialog *uih_gettrapimagekeptdialog(struct uih_context *)
+{
+    return uih_trapimagekeptdialog;
+}
+/* A preference, and not the picture's: kept with the others. */
+static void uih_embedimagessw(uih_context *)
+{
+    uih_embedimages = !uih_embedimages;
+    QSettings settings;
+    settings.setValue("MainWindow/embedTrapImages", uih_embedimages != 0);
+}
+static int uih_embedimagesselected(uih_context *) { return uih_embedimages; }
+
+static menudialog *uih_getalphapalettedialog(struct uih_context *c)
+{
+    if (c != NULL) {
+        uih_alphapalettedialog[0].defstr = uih_alphastops(c->fcontext);
+        uih_alphapalettedialog[1].deffloat = c->fcontext->alphalength;
+        uih_alphapalettedialog[2].deffloat = c->fcontext->alphashift;
+        uih_alphapalettedialog[3].defint = c->fcontext->alphainside;
+    }
+    return uih_alphapalettedialog;
+}
+static void uih_alphapalette(uih_context *c, dialogparam *p)
+{
+    uih_setalphapalette(c, p[0].dstring, p[1].number, p[2].number, p[3].dint);
+}
+static void uih_playlayeradd(uih_context *c, dialogparam *p)
+{
+    uih_layeradd(c, p[0].dstring, p[1].dint);
+}
+static void uih_playlayermove(uih_context *c, dialogparam *p)
+{
+    uih_layermove(c, p[0].dint, p[1].dint);
+}
+static void uih_playlayerset(uih_context *c, dialogparam *p)
+{
+    uih_layerset(c, p[0].dint, p[1].dstring, p[2].dint, p[3].dint, p[4].dint);
+}
+static void uih_playlayerown(uih_context *c, dialogparam *p)
+{
+    uih_layerown(c, p[0].dint, p[1].dint);
+}
+static void uih_playlayerbackground(uih_context *c, dialogparam *p)
+{
+    uih_layerbackground(c, p[0].dint, p[1].dint, p[2].dint);
+}
+static void uih_playlayershift(uih_context *c, dialogparam *p)
+{
+    uih_layershift(c, p[0].dint, p[1].dint, p[2].number);
+}
+static void uih_playlayerlight(uih_context *c, dialogparam *p)
+{
+    uih_layerlight(c, p[0].dint, p[1].number, p[2].number, p[3].number,
+                   p[4].dint);
+}
 static void uih_setouttessellset(uih_context *c, dialogparam *p)
 {
     uih_setouttessellation(c, p[0].dint, p[1].dint, p[2].dint,
@@ -1651,6 +1931,26 @@ static menudialog *uih_getoutdecompdialog(struct uih_context *c)
         uih_outdecompdialog[5].deffloat = c->fcontext->outdecompspeed;
     }
     return uih_outdecompdialog;
+}
+static menudialog *uih_getinedgedialog(struct uih_context *c)
+{
+    if (c != NULL)
+        uih_edgedialog[0].deffloat = c->fcontext->inedge;
+    return uih_edgedialog;
+}
+static menudialog *uih_getoutedgedialog(struct uih_context *c)
+{
+    if (c != NULL)
+        uih_edgedialog[0].deffloat = c->fcontext->outedge;
+    return uih_edgedialog;
+}
+static void uih_setinedge(uih_context *c, number_t thickness)
+{
+    uih_setedge(c, 1, thickness);
+}
+static void uih_setoutedge(uih_context *c, number_t thickness)
+{
+    uih_setedge(c, 0, thickness);
 }
 static void uih_setindecomp(uih_context *c, dialogparam *p)
 {
@@ -1925,9 +2225,6 @@ static void uih_rcyclingsw(struct uih_context *c)
 
 static void uih_juliasw(struct uih_context *c)
 {
-    /* Nothing to say to selection zoom, which asks whether julia is running
-     * rather than being told: both orders of pressing then behave, and the
-     * tick stays where the user last put it. */
     if (!c->juliamode)
         uih_enablejulia(c);
     else
@@ -1951,11 +2248,10 @@ static int uih_mandelbrotselected(struct uih_context *c)
 static void uih_mandelbrotsw(struct uih_context *c, number_t x, number_t y)
 {
     c->fcontext->mandelbrot ^= 1;
-    if (c->fcontext->mandelbrot == 0 && !c->juliamode) {
+    if (c->fcontext->mandelbrot == 0) {
         c->fcontext->pre = x;
         c->fcontext->pim = y;
-    } else
-        uih_disablejulia(c);
+    }
     c->fcontext->version++;
     uih_newimage(c);
     uih_updatemenus(c, "uimandelbrot");
@@ -2270,6 +2566,9 @@ void uih_registermenus_i18n(void)
      * .webp. A WebP image does not carry the position, as a PNG does. */
     MENUDIALOG_I("saveas", NULL, TR("Menu", "WebP"), "savewebp", 0,
                  uih_savepngfile, savewebpdialog);
+    MENUNOPCB_I("file", NULL, TR("Menu", "Embed trap images in positions"),
+                "embedtrapimages", UI, uih_embedimagessw,
+                uih_embedimagesselected);
     MENUSEPARATOR_I("file")
     MENUDIALOGCB_I("file", NULL, TR("Menu", "Record"), "record", 0,
                    uih_saveanimfile, saveanimdialog, uih_saveanimenabled);
@@ -2331,7 +2630,8 @@ void uih_registermenus_i18n(void)
     MENUDIALOG_I("fractal", NULL, TR("Menu", "Julia mode"), "julia",
                  MENUFLAG_NOMENU | MENUFLAG_INTERRUPT, uih_playjulia,
                  uih_juliamodedialog);
-    MENUNOPCB_I("fractal", "j", TR("Menu", "Fast julia mode"), "fastjulia", 0,
+    MENUNOPCB_I("fractal", "j", TR("Menu", "Fast julia mode"), "fastjulia",
+                MENUFLAG_INCALC | MENUFLAG_NOUNDO,
                 uih_juliasw, uih_juliaselected);
     MENUSEPARATOR_I("fractal");
     MENUCDIALOG_I("fractal", NULL, TR("Menu", "View"), "uiview",
@@ -2405,6 +2705,37 @@ void uih_registermenus_i18n(void)
     MENUDIALOG_I("fractal", NULL, TR("Menu", "Palette Colors"), "palettecolors",
                  MENUFLAG_NOMENU | MENUFLAG_INTERRUPT, uih_palettecolors,
                  uih_palettecolorsdialog);
+    MENUCDIALOG_I("palettemenu", NULL, TR("Menu", "Transparency palette"),
+                  "alphapalette", MENUFLAG_INTERRUPT, uih_alphapalette,
+                  uih_getalphapalettedialog);
+    /* The layers, for a position and for the panel, which shows them. */
+#define LAYERCMD (MENUFLAG_NOMENU | MENUFLAG_NOOPTION | MENUFLAG_INTERRUPT)
+    MENUDIALOG_I("fractal", NULL, TR("Menu", "Add layer"), "layeradd", LAYERCMD,
+                 uih_playlayeradd, uih_layeradddialog);
+    MENUDIALOG_I("fractal", NULL, TR("Menu", "Select layer"), "layerselect",
+                 LAYERCMD, uih_layerselect, uih_layerdialog);
+    MENUDIALOG_I("fractal", NULL, TR("Menu", "Delete layer"), "layerdelete",
+                 LAYERCMD, uih_layerdelete, uih_layerdialog);
+    MENUDIALOG_I("fractal", NULL, TR("Menu", "Move layer"), "layermove",
+                 LAYERCMD, uih_playlayermove, uih_layermovedialog);
+    MENUDIALOG_I("fractal", NULL, TR("Menu", "Layer settings"), "layerset",
+                 LAYERCMD, uih_playlayerset, uih_layersetdialog);
+    MENUDIALOG_I("fractal", NULL, TR("Menu", "Layer calculation"), "layerown",
+                 LAYERCMD, uih_playlayerown, uih_layerowndialog);
+    MENUDIALOG_I("fractal", NULL, TR("Menu", "Layers background"),
+                 "layerbackground", LAYERCMD, uih_playlayerbackground,
+                 uih_layerbackgrounddialog);
+    MENUDIALOG_I("fractal", NULL, TR("Menu", "Transparent background"),
+                 "layertransparent", LAYERCMD, uih_layertransparent,
+                 uih_layertransparentdialog);
+    MENUDIALOG_I("fractal", NULL, TR("Menu", "Layer palette shift"),
+                 "layershift", LAYERCMD, uih_playlayershift,
+                 uih_layershiftdialog);
+    MENUDIALOG_I("fractal", NULL, TR("Menu", "Layers as light"), "layerlight",
+                 LAYERCMD, uih_playlayerlight, uih_layerlightdialog);
+    MENUNOP_I("fractal", NULL, TR("Menu", "One layer"), "layerreset", LAYERCMD,
+              uih_layerreset);
+#undef LAYERCMD
     MENUCDIALOG_I("palettemenu", "x", TR("Menu", "Palette Editor"), "palettepicker",
                   0, uih_palettepicker, uih_palettepickerdialog);
     MENUDIALOG_I("palettemenu", NULL, TR("Menu", "Load Palette Config"), "loadgpl",
@@ -2564,7 +2895,6 @@ void uih_registermenus_i18n(void)
     TUTOR_I("features", TR("Menu", "Outcoloring modes"), "outcolor.xaf");
     TUTOR_I("features", TR("Menu", "Incoloring modes"), "incolor.xaf");
     TUTOR_I("features", TR("Menu", "True-color coloring modes"), "truecol.xaf");
-    TUTOR_I("features", TR("Menu", "Filters"), "filter.xaf");
     TUTOR_I("features", TR("Menu", "Planes"), "plane.xaf");
     TUTOR_I("features", TR("Menu", "Animations and position files"),
             "anim.xaf");
@@ -2669,6 +2999,33 @@ static menuitem menuitems2[] = {
     MENUCDIALOG("moutcoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Tessellation"),
                "outtessellation", MENUFLAG_INTERRUPT | MENUFLAG_NOMENU,
                uih_setouttessellset, uih_getouttessellsetdialog),
+    /* The orbit trap, a dialog a side with the picture in it; out of the menu, what a
+     * position saves it as. */
+    MENUCDIALOGCB("mincoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Orbit trap"),
+                 "mincolortrap", UI | MENUFLAG_RADIO | MENUFLAG_INTERRUPT,
+                 uih_setintrap, uih_isintrap, uih_getintrapdialog),
+    MENUCDIALOGCB("moutcoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Orbit trap"),
+                 "moutcolortrap", UI | MENUFLAG_RADIO | MENUFLAG_INTERRUPT,
+                 uih_setouttrap, uih_isouttrap, uih_getouttrapdialog),
+    MENUCDIALOG("mincoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Orbit trap"),
+               "orbittrap", MENUFLAG_INTERRUPT | MENUFLAG_NOMENU,
+               uih_playorbittrap, uih_getorbittrapdialog),
+    MENUCDIALOG("mincoloring", NULL,
+               QT_TRANSLATE_NOOP("Menu", "Orbit trap image"), "trapimage",
+               MENUFLAG_INTERRUPT | MENUFLAG_NOMENU | MENUFLAG_NOOPTION,
+               uih_playtrapimage, uih_gettrapimagedialog),
+    MENUCDIALOG("mincoloring", NULL,
+               QT_TRANSLATE_NOOP("Menu", "Orbit trap image"), "trapimagedata",
+               MENUFLAG_INTERRUPT | MENUFLAG_NOMENU | MENUFLAG_NOOPTION,
+               uih_trapimagedata, uih_gettrapimagedatadialog),
+    MENUCDIALOG("mincoloring", NULL,
+               QT_TRANSLATE_NOOP("Menu", "Orbit trap image"), "trapimagekept",
+               MENUFLAG_INTERRUPT | MENUFLAG_NOMENU | MENUFLAG_NOOPTION,
+               uih_playtrapimagekept, uih_gettrapimagekeptdialog),
+    MENUCDIALOG("mincoloring", NULL,
+               QT_TRANSLATE_NOOP("Menu", "Orbit trap image"), "trapresolution",
+               MENUFLAG_INTERRUPT | MENUFLAG_NOMENU, uih_settrapresolution,
+               uih_gettrapresolutiondialog),
     /* The function, the speed, the shift and the speed change after ITER, in
      * one dialog a side. */
     MENUCDIALOG("mincoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Coloring speed"),
@@ -2684,6 +3041,12 @@ static menuitem menuitems2[] = {
     MENUCDIALOG("moutcoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Decomposition"),
                 "outdecomposition", MENUFLAG_INTERRUPT, uih_setoutdecomp,
                 uih_getoutdecompdialog),
+    MENUCDIALOG("mincoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Edges"),
+                "inedge", MENUFLAG_INTERRUPT, uih_setinedge,
+                uih_getinedgedialog),
+    MENUCDIALOG("moutcoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Edges"),
+                "outedge", MENUFLAG_INTERRUPT, uih_setoutedge,
+                uih_getoutedgedialog),
     /* What the menu had before that dialog, a dialog for the speed and one
      * for the shift; out of the menu, and still commands a script may name. */
     MENUCDIALOG("mincoloring", NULL, QT_TRANSLATE_NOOP("Menu", "Coloring speed"), "mincolorspeed",
@@ -2825,14 +3188,15 @@ void uih_registermenus(void)
     /* The ten the program has always had stay in the menu itself; the ones
      * added since go to a submenu, so that the list does not run off the
      * screen. The numbers do not move: they are what a saved position holds.
-     * True colour, the fbm modes and tessellation have menus of their own,
+     * True colour, the fbm modes, tessellation and the orbit traps have menus
+     * of their own,
      * and are left out by their missing names; the modes written after them
      * come last in the submenu. */
     static const char *inlisted[INCOLORING];
     for (i = 0; i < INCOLORING; i++)
         inlisted[i] = (i == INCOLORING_TRUECOLOR ||
                        (i >= INCOLORING_FBM && i <= INCOLORING_FBM_DECOMP) ||
-                       i == INCOLORING_TESSELLATION)
+                       i == INCOLORING_TESSELLATION || i >= INCOLORING_TRAP)
                           ? NULL
                           : incolorname[i];
     menu_genernumberedsplit(INCOLORING, "mincoloring", 10,

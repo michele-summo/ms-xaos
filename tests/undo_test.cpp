@@ -68,6 +68,18 @@ int main()
     check(undo_forward(&h) == NULL && !undo_canredo(&h),
           "and stops at the last");
 
+    /* Two positions a second apart differ in the line that dates them, and
+     * in nothing that is drawn. */
+    undo_record(&h, state(";MS XaoS\n;Created: 2026-12-25T12:41:05+01:00\nC"));
+    check(undo_record(&h, state(";MS XaoS\n"
+                                ";Created: 2026-12-25T12:41:06+01:00\nC")) ==
+                  0 &&
+              h.count == 4,
+          "the same picture at another time is the same state");
+    check(is(h.states[h.current], ";MS XaoS\nC"),
+          "which keeps no date, and all the rest");
+    check(is(undo_back(&h), "C"), "and undo leaves it in one step");
+
     /* What undo went to is recorded again by the next command that changes
      * nothing, and by the next click that moves nothing: redo must not be
      * lost to it. */

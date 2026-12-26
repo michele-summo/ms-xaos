@@ -47,9 +47,9 @@
 #include "cmplx.h"
 #include "filter.h"
 #include "fractal.h"
-#include "julia.h"
 #include "ui_helper.h"
 #include "xthread.h"
+#include "layers.h"
 
 #ifdef USE_SFFE
 #include "sffe.h"
@@ -86,6 +86,8 @@ const char *const incolorname[] = {"0",
                                    "spiral",
                                    "cos(|z-c|)",
                                    "tessellation",
+                                   "orbit trap",
+                                   "image orbit trap",
                                    NULL};
 
 
@@ -113,6 +115,8 @@ const char *const outcolorname[] = {"iter",
                                     "tessellation + smooth",
                                     "tessellation + iter",
                                     "tessellation",
+                                    "orbit trap",
+                                    "image orbit trap",
                                     NULL};
 
 const char *const tcolorname[] = {
@@ -236,6 +240,25 @@ const char *const tessell_tilings[] = {
     QT_TRANSLATE_NOOP("Dialog", "45: the chair: Ls cut into Ls"),
     NULL};
 
+/* The orbit trap's: what the orbit is measured against, which pass counts
+ * and what of it the palette is read by, by the TRAP_ numbers. */
+const char *const trap_shapes[] = {
+    QT_TRANSLATE_NOOP("Dialog", "point"),
+    QT_TRANSLATE_NOOP("Dialog", "horizontal-line"),
+    QT_TRANSLATE_NOOP("Dialog", "vertical-line"),
+    QT_TRANSLATE_NOOP("Dialog", "cross"),
+    QT_TRANSLATE_NOOP("Dialog", "ring"),
+    QT_TRANSLATE_NOOP("Dialog", "square"),
+    QT_TRANSLATE_NOOP("Dialog", "diamond"), NULL};
+const char *const trap_whiches[] = {QT_TRANSLATE_NOOP("Dialog", "closest"),
+                                    QT_TRANSLATE_NOOP("Dialog", "first"),
+                                    QT_TRANSLATE_NOOP("Dialog", "last"), NULL};
+const char *const trap_colors[] = {QT_TRANSLATE_NOOP("Dialog", "distance"),
+                                   QT_TRANSLATE_NOOP("Dialog", "iteration"),
+                                   QT_TRANSLATE_NOOP("Dialog", "direction"),
+                                   QT_TRANSLATE_NOOP("Dialog", "modulus"),
+                                   NULL};
+
 /* And the four 1.8.0 had, which a position from then names: read, and turned
  * into the two by uih_setcolorfunlegacy, but no longer offered. */
 const char *const colorfun_after_modes[] = {"off", "jump", "continuous",
@@ -243,6 +266,16 @@ const char *const colorfun_after_modes[] = {"off", "jump", "continuous",
 
 #define SHIFT 8
 #define SMUL 256
+
+/* The context and the palette the colouring goes by.
+ *
+ * They are the globals every picture has always been drawn by, and a caller
+ * that says nothing gets those; a layer hands its own. Inside a function that
+ * takes them the names are the arguments', so the code that reads them is
+ * the same either way. */
+#define COLOR_CONTEXT const struct fractal_context &cfractalc = ::cfractalc
+#define COLOR_IN COLOR_CONTEXT, const struct palette &cpalette = ::cpalette
+#define COLOR_ARGS cfractalc, cpalette
 
 /* Bailout shapes.
  *
@@ -260,8 +293,9 @@ const char *const colorfun_after_modes[] = {"off", "jump", "continuous",
  * Takes the components as well as their squares: the squares are what the
  * first few shapes want and are already to hand, while a polygon needs the
  * signs, since a side faces one way only. */
-static inline int bailout_inside(number_t zre, number_t zim, number_t rp,
-                                 number_t ip)
+static inline int bailout_inside_of(const struct fractal_context &cfractalc,
+                                    number_t zre, number_t zim, number_t rp,
+                                    number_t ip)
 {
     const number_t b = cfractalc.bailout;
     switch (cfractalc.bailoutmode) {
@@ -305,8 +339,9 @@ static inline int bailout_inside(number_t zre, number_t zim, number_t rp,
  * For the circle the scalar is the squared modulus and the threshold the
  * bailout, which is what smooth colouring always used -- so nothing moves for
  * the shape every version had. */
-static inline number_t bailout_measure(number_t zre, number_t zim, number_t rp,
-                                       number_t ip)
+static inline number_t
+bailout_measure_of(const struct fractal_context &cfractalc, number_t zre,
+                   number_t zim, number_t rp, number_t ip)
 {
     switch (cfractalc.bailoutmode) {
         case BAILOUT_SQUARE:
@@ -334,13 +369,22 @@ static inline number_t bailout_measure(number_t zre, number_t zim, number_t rp,
     }
 }
 
-static inline number_t bailout_threshold(void)
+static inline number_t
+bailout_threshold_of(const struct fractal_context &cfractalc)
 {
     /* The polygons are measured by their apothem and against a projection,
      * which is a length; the rest compare squares. */
     return cfractalc.bailoutmode > BAILOUT_BOTH ? cfractalc.bailoutapothem
                                                 : cfractalc.bailout;
 }
+
+/* By the context in sight: the picture's in the loops that draw it, the one
+ * handed over in those that hand back an orbit. */
+#define bailout_inside(zre, zim, rp, ip)                                       \
+    bailout_inside_of(cfractalc, zre, zim, rp, ip)
+#define bailout_measure(zre, zim, rp, ip)                                      \
+    bailout_measure_of(cfractalc, zre, zim, rp, ip)
+#define bailout_threshold() bailout_threshold_of(cfractalc)
 
 #ifndef less_than_4
 #define less_than_0(x) ((x) < 0)
@@ -475,7 +519,8 @@ static inline number_t smooth_count_near(unsigned int done, number_t s,
  * one that ran to infinity, nor where the last pass was no power of one and a
  * half. */
 static inline int smooth_count_far(unsigned int done, number_t s, number_t m,
-                                   number_t t, number_t &smoothed)
+                                   number_t t, number_t &smoothed,
+                                   COLOR_CONTEXT)
 {
     const number_t ls = nlog(s), lm = nlog(m);
     if (!(ls > 0) || !(lm >= ls * (number_t)1.5) || !(t > 1) ||
@@ -492,6 +537,9 @@ static inline int smooth_count_far(unsigned int done, number_t s, number_t m,
     smoothed = ((number_t)done + (llt - lls) / (nlog(lm) - lls)) * 256;
     return 1;
 }
+
+static unsigned int smooth_output(number_t smoothed, number_t zre,
+                                  number_t zim, unsigned int done, COLOR_IN);
 
 #define SMOOTHOUTPUT()                                                         \
     {                                                                          \
@@ -516,76 +564,8 @@ static inline int smooth_count_far(unsigned int done, number_t s, number_t m,
                                          zre, SMOOTHTHRESHOLD);                \
             smooth_tau_near(szmag, zre, SMOOTHTHRESHOLD);                      \
         }                                                                      \
-        /* fbm + iter and fbm, here only because their marks are sized by    \
-         * the smooth count: that handed on, and the rest drawn by            \
-         * color_output as ever. They read neither zre nor zim, which the     \
-         * passes past the bailout have moved. The tessellation modes, here   \
-         * for the smooth count as well, read them for the angle and zmag   \
-         * of z, which is then the point a few passes on, and smooth_tau     \
-         * with it. */                                                        \
-        if (cfractalc.coloringmode == OutColormodeClass::ColOut_fbm_iter ||    \
-            cfractalc.coloringmode == OutColormodeClass::ColOut_fbm ||         \
-            cfractalc.coloringmode.ColorMode >=                                \
-                OutColormodeClass::ColOut_tessell_smooth) {                    \
-            color_smooth = smoothed;                                           \
-            color_smooth_held = 1;                                             \
-            return (color_output(escre, zim, cfractalc.maxiter - iter));       \
-        }                                                                      \
-        if (cfractalc.coloringmode == OutColormodeClass::ColOut_smooth_log) {  \
-            smoothed = nlog(smoothed) * ((cpalette.size - 1)) /                \
-                           nlog((number_t)(cfractalc.maxiter * 256)) +         \
-                       1;                                                      \
-        }                                                                      \
-        /* The colouring speed, the shift and the colouring function. Every    \
-         * other outside mode meets color_precalc on its way out of            \
-         * color_output; this one returns a pixel of its own and so skipped    \
-         * it, which is why neither speed nor shift did anything at all while  \
-         * smooth or smooth log was chosen. What is held here is the same      \
-         * fixed point the others use -- the count times 256, plus a fraction  \
-         * -- so it goes through unchanged.                                    \
-         *                                                                     \
-         * The negative case is handled as color_output handles it: a shift    \
-         * can carry the value below zero, and the modulus of a negative is    \
-         * not the wrap that is wanted. */                                     \
-        {                                                                      \
-            /* The smooth count worn.                                          \
-             *                                                                 \
-             * Here, and not in color_output: this macro works the count out    \
-             * and returns a pixel of its own without ever passing through      \
-             * color_output, so a case added there is never reached by a mode   \
-             * that uses the smooth iteration function.                         \
-             *                                                                 \
-             * And here rather than four lines up, where it was: iter is an     \
-             * unsigned int and the motion moves the count both ways, so a      \
-             * negative addition wrapped it to four thousand million and the    \
-             * cast below overflowed. What that drew was flat patches wherever  \
-             * the motion pulled the count under nought. smoothed is the same   \
-             * count in a number_t, which is what the negative case below is    \
-             * already written for. */                                          \
-            if (cfractalc.coloringmode ==                                      \
-                OutColormodeClass::ColOut_fbm_smooth)                          \
-                smoothed = fbm_fold(smoothed +                                 \
-                                    fbm_at_pixel(0, fbm_count(                 \
-                                        cfractalc.maxiter - iter,              \
-                                        smoothed)) * 256);                     \
-            int cycle = (int)(((unsigned int)(cpalette.size - 1)) << 8);       \
-            color_precalc(smoothed, 0);                                        \
-            iter = color_wrap(smoothed, (unsigned int)cycle);                  \
-        }                                                                      \
-        iter %= ((unsigned int)(cpalette.size - 1)) << 8;                      \
-                                                                               \
-        if ((cpalette.type & (C256 | SMALLITER)) || !(iter & 255))             \
-            return (cpalette.pixels[1 + (iter >> 8)]);                         \
-        {                                                                      \
-            unsigned int i1, i2;                                               \
-            i1 = cpalette.pixels[1 + (iter >> 8)];                             \
-            if ((iter >> 8) == (unsigned int)(cpalette.size - 2))              \
-                i2 = cpalette.pixels[1];                                       \
-            else                                                               \
-                i2 = cpalette.pixels[2 + (iter >> 8)];                         \
-            iter &= 255;                                                       \
-            return (interpoltype(cpalette, i2, i1, iter));                     \
-        }                                                                      \
+        return (smooth_output(smoothed, escre, zim,                            \
+                              cfractalc.maxiter - iter, COLOR_ARGS));          \
     }
 
 
@@ -598,6 +578,12 @@ thread_local number_t color_px = 0, color_py = 0;
  * for the pixel being coloured, and color_output takes it down again. */
 static thread_local number_t color_smooth = 0;
 static thread_local int color_smooth_held = 0;
+
+/* The place on the palette, in 256ths of an entry and as many times round it
+ * as the colouring went, that the last pixel coloured on this thread was read
+ * at. The transparency palette reads it, being as long as it is told and not
+ * as long as the palette. */
+static thread_local number_t color_place = 0;
 
 /* --- a fractional Brownian motion, for the colouring modes that want the
  * picture to look used rather than clean ----------------------------------
@@ -648,7 +634,8 @@ static inline number_t fbm_fold(number_t v) { return v < 0 ? -v : v; }
 
 /* The count the outside's marks are sized by, in iterations: the whole one
  * or the smooth one, given in 256ths, as outfbmscaling says. */
-static inline number_t fbm_count(unsigned int whole, number_t smooth)
+static inline number_t fbm_count(unsigned int whole, number_t smooth,
+                                 COLOR_CONTEXT)
 {
     return cfractalc.outfbmscaling == FBM_SCALE_SMOOTH ? smooth / 256
                                                        : (number_t)whole;
@@ -672,7 +659,7 @@ static inline number_t fbm_count(unsigned int whole, number_t smooth)
  * With the whole count the place between is the same for a whole band, and
  * the marks change size at its edges; with the smooth count they change as
  * it does, without a seam. */
-static number_t fbm_at_pixel(int inset, number_t count = 0)
+static number_t fbm_at_pixel(int inset, number_t count = 0, COLOR_CONTEXT)
 {
     number_t freq = inset ? cfractalc.infbmfrequency : cfractalc.outfbmfrequency;
     number_t rough = inset ? cfractalc.infbmroughness : cfractalc.outfbmroughness;
@@ -1108,7 +1095,7 @@ static number_t color_f_bend(number_t v, const int func, int &held)
 }
 
 static number_t color_f_func(number_t v, const float speed, const int func,
-                             const int shift, const int inset)
+                             const int shift, const int inset, COLOR_CONTEXT)
 {
     int held = color_f_normalize(v);
     /* The speed change after ITER, on the value before the function has it.
@@ -1180,21 +1167,23 @@ static unsigned int color_wrap(number_t v, unsigned int cycle)
     return (cycle - (unsigned int)r - 1) % cycle;
 }
 
-static void color_precalc(number_t &iter, int inset) {
+static void color_precalc(number_t &iter, int inset, COLOR_CONTEXT)
+{
     const float speed = inset ? cfractalc.incolorspeed : cfractalc.outcolorspeed;
     const int func = inset ? cfractalc.incolorfun : cfractalc.outcolorfun;
     const int shift = inset ? cfractalc.incolorshift : cfractalc.outcolorshift;
-    iter = (color_f_func(iter / SMUL, speed, func, shift, inset) * SMUL);
+    iter = (color_f_func(iter / SMUL, speed, func, shift, inset, cfractalc) * SMUL);
 }
 static void color_precalc(number_t &zre, number_t &zim, number_t &pre,
-                          number_t &pim, int inset) {
+                          number_t &pim, int inset, COLOR_CONTEXT)
+{
     const float speed = inset ? cfractalc.incolorspeed : cfractalc.outcolorspeed;
     const int func = inset ? cfractalc.incolorfun : cfractalc.outcolorfun;
     const int shift = inset ? cfractalc.incolorshift : cfractalc.outcolorshift;
-    zre = color_f_func(zre, speed, func, shift, inset);
-    zim = color_f_func(zim, speed, func, shift, inset);
-    pre = color_f_func(pre, speed, func, shift, inset);
-    pim = color_f_func(pim, speed, func, shift, inset);
+    zre = color_f_func(zre, speed, func, shift, inset, cfractalc);
+    zim = color_f_func(zim, speed, func, shift, inset, cfractalc);
+    pre = color_f_func(pre, speed, func, shift, inset, cfractalc);
+    pim = color_f_func(pim, speed, func, shift, inset, cfractalc);
 }
 
 
@@ -1268,10 +1257,13 @@ static inline void hsv_to_rgb(int h, int s, int v, int *red, int *green,
 }
 
 static unsigned int truecolor_output(number_t zre, number_t zim, number_t pre,
-                                     number_t pim, int mode, int inset);
+                                     number_t pim, int mode, int inset,
+                                     COLOR_IN);
 
 static unsigned int truecolor_output(number_t zre, number_t zim, number_t pre,
-                                     number_t pim, int mode, int inset)
+                                     number_t pim, int mode, int inset,
+                                     const struct fractal_context &cfractalc,
+                                     const struct palette &cpalette)
 {
     /* WARNING: r and b fields are swapped for HISTORICAL REASONS (BUG :),
      * in other words: use r for blue and b for red. */
@@ -1279,7 +1271,7 @@ static unsigned int truecolor_output(number_t zre, number_t zim, number_t pre,
      * MSUMMO: Fixed bug!
      */
     int b = 0, g = 0, r = 0, w = 0;
-    color_precalc(zre, zim, pre, pim, inset);
+    color_precalc(zre, zim, pre, pim, inset, cfractalc);
     switch (mode) {
     case 0:
         break;
@@ -1491,7 +1483,7 @@ static int decomp_odd(number_t band)
 
 /* What an odd band is moved along the palette by: half a cycle of it, in
  * 256ths, which sets it as far from its neighbours as the palette goes. */
-static number_t decomp_half(void)
+static number_t decomp_half(const struct palette &cpalette = ::cpalette)
 {
     return (number_t)(((unsigned int)(cpalette.size - 1)) << 8) / 2;
 }
@@ -1555,7 +1547,8 @@ static number_t tessell_colour(int colour, int fill, number_t much,
                                double ry, number_t are, number_t aim,
                                number_t zmag, number_t rotation, int sectors,
                                number_t repeats, int way, number_t speed,
-                               number_t radial, Ring ring_odd)
+                               number_t radial, Ring ring_odd,
+                               const struct palette &cpalette = ::cpalette)
 {
     number_t i_f;
     /* A tile's own amount, along the palette: as much of it as the angle's
@@ -1581,7 +1574,7 @@ static number_t tessell_colour(int colour, int fill, number_t much,
               much * (turn * cycle);
         if (middle ? radial > 0 && decomp_odd(radial * (number_t)out)
                    : ring_odd())
-            i_f += decomp_half();
+            i_f += decomp_half(cpalette);
     } else if (colour == TESSELL_ZMAG)
         i_f = zmag + much * (turn * cycle);
     else
@@ -1622,8 +1615,10 @@ static number_t tessell_turn(int tiling, int colour, int fill, number_t x,
  * speed and function, in 256ths of an entry, onto the palette: what
  * color_output ends with, for the tessellation modes, which may look up two
  * values for one pixel and blend their places. */
-static unsigned int color_at_place(number_t place)
+static unsigned int color_at_place(number_t place,
+                                   const struct palette &cpalette = ::cpalette)
 {
+    color_place = place;
     unsigned int iter = color_wrap(place, ((unsigned int)(cpalette.size - 1))
                                               << 8);
     if ((cpalette.type & (C256 | SMALLITER)) || !(iter & 255))
@@ -1641,7 +1636,9 @@ static unsigned int color_at_place(number_t place)
  * neighbours. What is blended is the place and not the colour, so that the
  * pixel is always a colour the palette has, the one the palette probe names
  * for it. */
-static number_t color_place_between(number_t a, number_t b, number_t w)
+static number_t
+color_place_between(number_t a, number_t b, number_t w,
+                    const struct palette &cpalette = ::cpalette)
 {
     const number_t cycle =
         (number_t)(((unsigned int)(cpalette.size - 1)) << 8);
@@ -1677,7 +1674,7 @@ static number_t color_place_between(number_t a, number_t b, number_t w)
  * same point, and between the edges the colour runs on without a break. */
 static unsigned int tessell_output(number_t zre, number_t zim,
                                    unsigned int iter, number_t smooth,
-                                   number_t tau)
+                                   number_t tau, COLOR_IN)
 {
     const int colour = cfractalc.outtessellcolor;
     const int fill = cfractalc.outtessellfill;
@@ -1726,20 +1723,20 @@ static unsigned int tessell_output(number_t zre, number_t zim,
                                   cfractalc.outdecompway,
                                   cfractalc.outdecompspeed,
                                   (number_t)cfractalc.outdecompradial,
-                                  ring_odd);
+                                  ring_odd, cpalette);
         };
         number_t here = value(zre, zim, zmag);
-        color_precalc(here, 0);
+        color_precalc(here, 0, cfractalc);
         if (!onward)
             return here;
         number_t next = value(nextre, nextim, nextmag);
-        color_precalc(next, 0);
-        return color_place_between(next, here, tau);
+        color_precalc(next, 0, cfractalc);
+        return color_place_between(next, here, tau, cpalette);
     };
     number_t f = cfractalc.outtessellfrequency;
     if (cfractalc.outtessellscaling == FBM_SCALE_FIXED ||
         !(cfractalc.outtessellfactor != 0))
-        return color_at_place(at(f));
+        return color_at_place(at(f), cpalette);
     const number_t count = cfractalc.outtessellscaling == FBM_SCALE_SMOOTH
                                ? smooth / 256
                                : (number_t)(iter >> SHIFT);
@@ -1755,12 +1752,17 @@ static unsigned int tessell_output(number_t zre, number_t zim,
     f = nldexp(f, (int)whole);
     const number_t a = at(f);
     if (between == 0)
-        return color_at_place(a);
-    return color_at_place(color_place_between(a, at(2 * f), (number_t)between));
+        return color_at_place(a, cpalette);
+    return color_at_place(
+        color_place_between(a, at(2 * f), (number_t)between, cpalette),
+        cpalette);
 }
 
-static unsigned int color_output(number_t zre, number_t zim, unsigned int iter);
-static unsigned int color_output(number_t zre, number_t zim, unsigned int iter)
+static unsigned int color_output(number_t zre, number_t zim, unsigned int iter,
+                                 COLOR_IN);
+static unsigned int color_output(number_t zre, number_t zim, unsigned int iter,
+                                 const struct fractal_context &cfractalc,
+                                 const struct palette &cpalette)
 {
     number_t i_f;
     /* The smooth count SMOOTHOUTPUT handed on, or, where none was worked
@@ -1838,7 +1840,7 @@ static unsigned int color_output(number_t zre, number_t zim, unsigned int iter)
                                 cfractalc.outdecompspeed);
             if (cfractalc.outdecompradial > 0 &&
                 ((iter >> SHIFT) / cfractalc.outdecompradial) & 1)
-                i_f += decomp_half();
+                i_f += decomp_half(cpalette);
             break;
         case OutColormodeType::ColOut_iter_plus_angle:
             /* the angle it left by, blended into the count: the bands acquire
@@ -1870,20 +1872,23 @@ static unsigned int color_output(number_t zre, number_t zim, unsigned int iter)
             /* the plain count worn, for a formula or a taste that does not
              * want the smoothing */
             i_f = fbm_fold(iter + fbm_at_pixel(0, fbm_count(iter >> SHIFT,
-                                                            smooth)) *
+                                                            smooth, cfractalc),
+                                         cfractalc) *
                                       SMUL);
             break;
         case OutColormodeType::ColOut_fbm:
             /* the motion alone: no count at all, so what is drawn outside the
              * set is the noise itself -- though its marks may be sized by one */
-            i_f = fbm_fold(fbm_at_pixel(0, fbm_count(iter >> SHIFT, smooth)) *
+            i_f = fbm_fold(fbm_at_pixel(0, fbm_count(iter >> SHIFT, smooth,
+                                                      cfractalc),
+                                        cfractalc) *
                            SMUL);
             break;
         case OutColormodeType::ColOut_tessell_smooth:
         case OutColormodeType::ColOut_tessell_iter:
         case OutColormodeType::ColOut_tessell:
             /* a pixel of their own, which may be two blended */
-            return tessell_output(zre, zim, iter, smooth, tau);
+            return tessell_output(zre, zim, iter, smooth, tau, COLOR_ARGS);
         case OutColormodeType::ColOut_abs_real_minus_abs_imag:
             /* how lopsided the escape point is, with no count: the level sets
              * of the difference rather than of the modulus */
@@ -1893,7 +1898,8 @@ static unsigned int color_output(number_t zre, number_t zim, unsigned int iter)
             break;
     }
 
-    color_precalc(i_f, 0);
+    color_precalc(i_f, 0, cfractalc);
+    color_place = i_f;
     iter = color_wrap(i_f, ((unsigned int)(cpalette.size - 1)) << 8);
     if ((cpalette.type & (C256 | SMALLITER)) || !(iter & 255))
         return (cpalette.pixels[1 + (iter >> 8)]);
@@ -1913,10 +1919,12 @@ static unsigned int color_output(number_t zre, number_t zim, unsigned int iter)
 }
 
 static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
-                                   number_t pim, unsigned int iter);
+                                   number_t pim, unsigned int iter, COLOR_IN);
 
 static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
-                                   number_t pim, unsigned int iter)
+                                   number_t pim, unsigned int iter,
+                                   const struct fractal_context &cfractalc,
+                                   const struct palette &cpalette)
 {
     number_t i_f = iter;
     /* The argument a of every periodic function a mode uses -- a sine, a
@@ -1961,14 +1969,14 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
             decomp_turn(qre, qim, cfractalc.indecomprotation),
             cfractalc.indecompsectors, cfractalc.indecomprepeats,
             cfractalc.indecompway, cfractalc.indecompspeed);
-        return ring_odd() ? v + decomp_half() : v;
+        return ring_odd() ? v + decomp_half(cpalette) : v;
     };
 
     switch (cfractalc.incoloringmode) {
     case INCOLORING_FBM:
         /* the motion alone, which gives the inside a surface where it had one
          * flat tone */
-        i_f = fbm_fold(fbm_at_pixel(1) * SMUL);
+        i_f = fbm_fold(fbm_at_pixel(1, 0, cfractalc) * SMUL);
         break;
     case INCOLORING_FBM_ZMAG:
         /* zmag worn: the inside keeps what it says about the orbit and stops
@@ -1976,15 +1984,15 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
         i_f = fbm_fold(((zre * zre + zim * zim) *
                             (number_t)(cfractalc.maxiter >> 1) * SMUL +
                         SMUL) +
-                       fbm_at_pixel(1) * SMUL);
+                       fbm_at_pixel(1, 0, cfractalc) * SMUL);
         break;
     case INCOLORING_FBM_DECOMP:
         /* and the same over the decomposition */
         if (plain)
             i_f = fbm_fold(((natan2(zre, zim) / N_2PI + 0.75) * 20000) +
-                           fbm_at_pixel(1) * SMUL);
+                           fbm_at_pixel(1, 0, cfractalc) * SMUL);
         else
-            i_f = fbm_fold(decomposition() + fbm_at_pixel(1) * SMUL);
+            i_f = fbm_fold(decomposition() + fbm_at_pixel(1, 0, cfractalc) * SMUL);
         break;
     case 1: /* zmag */
         i_f = (((zre * zre + zim * zim) *
@@ -2176,7 +2184,8 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
                     SMUL,
                 cfractalc.indecomprotation, cfractalc.indecompsectors,
                 cfractalc.indecomprepeats, cfractalc.indecompway,
-                cfractalc.indecompspeed, cfractalc.indecompradial, ring_odd);
+                cfractalc.indecompspeed, cfractalc.indecompradial, ring_odd,
+                cpalette);
         }
         break;
     case 21: /* log(mag): zmag with the contrast moved onto the small values,
@@ -2185,7 +2194,8 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
                30000);
         break;
     };
-    color_precalc(i_f, 1);
+    color_precalc(i_f, 1, cfractalc);
+    color_place = i_f;
     iter = color_wrap(i_f, ((unsigned int)(cpalette.size - 1)) << 8);
 
     if ((cpalette.type & (C256 | SMALLITER)) || !(iter & 255))
@@ -2199,6 +2209,376 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
             i2 = cpalette.pixels[2 + ((unsigned int)iter >> 8)];
         iter &= 255;
         return (interpoltype(cpalette, i2, i1, iter));
+    }
+}
+
+/* What the smooth loops hand their escapes to, once the count is worked out:
+ * smoothed, in 256ths of an iteration, z where the count was taken, and the
+ * whole passes done. */
+static unsigned int smooth_output(number_t smoothed, number_t zre,
+                                  number_t zim, unsigned int done,
+                                  const struct fractal_context &cfractalc,
+                                  const struct palette &cpalette)
+{
+    /* fbm + iter and fbm, here only because their marks are sized by the
+     * smooth count: that handed on, and the rest drawn by color_output as
+     * ever. They read neither zre nor zim, which the passes past the bailout
+     * have moved. The tessellation modes, here for the smooth count as well,
+     * read them for the angle and zmag of z, which is then the point a few
+     * passes on, and smooth_tau with it. */
+    if (cfractalc.coloringmode == OutColormodeClass::ColOut_fbm_iter ||
+        cfractalc.coloringmode == OutColormodeClass::ColOut_fbm ||
+        (cfractalc.coloringmode.ColorMode >=
+             OutColormodeClass::ColOut_tessell_smooth &&
+         cfractalc.coloringmode.ColorMode <=
+             OutColormodeClass::ColOut_tessell)) {
+        color_smooth = smoothed;
+        color_smooth_held = 1;
+        return color_output(zre, zim, done, COLOR_ARGS);
+    }
+    if (cfractalc.coloringmode == OutColormodeClass::ColOut_smooth_log)
+        smoothed = nlog(smoothed) * ((cpalette.size - 1)) /
+                       nlog((number_t)(cfractalc.maxiter * 256)) +
+                   1;
+    /* The smooth count worn.
+     *
+     * Here, and not in color_output: a mode that uses the smooth count ends
+     * here without ever passing through it, so a case added there is never
+     * reached. And on the count in a number_t: the motion moves it both ways,
+     * and an unsigned one, as it was held in once, wrapped under nought to
+     * four thousand million and drew flat patches there. */
+    if (cfractalc.coloringmode == OutColormodeClass::ColOut_fbm_smooth)
+        smoothed = fbm_fold(
+            smoothed +
+            fbm_at_pixel(0, fbm_count(done, smoothed, cfractalc), cfractalc) *
+                256);
+    /* The colouring speed, the shift and the colouring function, which every
+     * other outside mode meets on its way out of color_output. This one
+     * skipped them once, which is why neither speed nor shift did anything
+     * while smooth or smooth log was chosen. The count is the same fixed point
+     * the others use, times 256, and goes through unchanged. */
+    color_precalc(smoothed, 0, cfractalc);
+    return color_at_place(smoothed, cpalette);
+}
+
+/* --- the orbit traps ---------------------------------------------------------
+ *
+ * What an orbit is measured against, pass by pass, by the loops that hand it
+ * back; see docalc.h and the trap settings in fractal.h. */
+
+/* How far a point is from a shape about the origin: what trap() measures in a
+ * user formula, by the same numbers. */
+static inline number_t trap_distance(number_t re, number_t im, int shape,
+                                     number_t size)
+{
+    const number_t ar = nfabs(re), ai = nfabs(im);
+    switch (shape) {
+        case TRAP_HLINE:
+            return ai;
+        case TRAP_VLINE:
+            return ar;
+        case TRAP_CROSS:
+            return ar < ai ? ar : ai;
+        case TRAP_RING:
+            return nfabs(nsqrt(re * re + im * im) - size);
+        case TRAP_SQUARE:
+            return nfabs((ar > ai ? ar : ai) - size);
+        case TRAP_DIAMOND:
+            return nfabs(ar + ai - size);
+        default:
+            return nsqrt(re * re + im * im);
+    }
+}
+
+static inline void trap_clear(struct trap_hit &hit)
+{
+    hit.hit = 0;
+    hit.iter = 0;
+    hit.dist = hit.re = hit.im = 0;
+    hit.rgba[0] = hit.rgba[1] = hit.rgba[2] = hit.rgba[3] = 0;
+}
+
+/* The orbit is at (zre, zim) after that many passes, nought where it starts. */
+static void trap_see(const struct trap_set &trap, struct trap_hit &hit,
+                     unsigned int pass, number_t zre, number_t zim)
+{
+    if (pass < trap.skip || trap.which < 0)
+        return;
+    const number_t x = zre - trap.x, y = zim - trap.y;
+    const number_t re = x * trap.cos + y * trap.sin;
+    const number_t im = y * trap.cos - x * trap.sin;
+    if (trap.image != NULL) {
+        /* half a pixel beyond the edge is where a picture fades out; the
+         * sampling says so itself, this only spares asking */
+        if (!(nfabs(re) <= trap.halfw * 2 && nfabs(im) <= trap.halfh * 2) ||
+            (trap.which == TRAP_FIRST && hit.rgba[3] >= 1))
+            return;
+        float c[4];
+        trapimage_sample(trap.image,
+                         (double)(re / (trap.halfw * 2)) + 0.5,
+                         0.5 - (double)(im / (trap.halfh * 2)), c);
+        if (!(c[3] > 0))
+            return;
+        const number_t d = re * re + im * im;
+        if (trap.which == TRAP_CLOSEST) {
+            if (hit.hit && !(d < hit.dist))
+                return;
+            for (int k = 0; k < 4; k++)
+                hit.rgba[k] = c[k];
+        } else if (trap.which == TRAP_FIRST) {
+            /* seen through what the passes before left clear */
+            const float clear = 1 - hit.rgba[3];
+            for (int k = 0; k < 4; k++)
+                hit.rgba[k] += clear * c[k];
+        } else {
+            for (int k = 0; k < 4; k++)
+                hit.rgba[k] = c[k] + (1 - c[3]) * hit.rgba[k];
+        }
+        hit.dist = d;
+    } else {
+        const number_t d = trap_distance(re, im, trap.shape, trap.size);
+        if (!(d == d) || (trap.width > 0 && !(d <= trap.width)))
+            return;
+        if (hit.hit && (trap.which == TRAP_FIRST ||
+                        (trap.which == TRAP_CLOSEST && !(d < hit.dist))))
+            return;
+        hit.dist = d;
+    }
+    hit.hit = 1;
+    hit.iter = pass;
+    hit.re = re;
+    hit.im = im;
+}
+
+/* How much of the colour at a place on the palette there is, by the
+ * transparency palette: from nought to one. */
+static float alpha_at(const struct fractal_context &context,
+                      const struct palette &palette, number_t place)
+{
+    const int n = context.alphacount;
+    if (n <= 0)
+        return 1;
+    const number_t length =
+        context.alphalength > 0 ? context.alphalength : palette.size - 1;
+    number_t t = (place / SMUL + context.alphashift) / length;
+    t = (t - nfloor(t)) * n;
+    /* a value that is no number is at the start, as it is on the palette */
+    if (!(t >= 0 && t < n))
+        t = 0;
+    const int k = (int)t;
+    const float between = (float)(t - k);
+    return ((1 - between) * context.alphastops[k] +
+            between * context.alphastops[(k + 1) % n]) /
+           100;
+}
+
+/* What the palette is read by for a trap that caught something: sixty-four
+ * entries to a unit of the plane, an entry a pass, or the angle about the
+ * middle of the trap, cut and walked as the side's decompositions are. */
+static number_t trap_value(const struct trap_hit &hit, int inset,
+                           const struct fractal_context &context)
+{
+    switch (context.trapcolor) {
+        case TRAP_ITERATION:
+            return (number_t)hit.iter * SMUL;
+        case TRAP_ANGLE:
+            return inset ? decomp_colour(decomp_turn(hit.re, hit.im,
+                                                     context.indecomprotation),
+                                         context.indecompsectors,
+                                         context.indecomprepeats,
+                                         context.indecompway,
+                                         context.indecompspeed)
+                         : decomp_colour(decomp_turn(hit.re, hit.im,
+                                                     context.outdecomprotation),
+                                         context.outdecompsectors,
+                                         context.outdecomprepeats,
+                                         context.outdecompway,
+                                         context.outdecompspeed);
+        case TRAP_MODULUS:
+            return nsqrt(hit.re * hit.re + hit.im * hit.im) * SMUL * 64;
+        default:
+            return hit.dist * SMUL * 64;
+    }
+}
+
+/* Whether a context's outside is coloured by the smooth count, which only the
+ * smooth loops work out: the smooth modes, and the other two fbm modes when
+ * their marks are sized by it; and the same for the tessellation modes, but
+ * for tessellation alone always, since the angle and zmag of z read past the
+ * bailout need it to run on without the edges of the iterations. */
+int wants_smooth(const struct fractal_context *c,
+                 const struct palette *palette)
+{
+    if (!(palette->type &
+          (TRUECOLOR | TRUECOLOR16 | TRUECOLOR24 | GRAYSCALE | LARGEITER)))
+        return 0;
+    switch (c->coloringmode.ColorMode) {
+        case OutColormodeType::ColOut_smooth:
+        case OutColormodeType::ColOut_smooth_log:
+        case OutColormodeType::ColOut_fbm_smooth:
+        case OutColormodeType::ColOut_tessell_smooth:
+        case OutColormodeType::ColOut_tessell:
+            return 1;
+        case OutColormodeType::ColOut_fbm_iter:
+        case OutColormodeType::ColOut_fbm:
+            return c->outfbmscaling == FBM_SCALE_SMOOTH;
+        case OutColormodeType::ColOut_tessell_iter:
+            return c->outtessellscaling == FBM_SCALE_SMOOTH;
+        default:
+            return 0;
+    }
+}
+
+/* The colour at the place just read, further on along the palette by shift,
+ * or as light. The place itself stays: the transparency palette goes by it. */
+static void paint_place(struct layer_paint *paint, const struct palette &palette,
+                        number_t shift, const struct light_table *light)
+{
+    const number_t place = color_place;
+    if (light != NULL) {
+        const unsigned int at =
+            color_wrap(place + shift, ((unsigned int)(palette.size - 1)) << 8);
+        const int entry = (int)(at >> 8), last = palette.size - 2;
+        const float between = (float)(at & 255) / 256;
+        const float *a = light->rgb + 3 * (1 + entry),
+                    *b = light->rgb + 3 * (entry == last ? 1 : 2 + entry);
+        paint->own = 1;
+        for (int k = 0; k < 3; k++)
+            paint->rgb[k] = a[k] + (b[k] - a[k]) * between;
+    } else if (shift != 0)
+        paint->pixel = color_at_place(place + shift, palette);
+    color_place = place;
+}
+
+/* And one that has no place there: the flat inside, and true colour. */
+static void paint_flat(struct layer_paint *paint, const struct palette &palette,
+                       const struct light_table *light)
+{
+    if (light == NULL)
+        return;
+    paint->own = 1;
+    palette_rgb(palette, paint->pixel, paint->rgb);
+    light_colour(paint->rgb, light->remember);
+}
+
+void orbit_paint(const struct orbit &orbit, const struct trap_hit *hit,
+                 const struct fractal_context &context,
+                 const struct palette &palette, int smooth, int bottom,
+                 struct layer_paint *paint, number_t shift,
+                 const struct light_table *light)
+{
+    const int inset = orbit.inside;
+    const int mode =
+        inset ? context.incoloringmode : context.coloringmode.AsInt();
+    const int trapped = mode == (inset ? INCOLORING_TRAP
+                                       : (int)OutColormodeType::ColOut_trap);
+    const int pictured =
+        mode == (inset ? INCOLORING_TRAP_IMAGE
+                       : (int)OutColormodeType::ColOut_trap_image);
+    const int truecolour =
+        (palette.type & (TRUECOLOR | TRUECOLOR24 | TRUECOLOR16)) != 0;
+    paint->own = 0;
+    paint->alpha = 1;
+    if (trapped && hit != NULL && hit->hit) {
+        number_t value = trap_value(*hit, inset, context);
+        color_precalc(value, inset, context);
+        paint->pixel = color_at_place(value, palette);
+        paint->alpha = alpha_at(context, palette, value);
+        paint_place(paint, palette, shift, light);
+        return;
+    }
+    const int caught =
+        pictured && truecolour && hit != NULL && hit->hit;
+    if (caught && (!bottom || hit->rgba[3] >= 1)) {
+        const float a = hit->rgba[3] > 1 ? 1 : hit->rgba[3];
+        paint->own = 1;
+        paint->pixel = palette.pixels[0];
+        paint->alpha = a;
+        for (int k = 0; k < 3; k++)
+            paint->rgb[k] = a > 0 ? hit->rgba[k] / a : 0;
+        if (light != NULL)
+            light_colour(paint->rgb, light->remember);
+        return;
+    }
+    if ((trapped || pictured) && !bottom) {
+        paint->pixel = palette.pixels[0];
+        paint->alpha = 0;
+        return;
+    }
+
+    /* The colourings there always were; and for the lowest layer, where its
+     * trap caught nothing, the count outside and the inside colour inside. */
+    if (inset) {
+        if (!context.incoloringmode || orbit.inperiod || trapped || pictured) {
+            paint->pixel = palette.pixels[0];
+            paint->alpha =
+                context.alphacount > 0 ? (float)context.alphainside / 100 : 1;
+            paint_flat(paint, palette, light);
+        } else if (context.incoloringmode == INCOLORING_TRUECOLOR &&
+                   /* with a smooth mode outside true colour never came to the
+                    * inside: INOUTPUT ends the smooth loops, not OUTPUT */
+                   !smooth) {
+            paint->pixel =
+                truecolor_output(orbit.zre, orbit.zim, orbit.pre, orbit.pim,
+                                 context.intcolor, 1, context, palette);
+            paint->alpha =
+                context.alphacount > 0 ? (float)context.alphainside / 100 : 1;
+            paint_flat(paint, palette, light);
+        } else {
+            paint->pixel =
+                incolor_output(orbit.zre, orbit.zim, orbit.pre, orbit.pim,
+                               orbit.iter, context, palette);
+            paint->alpha = alpha_at(context, palette, color_place);
+            paint_place(paint, palette, shift, light);
+        }
+    } else if (context.coloringmode == OutColormodeType::ColOut_True_color) {
+        paint->pixel =
+            truecolor_output(orbit.zre, orbit.zim, orbit.pre, orbit.pim,
+                             context.outtcolor, 0, context, palette);
+        /* true colour has no place on the palette; the count stands in */
+        paint->alpha = alpha_at(context, palette,
+                                (number_t)orbit.iter * SMUL);
+        paint_flat(paint, palette, light);
+    } else {
+        if (smooth && orbit.smoothed) {
+            smooth_tau = orbit.tau;
+            smooth_degree = orbit.degree;
+            paint->pixel = smooth_output(orbit.count, orbit.sre, orbit.sim,
+                                         orbit.passes, context, palette);
+        } else
+            paint->pixel = color_output(orbit.zre, orbit.zim, orbit.iter,
+                                        context, palette);
+        paint->alpha = alpha_at(context, palette, color_place);
+        paint_place(paint, palette, shift, light);
+    }
+
+    if (caught) {
+        /* the holes of the picture, filled with what is under it */
+        float under[3];
+        if (paint->own)
+            for (int k = 0; k < 3; k++)
+                under[k] = paint->rgb[k];
+        else
+            palette_rgb(palette, paint->pixel, under);
+        const float a = hit->rgba[3];
+        const float all = a + (1 - a) * paint->alpha;
+        float over[3];
+        for (int k = 0; k < 3; k++)
+            over[k] = hit->rgba[k];
+        if (light != NULL && a > 0) {
+            for (int k = 0; k < 3; k++)
+                over[k] /= a;
+            light_colour(over, light->remember);
+            for (int k = 0; k < 3; k++)
+                over[k] *= a;
+        }
+        paint->own = 1;
+        for (int k = 0; k < 3; k++)
+            paint->rgb[k] =
+                all > 0 ? (over[k] +
+                           (1 - a) * paint->alpha * under[k]) / all
+                        : 0;
+        paint->alpha = all;
     }
 }
 
@@ -2244,7 +2624,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define SPERI smand_peri
 #define CALC mand_calc
 #define PERI mand_peri
-#define JULIA mand_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -2262,7 +2641,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define SPERI smand3_peri
 #define CALC mand3_calc
 #define PERI mand3_peri
-#define JULIA mand3_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -2301,7 +2679,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define PRESMOOTH                                                              \
     szmag /= 100 * 100 / 4;                                                    \
     zre = (rp + ip) / (100 * 100 * 4);
-#define JULIA magnet_julia
 #define RANGE 4
 #define RPIP
 #include "docalc.h"
@@ -2352,7 +2729,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define PRESMOOTH                                                              \
     szmag /= 100 * 100 / 4;                                                    \
     zre = (rp + ip) / (100 * 100 * 4);
-#define JULIA magnet2_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -2369,7 +2745,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define SPERI smand4_peri
 #define CALC mand4_calc
 #define PERI mand4_peri
-#define JULIA mand4_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -2388,7 +2763,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define SPERI smand5_peri
 #define CALC mand5_calc
 #define PERI mand5_peri
-#define JULIA mand5_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -2407,7 +2781,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define SPERI smand6_peri
 #define CALC mand6_calc
 #define PERI mand6_peri
-#define JULIA mand6_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -2426,7 +2799,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define SPERI smand9_peri
 #define CALC mand9_calc
 #define PERI mand9_peri
-#define JULIA mand9_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -2489,7 +2861,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define SPERI smbar_peri
 #define CALC mbar_calc
 #define PERI mbar_peri
-#define JULIA mbar_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -2729,7 +3100,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
     rp = zre * zre;                                                            \
     ip = zim * zim;
 #define CALC symbarn_calc
-#define JULIA symbarn_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -2841,7 +3211,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define SMOOTHNEAR
 #define SCALC sbarnsley1_calc
 #define CALC barnsley1_calc
-#define JULIA barnsley1_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -2861,7 +3230,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define SMOOTHNEAR
 #define SCALC sbarnsley2_calc
 #define CALC barnsley2_calc
-#define JULIA barnsley2_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -2882,7 +3250,6 @@ static unsigned int incolor_output(number_t zre, number_t zim, number_t pre,
 #define SMOOTHNEAR
 #define SCALC sbarnsley3_calc
 #define CALC barnsley3_calc
-#define JULIA barnsley3_julia
 #define RANGE 2
 #define RPIP
 #include "docalc.h"
@@ -3024,12 +3391,41 @@ thread_local cmplx sffe_c, sffe_n, sffe_x;
 /* Set when the user formula calls randsc or randscq; read by BTRACEOK. */
 int sffe_formula_noise = 0;
 
+/* A layer with a calculation of its own may have a user formula of its own,
+ * and a thread goes from one to the next within a pixel. So the parsers above
+ * are the ones in use, and the others wait here, with the history of z each
+ * reaches back into: changing over is exchanging a few pointers. */
+struct sffe_waiting {
+    bool formula_valid, initial_valid;
+    sffe *formula, *initial;
+    struct sffe_phistory history;
+};
+static thread_local struct sffe_waiting sffe_slots[LAYERS_MAX + 1] = {};
+static thread_local int sffe_slot = 0;
+
+void sffe_select(int slot)
+{
+    if (slot == sffe_slot || slot < 0 || slot > LAYERS_MAX)
+        return;
+    sffe_slots[sffe_slot] = {sffe_formula_valid, sffe_initial_valid,
+                             sffe_formula_local, sffe_initial_local, sffe_ph};
+    const struct sffe_waiting &next = sffe_slots[slot];
+    sffe_formula_valid = next.formula_valid;
+    sffe_initial_valid = next.initial_valid;
+    sffe_formula_local = next.formula;
+    sffe_initial_local = next.initial;
+    sffe_ph = next.history;
+    sffe_slot = slot;
+}
+
 // Copy the formula from the main parser to this thread's local parser
 // Possibly initializing the parser if this is the first time
 void sffe_setmine(void *data, struct taskinfo * /*task*/, int /*r1*/,
                   int /*r2*/)
 {
     fractal_context *c = (fractal_context *)data;
+    const int before = sffe_slot;
+    sffe_select(c->sffeslot);
     if (!sffe_formula_local) {
         sffe_formula_local = sffe_alloc();
         /* p, p1, p2 ... are asked for as they are met; see sffe_resolve_p */
@@ -3078,6 +3474,7 @@ void sffe_setmine(void *data, struct taskinfo * /*task*/, int /*r1*/,
      * that needs. Once per formula, not once per pass. */
     sffe_ptaps_build(sffe_formula_valid ? sffe_formula_local : NULL,
                      sffe_initial_valid ? sffe_initial_local : NULL);
+    sffe_select(before);
 }
 
 // Tell all threads copy the formula into their local parser
@@ -3140,7 +3537,6 @@ bool pndef = cfractalc.pndefault; unsigned int maxit                           \
 not_converged(n) \
     : bailout_inside(zre, zim, zre * zre, zim * zim)
 #define CALC sffe_calc
-#define JULIA sffe_julia
 #define SCALC ssffe_calc
 #define SMOOTH
 /* The user formula does not keep rp and ip -- its bailout test spells the two
@@ -3180,7 +3576,7 @@ const struct formula formulas[] = {
      mand_peri,
      smand_calc,
      smand_peri,
-     mand_julia,
+     1,
      {"Mandelbrot", "Julia"},
      "mandel",
      /*{0.5, -2.0, 1.25, -1.25}, */
@@ -3214,6 +3610,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     mand_calc_orbit,
      },
     {                           /* 1 */
      FORMULAMAGIC,
@@ -3221,7 +3618,7 @@ const struct formula formulas[] = {
      mand3_peri,
      smand3_calc,
      smand3_peri,
-     mand3_julia,
+     1,
      {"Mandelbrot^3", "Julia^3"},
      "mandel3",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -3255,6 +3652,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     mand3_calc_orbit,
      },
     {                           /* 2 */
      FORMULAMAGIC,
@@ -3262,7 +3660,7 @@ const struct formula formulas[] = {
      mand4_peri,
      smand4_calc,
      smand4_peri,
-     mand4_julia,
+     1,
      {"Mandelbrot^4", "Julia^4"},
      "mandel4",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -3296,6 +3694,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     mand4_calc_orbit,
      },
     {                           /* 3 */
      FORMULAMAGIC,
@@ -3303,7 +3702,7 @@ const struct formula formulas[] = {
      mand5_peri,
      smand5_calc,
      smand5_peri,
-     mand5_julia,
+     1,
      {"Mandelbrot^5", "Julia^5"},
      "mandel5",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -3337,6 +3736,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     mand5_calc_orbit,
      },
     {                           /* 4 */
      FORMULAMAGIC,
@@ -3344,7 +3744,7 @@ const struct formula formulas[] = {
      mand6_peri,
      smand6_calc,
      smand6_peri,
-     mand6_julia,
+     1,
      {"Mandelbrot^6", "Julia^6"},
      "mandel6",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -3378,6 +3778,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     mand6_calc_orbit,
      },
     {                           /* 5 */
      FORMULAMAGIC,
@@ -3385,7 +3786,7 @@ const struct formula formulas[] = {
      NULL,
      snewton_calc,
      NULL,
-     NULL,
+     0,
      {"Newton", "Newton julia?"},
      "newton",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -3419,6 +3820,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      STARTZERO,
+     newton_calc_orbit,
      },
     {                           /* formula added by Andreas Madritsch *//* 6 */
      FORMULAMAGIC,
@@ -3426,7 +3828,7 @@ const struct formula formulas[] = {
      NULL,
      snewton4_calc,
      NULL,
-     NULL,
+     0,
      {"Newton^4", "Newton^4 julia?"},
      "newton4",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -3460,6 +3862,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      STARTZERO,
+     newton4_calc_orbit,
      },
     {                           /* 7 */
      FORMULAMAGIC,
@@ -3467,7 +3870,7 @@ const struct formula formulas[] = {
      NULL,
      sbarnsley1_calc,
      NULL,
-     barnsley1_julia,
+     1,
      {"Barnsley1 Mandelbrot", "Barnsley1"},
      "barnsley",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -3500,6 +3903,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      STARTZERO | MANDEL_BTRACE,
+     barnsley1_calc_orbit,
      },
     {                           /* formula added by Andreas Madritsch *//* 8 */
      FORMULAMAGIC,
@@ -3507,7 +3911,7 @@ const struct formula formulas[] = {
      NULL,
      sbarnsley2_calc,
      NULL,
-     barnsley2_julia,
+     1,
      {"Barnsley2 Mandelbrot", "Barnsley2"},
      "barnsley2",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -3540,6 +3944,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      STARTZERO | MANDEL_BTRACE,
+     barnsley2_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete *//* 9 */
      FORMULAMAGIC,
@@ -3547,7 +3952,7 @@ const struct formula formulas[] = {
      NULL,
      sbarnsley3_calc,
      NULL,
-     barnsley3_julia,
+     1,
      {"Barnsley3 Mandelbrot", "Barnsley3"},
      "barnsley3",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -3580,6 +3985,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      STARTZERO | MANDEL_BTRACE,
+     barnsley3_calc_orbit,
      },
     {                           /* 10 */
      FORMULAMAGIC,
@@ -3587,7 +3993,7 @@ const struct formula formulas[] = {
      /*octo_peri, */ NULL,
      socto_calc,
      /*socto_peri, */ NULL,
-     NULL,
+     0,
      {"Octo", "Octo"},
      "octo",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -3620,6 +4026,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE | STARTZERO,
+     octo_calc_orbit,
      },
     {                           /* 11 */
      FORMULAMAGIC,
@@ -3627,7 +4034,7 @@ const struct formula formulas[] = {
      phoenix_peri,
      sphoenix_calc,
      sphoenix_peri,
-     NULL,
+     0,
      {"MandPhoenix", "Phoenix"},
      "phoenix",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -3660,6 +4067,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     phoenix_calc_orbit,
      },
     {                           /* 12 */
      FORMULAMAGIC,
@@ -3667,7 +4075,7 @@ const struct formula formulas[] = {
      magnet_peri,
      smagnet_calc,
      smagnet_peri,
-     magnet_julia,
+     1,
      {"Magnet", "Magnet"},
      "magnet",
      /*{3, 0, 2.2, -2.2}, */
@@ -3700,6 +4108,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      STARTZERO,
+     magnet_calc_orbit,
      },
     {                           /* formula added by Andreas Madritsch *//* 13 */
      FORMULAMAGIC,
@@ -3707,7 +4116,7 @@ const struct formula formulas[] = {
      magnet2_peri,
      smagnet2_calc,
      smagnet2_peri,
-     magnet2_julia,
+     1,
      {"Magnet2", "Magnet2"},
      "magnet2",
      /*{3, 0, 2.2, -2.2}, */
@@ -3740,6 +4149,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      STARTZERO,
+     magnet2_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete *//* 14 */
      FORMULAMAGIC,
@@ -3747,7 +4157,7 @@ const struct formula formulas[] = {
      trice_peri,
      strice_calc,
      strice_peri,
-     NULL,
+     0,
      {"Triceratops", "Triceratops Julia"},
      "trice",
      {0.0, 0.0, 2.5, 4.5},
@@ -3779,6 +4189,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     trice_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete *//* 15 */
      FORMULAMAGIC,
@@ -3786,7 +4197,7 @@ const struct formula formulas[] = {
      catseye_peri,
      scatseye_calc,
      scatseye_peri,
-     NULL,
+     0,
      {"Catseye", "Catseye Julia"},
      "catseye",
      {0.0, 0.0, 2.5, 4.5},
@@ -3818,6 +4229,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     catseye_calc_orbit,
      },
     {                           /*formula added by Arpad Fekete *//* 16 */
      /*in Gnofract4d from mathworld.wolfram.com */
@@ -3826,7 +4238,7 @@ const struct formula formulas[] = {
      mbar_peri,
      smbar_calc,
      smbar_peri,
-     mbar_julia,
+     1,
      {"Mandelbar", "Mandelbar Julia"},
      "mbar",
      {0.0, 0.0, 2.5, 3.5},
@@ -3858,6 +4270,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     mbar_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete (from fractint) *//* 17 */
      FORMULAMAGIC,
@@ -3865,7 +4278,7 @@ const struct formula formulas[] = {
      mlambda_peri,
      smlambda_calc,
      smlambda_peri,
-     NULL,
+     0,
      {"Lambda Mandelbrot", "Lambda"},
      "mlambda",
      {0.0, 0.0, 2.5, 5.5},
@@ -3897,6 +4310,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     mlambda_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete (from fractint) *//* 18 */
      FORMULAMAGIC,
@@ -3904,7 +4318,7 @@ const struct formula formulas[] = {
      NULL,
      smanowar_calc,
      NULL,
-     NULL,
+     0,
      {"Manowar", "Manowar Julia"},
      "manowar",
      {0.0, 0.0, 2.5, 2.5},
@@ -3936,6 +4350,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     manowar_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete (from fractint) *//* 19 */
      FORMULAMAGIC,
@@ -3943,7 +4358,7 @@ const struct formula formulas[] = {
      NULL,
      sspider_calc,
      NULL,
-     NULL,
+     0,
      {"Spider", "Spider Julia"},
      "spider",
      {0.0, 0.0, 2.5, 4.5},
@@ -3975,6 +4390,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     spider_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete, method from fractint *//* 20 */
      FORMULAMAGIC,
@@ -3982,7 +4398,7 @@ const struct formula formulas[] = {
      NULL,
      NULL,
      NULL,
-     NULL,
+     0,
      {"Sierpinski", "Sierpinski"},
      "sier",
      {0.5, 0.43, 1.5, 1.0},
@@ -4014,6 +4430,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     sier_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete, method from fractint *//* 21 */
      FORMULAMAGIC,
@@ -4021,7 +4438,7 @@ const struct formula formulas[] = {
      NULL,
      NULL,
      NULL,
-     NULL,
+     0,
      {"Sierpinski Carpet", "Sierpinski Carpet"},
      "carpet",
      {0.5, 0.5, 1.5, 1.5},
@@ -4053,6 +4470,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     carpet_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete, method from fractint *//* 22 */
      FORMULAMAGIC,
@@ -4060,7 +4478,7 @@ const struct formula formulas[] = {
      NULL,
      NULL,
      NULL,
-     NULL,
+     0,
      {"Koch Snowflake", "Koch Snowflake"},
      "koch",
      {0.0, 0.0, 2.5, 2.5},
@@ -4092,6 +4510,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     koch_calc_orbit,
      },
     {                           /* formula added by Z. Kovacs *//* 23 */
      FORMULAMAGIC,
@@ -4099,7 +4518,7 @@ const struct formula formulas[] = {
      NULL,
      NULL,
      NULL,
-     NULL,
+     0,
      {"Spidron Hornflake", "Spidron Hornflake"},
      "hornflake",
      {-0.75, 0, 3.8756, 3.8756},
@@ -4131,6 +4550,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      0,
+     hornflake_calc_orbit,
      },
     {                           /* formula added by Z. Kovacs, originally mand6 but it was mand9 by accident *//* 24 */
      FORMULAMAGIC,
@@ -4138,7 +4558,7 @@ const struct formula formulas[] = {
      mand9_peri,
      smand9_calc,
      smand9_peri,
-     mand9_julia,
+     1,
      {"Mandelbrot^9", "Julia^9"},
      "mandel9",
      /*{1.25, -1.25, 1.25, -1.25}, */
@@ -4171,6 +4591,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     mand9_calc_orbit,
      },
 
     {                           /* formula added by S. Bizien *//* 25 */
@@ -4179,7 +4600,7 @@ const struct formula formulas[] = {
      beryl_peri,
      NULL,
      NULL,
-     NULL,
+     0,
      {"Beryl", "Beryl"},
      "beryl",
      {-0.6, 0, 2, 2},
@@ -4212,6 +4633,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     beryl_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete *//* 26 */
      FORMULAMAGIC,
@@ -4219,7 +4641,7 @@ const struct formula formulas[] = {
      NULL,
      NULL,
      NULL,
-     NULL,
+     0,
      {"Golden Sierpinski", "Golden Sierpinski"},
      "goldsier",
      {0.5, 0.43, 1.5, 1.0},
@@ -4252,6 +4674,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     goldsier_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete *//* 27 */
      FORMULAMAGIC,
@@ -4259,7 +4682,7 @@ const struct formula formulas[] = {
      NULL,
      NULL,
      NULL,
-     NULL,
+     0,
      {"Circle 7", "Circle 7"},
      "circle7",
      {0.0, 0.0, 2.5, 2.5},
@@ -4292,6 +4715,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     circle7_calc_orbit,
      },
     {
      FORMULAMAGIC,
@@ -4299,7 +4723,7 @@ const struct formula formulas[] = {
      NULL,
      NULL,
      NULL,
-     NULL,
+     0,
      {"Clock", "Clock"},
      "clock",
      {0.0, 0.0, 2.5, 2.5},
@@ -4331,6 +4755,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     clock_calc_orbit,
      },
     {                           /* formula added by Arpad Fekete *//* 28 */
      FORMULAMAGIC,
@@ -4338,7 +4763,7 @@ const struct formula formulas[] = {
      NULL,
      NULL,
      NULL,
-     symbarn_julia,
+     1,
      {"Symmetric Barnsley M.", "Symmetric Barnsley"},
      "symbarn",
      {0.0, 0.0, 8.0, 1.0},
@@ -4373,6 +4798,7 @@ const struct formula formulas[] = {
       {INT_MAX, INT_MAX, 0, NULL},
       },
      MANDEL_BTRACE,
+     symbarn_calc_orbit,
      }
 
 #ifdef USE_SFFE
@@ -4383,7 +4809,7 @@ const struct formula formulas[] = {
        ssffe_calc,
        NULL,
 #endif
-       sffe_julia,
+       1,
        {"User defined", "User defined"},
        "user",
        /*{0.5, -2.0, 1.25, -1.25}, */
@@ -4424,6 +4850,7 @@ const struct formula formulas[] = {
         {INT_MAX, INT_MAX, 0, NULL},
         },
        MANDEL_BTRACE | SFFE_FRACTAL,
+       sffe_calc_orbit,
        }
 };
 

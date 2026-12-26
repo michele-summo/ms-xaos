@@ -8,6 +8,7 @@ SOURCES += \
     $$PWD/xstdio.cpp \
     $$PWD/xmenu.cpp \
     $$PWD/random.cpp \
+    $$PWD/trapimage.cpp \
     $$PWD/timers.cpp
 
 HEADERS += \

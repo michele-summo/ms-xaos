@@ -107,6 +107,34 @@ by itself. Making it happen on a tag push would mean adding a Windows job that
 installs Qt, runs `deploy`, and uploads -- worth doing if releases become
 frequent, and not before.
 
+MS XaoS: a Windows build made on Linux
+--------------------------------------
+
+To try a change on Windows without compiling it there, `windows-from-linux`
+builds both programs on an Ubuntu machine and packs each with Qt and the
+compiler runtime beside them:
+
+```
+tools/windows-from-linux            # build and pack
+tools/windows-from-linux --test     # and run the suite in Wine (15 minutes)
+```
+
+There is an archive for each program in `build/windows`:
+`ms-xaos-<version>-test-windows-x64.7z`, with `bin\XaoS.exe`, and
+`ms-xaos-quad-<version>-test-windows-x64.7z`, with `bin\XaoS-quad.exe`.
+Unpack one on Windows and start it. They take the tree as it is, committed or
+not, which is why they are called a test and are not what `ms-release` makes.
+
+Nothing is installed. The first run downloads MinGW with GCC 14 from Debian,
+Wine from Ubuntu and Qt 6.12.0 for Windows from qt.io, and unpacks them into
+`~/.local/share/xaos-windows`; removing that directory undoes it.
+
+Before packing, `check-dlls.py` looks whether each library has every function
+the others ask it for. Windows does not start a program that lacks one, and
+Wine does, so passing the tests says nothing about it. It matters above all
+when Qt or the compiler changes: Qt is built with a GCC of its own, and wants
+a C++ library that has all that one's has.
+
 MacOS
 -----
 

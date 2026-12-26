@@ -10,6 +10,14 @@
 # ships is covered by its own run rather than assumed from the default one.
 set(XAOS_TEST_PRECISIONS ${XAOS_PRECISION} ${XAOS_EXTRA_PRECISIONS})
 
+# What a test script puts before a program that was built, to start it: nothing,
+# or what runs the programs of another system here (Wine, for a build for
+# Windows made on Linux). add_test does this by itself only for its own command.
+set(XAOS_TEST_RUN "")
+if(CMAKE_CROSSCOMPILING_EMULATOR)
+   set(XAOS_TEST_RUN "${CMAKE_CROSSCOMPILING_EMULATOR};")
+endif()
+
 # Keep in sync with the case table in sffe_test.cpp; the sffe_case_count test
 # fails with instructions if the two drift apart.
 set(SFFE_TEST_CASE_COUNT 194)
@@ -289,6 +297,26 @@ foreach(prec ${XAOS_TEST_PRECISIONS})
                               PRIVATE ${CMAKE_SOURCE_DIR}/src/engine)
    add_test(NAME tessellation_${suffix} COMMAND tessellation_${suffix})
 
+   # --- the layers, the orbit traps and the transparency palette ------------
+   # One opaque layer is the picture the old loops draw, to the bit, for every
+   # formula under every colouring; a layer's own calculation is its own; what
+   # is laid over what; what a trap catches, against the orbit by hand and
+   # against trap() of a user formula; and the pictures traps are made of.
+   xaos_add_test_binary(layers_${suffix} ${prec}
+                        layers_test.cpp
+                        ${CMAKE_SOURCE_DIR}/src/engine/layers.cpp
+                        ${CMAKE_SOURCE_DIR}/src/engine/juliaview.cpp
+                        ${CMAKE_SOURCE_DIR}/src/engine/fractal.cpp
+                        ${CMAKE_SOURCE_DIR}/src/engine/plane.cpp
+                        ${CMAKE_SOURCE_DIR}/src/engine/phist.cpp
+                        ${CMAKE_SOURCE_DIR}/src/util/trapimage.cpp
+                        ${CMAKE_SOURCE_DIR}/src/util/timers.cpp
+                        ${CMAKE_SOURCE_DIR}/src/util/xerror.cpp
+                        ${SFFE_SOURCES})
+   target_include_directories(layers_${suffix}
+                              PRIVATE ${CMAKE_SOURCE_DIR}/src/engine)
+   add_test(NAME layers_${suffix} COMMAND layers_${suffix})
+
    # --- the iteration loops ------------------------------------------------
    # The formula table exposes every loop as an iterationfunc, so they can be
    # driven directly over a grid without going through the renderer; the
@@ -320,7 +348,7 @@ foreach(prec ${XAOS_TEST_PRECISIONS})
    if(EXISTS ${engine_expected})
       add_test(NAME engine_unchanged_${suffix}
                COMMAND ${CMAKE_COMMAND}
-                       -DEXE=$<TARGET_FILE:engine_ref_${suffix}>
+                       "-DEXE=${XAOS_TEST_RUN}$<TARGET_FILE:engine_ref_${suffix}>"
                        -DEXPECTED=${engine_expected}
                        -P ${CMAKE_CURRENT_SOURCE_DIR}/compare_engine.cmake)
    else()
@@ -344,7 +372,7 @@ endforeach()
 if(TARGET XaoS)
    add_test(NAME position_roundtrip
             COMMAND ${CMAKE_COMMAND}
-                    -DXAOS=$<TARGET_FILE:XaoS>
+                    "-DXAOS=${XAOS_TEST_RUN}$<TARGET_FILE:XaoS>"
                     -DPOSITIONS=${CMAKE_CURRENT_SOURCE_DIR}/positions
                     -DEXAMPLES=${CMAKE_SOURCE_DIR}/examples/MS-XaoS
                     -DWORK=${CMAKE_CURRENT_BINARY_DIR}/roundtrip
@@ -362,12 +390,58 @@ if(TARGET XaoS)
    # refused rather than quietly replaced.
    add_test(NAME adaptive_render
             COMMAND ${CMAKE_COMMAND}
-                    -DXAOS=$<TARGET_FILE:XaoS>
+                    "-DXAOS=${XAOS_TEST_RUN}$<TARGET_FILE:XaoS>"
                     -DPOSITION=${CMAKE_CURRENT_SOURCE_DIR}/positions/frequency.xpf
                     -DWORK=${CMAKE_CURRENT_BINARY_DIR}/adaptive
                     -P ${CMAKE_CURRENT_SOURCE_DIR}/adaptive_render.cmake)
    if(UNIX AND NOT APPLE)
       set_tests_properties(adaptive_render PROPERTIES
+                           ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+   endif()
+
+   # The picture of an orbit trap through the binary: saved beside the
+   # position, moved with it, missing, out of its directory, and saved in it.
+   # The last is a preference, which only a system with files for those lets a
+   # test set without touching the user's.
+   if(UNIX AND NOT APPLE)
+      set(embed 1)
+   else()
+      set(embed 0)
+   endif()
+   add_test(NAME trap_images
+            COMMAND ${CMAKE_COMMAND}
+                    "-DXAOS=${XAOS_TEST_RUN}$<TARGET_FILE:XaoS>"
+                    -DIMAGE=${CMAKE_SOURCE_DIR}/xdg/default.png
+                    -DWORK=${CMAKE_CURRENT_BINARY_DIR}/trap_images
+                    -DEMBED=${embed}
+                    -P ${CMAKE_CURRENT_SOURCE_DIR}/trap_images.cmake)
+   if(UNIX AND NOT APPLE)
+      set_tests_properties(trap_images PROPERTIES
+                           ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+   endif()
+
+   # An SVG as that picture: how large it is drawn, -svgscale, what it may not
+   # bring in; and no Julia window in a render.
+   add_test(NAME trap_drawing
+            COMMAND ${CMAKE_COMMAND}
+                    "-DXAOS=${XAOS_TEST_RUN}$<TARGET_FILE:XaoS>"
+                    -DIMAGE=${CMAKE_SOURCE_DIR}/xdg/default.png
+                    -DWORK=${CMAKE_CURRENT_BINARY_DIR}/trap_drawing
+                    -P ${CMAKE_CURRENT_SOURCE_DIR}/trap_drawing.cmake)
+   if(UNIX AND NOT APPLE)
+      set_tests_properties(trap_drawing PROPERTIES
+                           ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+   endif()
+
+   # The layer whose palette another one moves, kept the same through adding,
+   # deleting and moving layers, and what is saved of it and of the light.
+   add_test(NAME layer_shift
+            COMMAND ${CMAKE_COMMAND}
+                    "-DXAOS=${XAOS_TEST_RUN}$<TARGET_FILE:XaoS>"
+                    -DWORK=${CMAKE_CURRENT_BINARY_DIR}/layer_shift
+                    -P ${CMAKE_CURRENT_SOURCE_DIR}/layer_shift.cmake)
+   if(UNIX AND NOT APPLE)
+      set_tests_properties(layer_shift PROPERTIES
                            ENVIRONMENT QT_QPA_PLATFORM=offscreen)
    endif()
 endif()

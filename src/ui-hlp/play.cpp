@@ -598,7 +598,7 @@ void uih_play_formula(struct uih_context *uih, const char *fname)
     int i;
     for (i = 0; i < nformulas; i++) {
         if (!strcmp(formulas[i].shortname, fname)) {
-            set_formula(uih->fcontext, i);
+            uih_changeformula(uih, i);
             uih_newimage(uih);
             return;
         }
@@ -676,9 +676,19 @@ void uih_playfilter(struct uih_context *uih, dialogparam *p)
     const char *fname = p[0].dstring;
     int mode;
     int i;
-    // ignore removed truecolor filter in old xpf/xaf files that used it.
-    if (!strcmp("truecolor", fname))
+    /* The filters there were, in the files that used them: the picture is
+     * drawn without. The two that kept the edges are the colouring's own. */
+    static const char *const gone[] = {"truecolor", "threed",     "starfield",
+                                       "stereogram", "interlace", "blur",
+                                       "emboss"};
+    for (const char *name : gone)
+        if (!strcmp(name, fname))
+            return;
+    if (!strcmp("edge", fname) || !strcmp("edge2", fname)) {
+        uih_setedge(uih, 0, p[1].dint ? 1 : 0);
+        uih_setedge(uih, 1, p[1].dint ? 1 : 0);
         return;
+    }
     for (i = 0; i < uih_nfilters; i++) {
         if (!strcmp(uih_filters[i]->shortname, fname)) {
             mode = p[1].dint;

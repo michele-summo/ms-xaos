@@ -284,8 +284,11 @@ else()
 
     # Both binaries land in bin/ next to the sources, which is where the .pro
     # build has always put its own and where the catalogs and examples are
-    # looked for when running from the tree.
-    set(XAOS_BIN_DIR ${CMAKE_SOURCE_DIR}/bin)
+    # looked for when running from the tree. -DXAOS_BIN_DIR=... puts them
+    # elsewhere, as a build for Windows made on Linux does, so that its
+    # programs do not end up among the ones of this machine.
+    set(XAOS_BIN_DIR ${CMAKE_SOURCE_DIR}/bin CACHE PATH
+        "Where the programs are put")
     set(XAOS_BINARIES XaoS)
     if(BUILD_QUAD_BINARY)
        list(APPEND XAOS_BINARIES XaoS-quad)

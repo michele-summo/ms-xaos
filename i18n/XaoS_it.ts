@@ -4,27 +4,27 @@
 <context>
     <name>Dialog</name>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="169"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="181"/>
         <source>Perturbation:</source>
         <translation>Perturbazione:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="173"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="185"/>
         <source>Julia-seed:</source>
         <translation>Seme di Julia:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="177"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="189"/>
         <source>Morphing type:</source>
         <translation>Tipo di morphing:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="178"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="190"/>
         <source>Startuptime:</source>
         <translation>Istante di inizio:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="179"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="191"/>
         <source>Stoptime:</source>
         <translation>Istante di fine:</translation>
     </message>
@@ -33,1214 +33,1538 @@
         <translation type="obsolete">File di rendering:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="184"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="197"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="196"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="209"/>
         <source>Basename:</source>
         <translation>Nome di base:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="185"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="198"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="197"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="210"/>
         <source>Width:</source>
         <translation>Larghezza:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="186"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="199"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="198"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="211"/>
         <source>Height:</source>
         <translation>Altezza:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="189"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="201"/>
         <source>Framerate:</source>
         <translation>Fotogrammi al secondo:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="190"/>
         <location filename="../src/ui-hlp/menu.cpp" line="202"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="214"/>
         <source>Image type:</source>
         <translation>Tipo di immagine:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="191"/>
         <location filename="../src/ui-hlp/menu.cpp" line="203"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="215"/>
         <source>Antialiasing:</source>
         <translation>Antialiasing:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="192"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="204"/>
         <source>Always recalculate:</source>
         <translation>Ricalcola sempre:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="193"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="204"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="205"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="216"/>
         <source>File format:</source>
         <translation>Formato del file:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="208"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="220"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="450"/>
         <source>Center:</source>
         <translation>Centro:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="209"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="480"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="487"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="499"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="506"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="517"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="521"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="535"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="539"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="603"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="221"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="591"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="598"/>
         <location filename="../src/ui-hlp/menu.cpp" line="610"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="617"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="628"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="632"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="646"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="650"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="714"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="721"/>
         <source>Radius:</source>
         <translation>Raggio:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="211"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="280"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="223"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="292"/>
         <source>Angle:</source>
         <translation>Angolo:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="215"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="373"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="382"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="430"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="456"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="462"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="478"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="485"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="497"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="504"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="516"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="520"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="534"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="538"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="554"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="557"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="564"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="227"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="385"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="394"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="441"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="541"/>
         <location filename="../src/ui-hlp/menu.cpp" line="567"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="601"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="573"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="589"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="596"/>
         <location filename="../src/ui-hlp/menu.cpp" line="608"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="615"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="627"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="631"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="645"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="649"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="665"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="668"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="675"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="678"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="712"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="719"/>
         <source>Mode:</source>
         <translation>Modalità:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="216"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="228"/>
         <source>Start:</source>
         <translation>Inizio:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="217"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="229"/>
         <source>End:</source>
         <translation>Fine:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="221"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="649"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="233"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="765"/>
         <source>Color:</source>
         <translation>Colore:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="225"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="237"/>
         <source>Rotations per second:</source>
         <translation>Rotazioni al secondo:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="229"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="241"/>
         <source>Letters per second:</source>
         <translation>Lettere al secondo:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="233"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="245"/>
         <source>Iterations:</source>
         <translation>Iterazioni:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="237"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="249"/>
         <source>Text:</source>
         <translation>Testo:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="241"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="253"/>
         <source>Your command:</source>
         <translation>Il tuo comando:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="245"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="249"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="253"/>
         <location filename="../src/ui-hlp/menu.cpp" line="257"/>
         <location filename="../src/ui-hlp/menu.cpp" line="261"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="317"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="265"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="269"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="273"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="329"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="474"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="477"/>
         <source>Filename:</source>
         <translation>Nome del file:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="265"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="277"/>
         <source>Formula:</source>
         <translation>Formula:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="269"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="281"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="463"/>
         <source>X center:</source>
         <translation>Centro X:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="270"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="282"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="464"/>
         <source>Y center:</source>
         <translation>Centro Y:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="271"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="283"/>
         <source>X Radius:</source>
         <translation>Raggio X:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="272"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="284"/>
         <source>Y Radius:</source>
         <translation>Raggio Y:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="276"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="288"/>
         <source>Coordinates:</source>
         <translation>Coordinate:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="284"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="296"/>
         <source>continuous rotation</source>
         <translation>rotazione continua</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="288"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="300"/>
         <source>Fast rotation</source>
         <translation>Rotazione veloce</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="292"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="304"/>
         <source>filter</source>
         <translation>filtro</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="293"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="305"/>
         <source>enable</source>
         <translation>attiva</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="297"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="309"/>
         <source>Amount:</source>
         <translation>Quantità:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="301"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="313"/>
         <source>Zooming speed:</source>
         <translation>Velocità dello zoom:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="305"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="317"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="493"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="505"/>
         <source>Name:</source>
         <translation>Nome:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="309"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="321"/>
         <source>Bailout:</source>
         <translation>Raggio di fuga:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="321"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="333"/>
         <source>Julia mode:</source>
         <translation>Modalità Julia:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="325"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="337"/>
         <source>Horizontal position:</source>
         <translation>Posizione orizzontale:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="326"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="338"/>
         <source>Vertical position:</source>
         <translation>Posizione verticale:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="330"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="342"/>
         <source>Dynamic resolution:</source>
         <translation>Risoluzione dinamica:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="334"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="346"/>
         <source>Time:</source>
         <translation>Tempo:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="338"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="342"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="350"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="354"/>
         <source>Number:</source>
         <translation>Numero:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="354"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="362"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="366"/>
         <location filename="../src/ui-hlp/menu.cpp" line="374"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="383"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="386"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="395"/>
         <source>Intensity (colour bands):</source>
         <translation>Intensità (bande di colore):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="355"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="363"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="367"/>
         <location filename="../src/ui-hlp/menu.cpp" line="375"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="384"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="387"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="396"/>
         <source>Frequency (cells per unit):</source>
         <translation>Frequenza (celle per unità):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="356"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="364"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="368"/>
         <location filename="../src/ui-hlp/menu.cpp" line="376"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="385"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="388"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="397"/>
         <source>Octaves:</source>
         <translation>Ottave:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="357"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="365"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="369"/>
         <location filename="../src/ui-hlp/menu.cpp" line="377"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="386"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="389"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="398"/>
         <source>Roughness:</source>
         <translation>Ruvidità:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="392"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="398"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="404"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="410"/>
         <source>Noise scaling:</source>
         <translation>Dimensionamento del rumore:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="393"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="399"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="438"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="447"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="405"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="411"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="549"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="558"/>
         <source>Scaling factor (doublings per 10 iterations):</source>
         <translation>Fattore (raddoppi ogni 10 iterazioni):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="408"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="431"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="420"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="542"/>
         <source>Tiling:</source>
         <translation>Tassellazione:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="409"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="417"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="432"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="442"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="421"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="429"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="543"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="553"/>
         <source>Coloring:</source>
         <translation>Colorazione:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="410"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="418"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="433"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="443"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="422"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="430"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="544"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="554"/>
         <source>Tiles:</source>
         <translation>Tessere:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="411"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="421"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="434"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="444"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="423"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="433"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="545"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="555"/>
         <source>Intensity (0 none, 1 standard):</source>
         <translation>Intensità (0 nessuna, 1 standard):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="414"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="441"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="426"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="552"/>
         <source>Tiling (1-45, as randsctile):</source>
         <translation>Tassellazione (1-45, come randsctile):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="435"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="445"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="446"/>
+        <source>SVG only, pixels of the longest side:</source>
+        <translation>Solo SVG, pixel del lato più lungo:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="449"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="462"/>
+        <source>Trap shape:</source>
+        <translation>Forma della trappola:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="451"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="465"/>
+        <source>Size (radius, or width of the image):</source>
+        <translation>Dimensione (raggio, o larghezza dell&apos;immagine):</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="455"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="468"/>
+        <source>Pass that counts:</source>
+        <translation>Passaggio che conta:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="456"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="469"/>
+        <source>Trap width (0 any distance):</source>
+        <translation>Larghezza della trappola (0 ogni distanza):</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="457"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="470"/>
+        <source>Points of the orbit to skip:</source>
+        <translation>Punti dell&apos;orbita da saltare:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="459"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="471"/>
+        <source>Color from:</source>
+        <translation>Colore da:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="444"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="478"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="481"/>
+        <source>Image:</source>
+        <translation>Immagine:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="487"/>
+        <source>Opacities, 0 to 100 (empty for none):</source>
+        <translation>Opacità, da 0 a 100 (vuoto per nessuna):</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="488"/>
+        <source>Length (palette entries):</source>
+        <translation>Lunghezza (voci della tavolozza):</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="490"/>
+        <source>Opacity of the flat inside (0 to 100):</source>
+        <translation>Opacità dell&apos;interno uniforme (da 0 a 100):</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="494"/>
+        <source>Calculation:</source>
+        <translation>Calcolo:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="497"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="500"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="504"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="511"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="523"/>
+        <source>Layer:</source>
+        <translation>Livello:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="501"/>
+        <source>New place:</source>
+        <translation>Nuovo posto:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="506"/>
+        <source>Visible:</source>
+        <translation>Visibile:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="507"/>
+        <source>Opacity (0 to 100):</source>
+        <translation>Opacità (da 0 a 100):</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="512"/>
+        <source>Calculation of its own:</source>
+        <translation>Calcolo proprio:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="515"/>
+        <source>Red (0 to 255):</source>
+        <translation>Rosso (da 0 a 255):</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="516"/>
+        <source>Green (0 to 255):</source>
+        <translation>Verde (da 0 a 255):</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="517"/>
+        <source>Blue (0 to 255):</source>
+        <translation>Blu (da 0 a 255):</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="520"/>
+        <source>Transparent background:</source>
+        <translation>Sfondo trasparente:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="524"/>
+        <source>Layer to shift (0 the one below):</source>
+        <translation>Livello da spostare (0 quello sotto):</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="528"/>
+        <source>Colors as light:</source>
+        <translation>Colori come luce:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="532"/>
+        <source>Remember the tint:</source>
+        <translation>Ricorda la tinta:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="546"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="556"/>
         <source>Frequency (tiles per unit):</source>
         <translation>Frequenza (tessere per unità):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="437"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="446"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="548"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="557"/>
         <source>Tile scaling:</source>
         <translation>Dimensionamento delle tessere:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="454"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="460"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="565"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="571"/>
         <source>ITER (where the change starts):</source>
         <translation>ITER (dove inizia il cambio):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="455"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="461"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="566"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="572"/>
         <source>Exponent (above 1 faster, below slower):</source>
         <translation>Esponente (sopra 1 più veloce, sotto più lento):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="472"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="491"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="513"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="531"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="551"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="561"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="595"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="583"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="602"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="624"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="642"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="662"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="672"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="706"/>
         <source>Initial exponent:</source>
         <translation>Esponente iniziale:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="473"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="492"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="525"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="543"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="596"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="584"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="603"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="636"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="654"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="707"/>
         <source>Initial speed:</source>
         <translation>Velocità iniziale:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="475"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="482"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="494"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="501"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="514"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="518"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="532"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="536"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="552"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="555"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="562"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="565"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="598"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="586"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="593"/>
         <location filename="../src/ui-hlp/menu.cpp" line="605"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="612"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="625"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="629"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="643"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="647"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="663"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="666"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="673"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="676"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="709"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="716"/>
         <source>ITER:</source>
         <translation>ITER:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="476"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="483"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="495"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="502"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="515"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="519"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="533"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="537"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="553"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="556"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="563"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="566"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="599"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="587"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="594"/>
         <location filename="../src/ui-hlp/menu.cpp" line="606"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="613"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="626"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="630"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="644"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="648"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="664"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="667"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="674"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="677"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="710"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="717"/>
         <source>Exponent:</source>
         <translation>Esponente:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="477"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="484"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="496"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="503"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="526"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="527"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="544"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="545"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="600"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="588"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="595"/>
         <location filename="../src/ui-hlp/menu.cpp" line="607"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="614"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="637"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="638"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="655"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="656"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="711"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="718"/>
         <source>Speed:</source>
         <translation>Velocità:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="585"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="696"/>
         <source>Frequency (periodic modes):</source>
         <translation>Frequenza (modalità periodiche):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="586"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="697"/>
         <source>Function (periodic modes):</source>
         <translation>Funzione (modalità periodiche):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="590"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="701"/>
         <source>Function:</source>
         <translation>Funzione:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="591"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="702"/>
         <source>Coloring speed:</source>
         <translation>Velocità della colorazione:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="592"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="703"/>
         <source>Coloring shift:</source>
         <translation>Spostamento della colorazione:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="594"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="705"/>
         <source>Speed change after ITER</source>
         <translation>Cambio di velocità dopo ITER</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="617"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="628"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="728"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="739"/>
         <source>Sectors (0 = the mode&apos;s own):</source>
         <translation>Settori (0 = quelli della modalità):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="618"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="629"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="453"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="467"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="729"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="740"/>
         <source>Rotation (degrees):</source>
         <translation>Rotazione (gradi):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="619"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="730"/>
         <source>Angle of:</source>
         <translation>Angolo di:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="620"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="731"/>
         <source>Rings per unit (0 = none):</source>
         <translation>Anelli per unità (0 = nessuno):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="622"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="632"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="733"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="743"/>
         <source>Repetitions:</source>
         <translation>Ripetizioni:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="623"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="633"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="734"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="744"/>
         <source>Direction:</source>
         <translation>Verso:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="630"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="741"/>
         <source>Iterations per band (0 = none):</source>
         <translation>Iterazioni per fascia (0 = nessuna):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="638"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="754"/>
         <source>Algorithm number:</source>
         <translation>Numero dell&apos;algoritmo:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="358"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="366"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="370"/>
         <location filename="../src/ui-hlp/menu.cpp" line="378"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="387"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="639"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="390"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="399"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="755"/>
         <source>Seed:</source>
         <translation>Seme:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="640"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="489"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="756"/>
         <source>Shift:</source>
         <translation>Spostamento:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="666"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="782"/>
         <source>Frames per second:</source>
         <translation>Fotogrammi al secondo:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="671"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="787"/>
         <source>Formula</source>
         <translation>Formula</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="675"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="791"/>
         <source>Initialization:</source>
         <translation>Inizializzazione:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="183"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="195"/>
         <source>Files to render:</source>
         <translation>File da renderizzare:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="43"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="44"/>
         <source>Truecolor</source>
         <translation>Colori reali</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="44"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="45"/>
         <source>256 colors</source>
         <translation>256 colori</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="48"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="49"/>
         <source>PNG</source>
         <translation>PNG</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="49"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="50"/>
         <source>WebP (lossless)</source>
         <translation>WebP (senza perdita)</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="51"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="58"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="52"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="59"/>
         <source>No</source>
         <translation>No</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="52"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="58"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="53"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="59"/>
         <source>Yes</source>
         <translation>Sì</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="59"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="60"/>
         <source>Adaptive, up to 16 samples</source>
         <translation>Adattivo, fino a 16 campioni</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="60"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="61"/>
         <source>Adaptive, up to 64 samples</source>
         <translation>Adattivo, fino a 64 campioni</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="61"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="62"/>
         <source>Adaptive, up to 256 samples</source>
         <translation>Adattivo, fino a 256 campioni</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="64"/>
+        <location filename="../src/engine/layers.cpp" line="35"/>
+        <source>normal</source>
+        <translation>normale</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="36"/>
+        <source>multiply</source>
+        <translation>moltiplica</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="65"/>
         <source>screen</source>
         <translation>schermo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="65"/>
+        <location filename="../src/engine/layers.cpp" line="37"/>
+        <source>screened</source>
+        <translation>scolora</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="38"/>
+        <source>overlay</source>
+        <translation>sovrapponi</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="39"/>
+        <source>add</source>
+        <translation>somma</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="40"/>
+        <source>difference</source>
+        <translation>differenza</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="41"/>
+        <source>lighten</source>
+        <translation>schiarisci</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="42"/>
+        <source>darken</source>
+        <translation>scurisci</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="43"/>
+        <source>subtract</source>
+        <translation>sottrai</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="44"/>
+        <source>hard-light</source>
+        <translation>luce pesante</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="45"/>
+        <source>soft-light</source>
+        <translation>luce tenue</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="46"/>
+        <source>pin-light</source>
+        <translation>luce puntiforme</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="47"/>
+        <source>shift-palette-up</source>
+        <translation>shift tavolozza positivo</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/layers.cpp" line="48"/>
+        <source>shift-palette-down</source>
+        <translation>shift tavolozza negativo</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="66"/>
         <source>scaled</source>
         <translation>scalato</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="66"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="67"/>
         <source>fractal</source>
         <translation>frattale</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="69"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="70"/>
         <source>white</source>
         <translation>bianco</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="70"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="71"/>
         <source>black</source>
         <translation>nero</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="71"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="72"/>
         <source>red</source>
         <translation>rosso</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="79"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="85"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="80"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="86"/>
         <source>fbm</source>
         <translation>fbm</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="80"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="81"/>
         <source>fbm + zmag</source>
         <translation>fbm + zmag</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="81"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="82"/>
         <source>fbm + decomposition</source>
         <translation>fbm + decomposizione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="83"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="84"/>
         <source>fbm + smooth</source>
         <translation>fbm + smooth</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="84"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="85"/>
         <source>fbm + iter</source>
         <translation>fbm + iter</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="87"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="90"/>
+        <source>orbit trap</source>
+        <translation>trappola orbitale</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="91"/>
+        <source>image orbit trap</source>
+        <translation>trappola orbitale con immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="93"/>
         <source>tessellation + smooth</source>
         <translation>tessellation + smooth</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="88"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="94"/>
         <source>tessellation + iter</source>
         <translation>tessellation + iter</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="89"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="95"/>
         <source>tessellation</source>
         <translation>tessellation</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="187"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="200"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="199"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="212"/>
         <source>Pixel width (cm):</source>
         <translation>Larghezza del pixel (cm):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="188"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="201"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="200"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="213"/>
         <source>Pixel height (cm):</source>
         <translation>Altezza del pixel (cm):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="313"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="325"/>
         <source>Threads:</source>
         <translation>Thread:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="624"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="634"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="735"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="745"/>
         <source>Speed (binary: separation):</source>
         <translation>Velocità (binarie: distacco):</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="644"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="750"/>
+        <source>Thickness in pixels (0 = no edges):</source>
+        <translation>Spessore in pixel (0 = nessun bordo):</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="760"/>
         <source>Visualiser:</source>
         <translation>Anteprima:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="654"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="770"/>
         <source>Palette:</source>
         <translation>Tavolozza:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="658"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="774"/>
         <source>Load Palette Config</source>
         <translation>Carica la configurazione della tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="662"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="778"/>
         <source>Save Palette Config</source>
         <translation>Salva la configurazione della tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="285"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1394"/>
+        <location filename="../src/ui/customdialog.cpp" line="286"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1475"/>
         <source>Algorithm</source>
         <translation>Algoritmo</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="287"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1396"/>
+        <location filename="../src/ui/customdialog.cpp" line="288"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1477"/>
         <source>Seed</source>
         <translation>Seme</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="289"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1398"/>
+        <location filename="../src/ui/customdialog.cpp" line="290"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1479"/>
         <source>Shift</source>
         <translation>Spostamento</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="407"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1625"/>
+        <location filename="../src/ui/customdialog.cpp" line="411"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1706"/>
         <source>Formula reference...</source>
         <translation>Riferimento delle formule...</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="410"/>
+        <location filename="../src/ui/customdialog.cpp" line="414"/>
         <source>A picture of every tiling, in the Tilings tab of the user formula reference</source>
         <translation>Un&apos;immagine di ogni tassellatura, nella scheda Tassellature del riferimento delle formule utente</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="521"/>
+        <location filename="../src/ui/customdialog.cpp" line="525"/>
         <source>How many equal slices a full turn is cut into: - and + turn the angle by one</source>
         <translation>In quante fette uguali si divide un giro completo: - e + girano l&apos;angolo di una fetta</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="525"/>
+        <location filename="../src/ui/customdialog.cpp" line="529"/>
         <source>Turn the angle back by one slice, 360 degrees over the slices</source>
         <translation>Gira l&apos;angolo indietro di una fetta, 360 gradi diviso le fette</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="529"/>
+        <location filename="../src/ui/customdialog.cpp" line="533"/>
         <source>Turn the angle on by one slice, 360 degrees over the slices</source>
         <translation>Gira l&apos;angolo avanti di una fetta, 360 gradi diviso le fette</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="568"/>
+        <location filename="../src/ui/customdialog.cpp" line="572"/>
         <source>Slices:</source>
         <translation>Fette:</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="577"/>
+        <location filename="../src/ui/customdialog.cpp" line="581"/>
         <source>Move the view across the picture until the origin is in the middle from left to right, at the angle above</source>
         <translation>Sposta la vista attraverso l&apos;immagine finché l&apos;origine è al centro da sinistra a destra, all&apos;angolo indicato sopra</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="582"/>
+        <location filename="../src/ui/customdialog.cpp" line="586"/>
         <source>Move the view up or down the picture until the origin is in the middle from top to bottom, at the angle above</source>
         <translation>Sposta la vista in su o in giù nell&apos;immagine finché l&apos;origine è al centro dall&apos;alto in basso, all&apos;angolo indicato sopra</translation>
     </message>
     <message>
-        <location filename="../src/ui/customdialog.cpp" line="604"/>
+        <location filename="../src/ui/customdialog.cpp" line="608"/>
         <source>Center by axis:</source>
         <translation>Centra sull&apos;asse:</translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="1531"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1532"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1612"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1613"/>
         <source>Older formula (Up)</source>
         <translation>Formula più vecchia (freccia su)</translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="1537"/>
-        <location filename="../src/ui/mainwindow.cpp" line="1538"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1618"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1619"/>
         <source>Newer formula (Down)</source>
         <translation>Formula più recente (freccia giù)</translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="1608"/>
+        <location filename="../src/ui/mainwindow.cpp" line="1689"/>
         <source>History...</source>
         <translation>Cronologia...</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="27"/>
+        <location filename="../src/ui-hlp/save.cpp" line="33"/>
         <source>zero</source>
         <translation>zero</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="28"/>
+        <location filename="../src/ui-hlp/save.cpp" line="34"/>
         <source>never</source>
         <translation>mai</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="29"/>
+        <location filename="../src/ui-hlp/save.cpp" line="35"/>
         <source>animation</source>
         <translation>animazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="30"/>
+        <location filename="../src/ui-hlp/save.cpp" line="36"/>
         <source>new</source>
         <translation>nuove</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="31"/>
+        <location filename="../src/ui-hlp/save.cpp" line="37"/>
         <source>always</source>
         <translation>sempre</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="164"/>
-        <location filename="../src/ui-hlp/save.cpp" line="34"/>
+        <location filename="../src/engine/formulas.cpp" line="168"/>
+        <location filename="../src/ui-hlp/save.cpp" line="40"/>
         <source>left</source>
         <translation>sinistra</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="165"/>
+        <location filename="../src/engine/formulas.cpp" line="169"/>
         <source>both</source>
         <translation>ambidestro</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="170"/>
+        <location filename="../src/engine/formulas.cpp" line="174"/>
         <source>fixed</source>
         <translation>fisso</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="171"/>
+        <location filename="../src/engine/formulas.cpp" line="175"/>
+        <location filename="../src/engine/formulas.cpp" line="257"/>
         <source>iteration</source>
         <translation>iterazione</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="172"/>
+        <location filename="../src/engine/formulas.cpp" line="176"/>
         <source>smooth</source>
         <translation>iterazione smooth</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="178"/>
+        <location filename="../src/engine/formulas.cpp" line="182"/>
         <source>angle</source>
         <translation>angolo di z</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="179"/>
+        <location filename="../src/engine/formulas.cpp" line="183"/>
         <source>tile-angle</source>
         <translation>angolo attorno al centro della tessera</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="180"/>
+        <location filename="../src/engine/formulas.cpp" line="184"/>
         <source>zmag</source>
         <translation>zmag</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="181"/>
+        <location filename="../src/engine/formulas.cpp" line="185"/>
         <source>none</source>
         <translation>nessuna</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="183"/>
+        <location filename="../src/engine/formulas.cpp" line="187"/>
         <source>turned</source>
         <translation>ognuna spostata di un tanto proprio</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="184"/>
+        <location filename="../src/engine/formulas.cpp" line="188"/>
         <source>shaded</source>
         <translation>sfumate dal centro al bordo</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="185"/>
+        <location filename="../src/engine/formulas.cpp" line="189"/>
         <source>edged</source>
         <translation>con il bordo marcato</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="186"/>
+        <location filename="../src/engine/formulas.cpp" line="190"/>
         <source>flat</source>
         <translation>un colore pieno ciascuna</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="192"/>
+        <location filename="../src/engine/formulas.cpp" line="196"/>
         <source>1: squares</source>
         <translation>1: quadrati</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="193"/>
+        <location filename="../src/engine/formulas.cpp" line="197"/>
         <source>2: equilateral triangles</source>
         <translation>2: triangoli equilateri</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="194"/>
+        <location filename="../src/engine/formulas.cpp" line="198"/>
         <source>3: hexagons</source>
         <translation>3: esagoni</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="195"/>
+        <location filename="../src/engine/formulas.cpp" line="199"/>
         <source>4: octagons and squares (4.8.8)</source>
         <translation>4: ottagoni e quadrati (4.8.8)</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="196"/>
+        <location filename="../src/engine/formulas.cpp" line="200"/>
         <source>5: hexagons and triangles, the trihexagonal (3.6.3.6)</source>
         <translation>5: esagoni e triangoli, la triesagonale (3.6.3.6)</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="197"/>
+        <location filename="../src/engine/formulas.cpp" line="201"/>
         <source>6: hexagons, squares and triangles (3.4.6.4)</source>
         <translation>6: esagoni, quadrati e triangoli (3.4.6.4)</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="198"/>
+        <location filename="../src/engine/formulas.cpp" line="202"/>
         <source>7: dodecagons and triangles (3.12.12)</source>
         <translation>7: dodecagoni e triangoli (3.12.12)</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="199"/>
+        <location filename="../src/engine/formulas.cpp" line="203"/>
         <source>8: dodecagons, hexagons and squares (4.6.12)</source>
         <translation>8: dodecagoni, esagoni e quadrati (4.6.12)</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="200"/>
+        <location filename="../src/engine/formulas.cpp" line="204"/>
         <source>9: rows of squares and of triangles (3.3.3.4.4)</source>
         <translation>9: file di quadrati e di triangoli (3.3.3.4.4)</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="201"/>
+        <location filename="../src/engine/formulas.cpp" line="205"/>
         <source>10: the snub square (3.3.4.3.4)</source>
         <translation>10: il quadrato camuso (3.3.4.3.4)</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="202"/>
+        <location filename="../src/engine/formulas.cpp" line="206"/>
         <source>11: the snub hexagonal, hexagons in a sea of triangles (3.3.3.3.6)</source>
         <translation>11: l&apos;esagonale camusa, esagoni in un mare di triangoli (3.3.3.3.6)</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="203"/>
+        <location filename="../src/engine/formulas.cpp" line="207"/>
         <source>12: tetrakis square: right triangles, eight round a point</source>
         <translation>12: tetrakis quadrata: triangoli rettangoli, otto attorno a un punto</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="204"/>
+        <location filename="../src/engine/formulas.cpp" line="208"/>
         <source>13: rhombille: rhombi that read as cubes</source>
         <translation>13: rombille: rombi che si leggono come cubi</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="205"/>
+        <location filename="../src/engine/formulas.cpp" line="209"/>
         <source>14: deltoidal trihexagonal: kites</source>
         <translation>14: deltoidale triesagonale: aquiloni</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="206"/>
+        <location filename="../src/engine/formulas.cpp" line="210"/>
         <source>15: triakis triangular: obtuse triangles</source>
         <translation>15: triakis triangolare: triangoli ottusi</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="207"/>
+        <location filename="../src/engine/formulas.cpp" line="211"/>
         <source>16: kisrhombille: half-equilateral triangles, twelve round a point</source>
         <translation>16: kisrombille: mezzi triangoli equilateri, dodici attorno a un punto</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="208"/>
+        <location filename="../src/engine/formulas.cpp" line="212"/>
         <source>17: prismatic pentagons</source>
         <translation>17: pentagoni prismatici</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="209"/>
+        <location filename="../src/engine/formulas.cpp" line="213"/>
         <source>18: Cairo pentagons</source>
         <translation>18: pentagoni del Cairo</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="210"/>
+        <location filename="../src/engine/formulas.cpp" line="214"/>
         <source>19: floret pentagons, six to a flower</source>
         <translation>19: pentagoni a fiore, sei per fiore</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="211"/>
+        <location filename="../src/engine/formulas.cpp" line="215"/>
         <source>20: bricks, running bond</source>
         <translation>20: mattoni, a giunti sfalsati</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="212"/>
+        <location filename="../src/engine/formulas.cpp" line="216"/>
         <source>21: Flemish bond: a brick and a half brick by turns</source>
         <translation>21: opera fiamminga: un mattone e mezzo mattone a turno</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="213"/>
+        <location filename="../src/engine/formulas.cpp" line="217"/>
         <source>22: herringbone</source>
         <translation>22: spina di pesce</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="214"/>
+        <location filename="../src/engine/formulas.cpp" line="218"/>
         <source>23: basketweave</source>
         <translation>23: intreccio a cesto</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="215"/>
+        <location filename="../src/engine/formulas.cpp" line="219"/>
         <source>24: Pythagorean: squares of two sizes</source>
         <translation>24: pitagorica: quadrati di due dimensioni</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="216"/>
+        <location filename="../src/engine/formulas.cpp" line="220"/>
         <source>25: chevrons</source>
         <translation>25: chevron</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="217"/>
+        <location filename="../src/engine/formulas.cpp" line="221"/>
         <source>26: squares and rhombi in alternate rows</source>
         <translation>26: quadrati e rombi a file alterne</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="218"/>
+        <location filename="../src/engine/formulas.cpp" line="222"/>
         <source>27: houses: a pentagon, up and hanging by turns</source>
         <translation>27: casette: un pentagono, dritto e capovolto a turno</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="219"/>
+        <location filename="../src/engine/formulas.cpp" line="223"/>
         <source>28: rows: two of squares, one of triangles</source>
         <translation>28: file: due di quadrati, una di triangoli</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="220"/>
+        <location filename="../src/engine/formulas.cpp" line="224"/>
         <source>29: rows: one of squares, two of triangles</source>
         <translation>29: file: una di quadrati, due di triangoli</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="221"/>
+        <location filename="../src/engine/formulas.cpp" line="225"/>
         <source>30: hexagons among triangles</source>
         <translation>30: esagoni tra triangoli</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="222"/>
+        <location filename="../src/engine/formulas.cpp" line="226"/>
         <source>31: Greek crosses</source>
         <translation>31: croci greche</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="223"/>
+        <location filename="../src/engine/formulas.cpp" line="227"/>
         <source>32: T tetrominoes</source>
         <translation>32: tetramini a T</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="224"/>
+        <location filename="../src/engine/formulas.cpp" line="228"/>
         <source>33: eight-pointed stars and crosses</source>
         <translation>33: stelle a otto punte e croci</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="225"/>
+        <location filename="../src/engine/formulas.cpp" line="229"/>
         <source>34: six-pointed stars and hexagons</source>
         <translation>34: stelle a sei punte ed esagoni</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="226"/>
+        <location filename="../src/engine/formulas.cpp" line="230"/>
         <source>35: eight-pointed stars with four-pointed ones and rhombi</source>
         <translation>35: stelle a otto punte con stelle a quattro punte e rombi</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="227"/>
+        <location filename="../src/engine/formulas.cpp" line="231"/>
         <source>36: twelve-pointed stars with three-pointed ones and rhombi</source>
         <translation>36: stelle a dodici punte con stelle a tre punte e rombi</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="228"/>
+        <location filename="../src/engine/formulas.cpp" line="232"/>
         <source>37: twelve-pointed stars with notched hexagons and squares</source>
         <translation>37: stelle a dodici punte con esagoni dentellati e quadrati</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="229"/>
+        <location filename="../src/engine/formulas.cpp" line="233"/>
         <source>38: Voronoi cells, irregular -- randscp&apos;s</source>
         <translation>38: celle di Voronoi, irregolari -- quelle di randscp</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="230"/>
+        <location filename="../src/engine/formulas.cpp" line="234"/>
         <source>39: Penrose rhombs: never repeats, fivefold</source>
         <translation>39: rombi di Penrose: non si ripete mai, simmetria quintupla</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="231"/>
+        <location filename="../src/engine/formulas.cpp" line="235"/>
         <source>40: Penrose kites and darts</source>
         <translation>40: aquiloni e frecce di Penrose</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="232"/>
+        <location filename="../src/engine/formulas.cpp" line="236"/>
         <source>41: Ammann-Beenker: squares and rhombi, eightfold, never repeats</source>
         <translation>41: Ammann-Beenker: quadrati e rombi, simmetria ottupla, non si ripete mai</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="233"/>
+        <location filename="../src/engine/formulas.cpp" line="237"/>
         <source>42: rhombi in twelve directions, never repeats</source>
         <translation>42: rombi in dodici direzioni, non si ripete mai</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="234"/>
+        <location filename="../src/engine/formulas.cpp" line="238"/>
         <source>43: rhombi in seven directions, never repeats</source>
         <translation>43: rombi in sette direzioni, non si ripete mai</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="235"/>
+        <location filename="../src/engine/formulas.cpp" line="239"/>
         <source>44: the pinwheel: triangles facing every way there is</source>
         <translation>44: la girandola: triangoli rivolti in ogni direzione possibile</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="236"/>
+        <location filename="../src/engine/formulas.cpp" line="240"/>
         <source>45: the chair: Ls cut into Ls</source>
         <translation>45: la sedia: L tagliate in L</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="35"/>
+        <location filename="../src/engine/formulas.cpp" line="246"/>
+        <source>point</source>
+        <translation>punto</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="247"/>
+        <source>horizontal-line</source>
+        <translation>linea orizzontale</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="248"/>
+        <source>vertical-line</source>
+        <translation>linea verticale</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="249"/>
+        <source>cross</source>
+        <translation>croce</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="250"/>
+        <source>ring</source>
+        <translation>anello</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="251"/>
+        <source>square</source>
+        <translation>quadrato</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="252"/>
+        <source>diamond</source>
+        <translation>rombo</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="253"/>
+        <source>closest</source>
+        <translation>il più vicino</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="254"/>
+        <source>first</source>
+        <translation>il primo</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="255"/>
+        <source>last</source>
+        <translation>l&apos;ultimo</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="256"/>
+        <source>distance</source>
+        <translation>distanza</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="258"/>
+        <source>direction</source>
+        <translation>direzione</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/formulas.cpp" line="259"/>
+        <source>modulus</source>
+        <translation>modulo</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/save.cpp" line="41"/>
         <source>center</source>
         <translation>centro</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="163"/>
-        <location filename="../src/ui-hlp/save.cpp" line="36"/>
+        <location filename="../src/engine/formulas.cpp" line="167"/>
+        <location filename="../src/ui-hlp/save.cpp" line="42"/>
         <source>right</source>
         <translation>destra</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="37"/>
+        <location filename="../src/ui-hlp/save.cpp" line="43"/>
         <source>top</source>
         <translation>alto</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="38"/>
+        <location filename="../src/ui-hlp/save.cpp" line="44"/>
         <source>middle</source>
         <translation>centro</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="39"/>
+        <location filename="../src/ui-hlp/save.cpp" line="45"/>
         <source>bottom</source>
         <translation>basso</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="120"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="508"/>
+        <source>Blending:</source>
+        <translation>Fusione:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="133"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="525"/>
+        <source>Multiplier:</source>
+        <translation>Moltiplicatore:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="172"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="529"/>
+        <source>Exposure:</source>
+        <translation>Esposizione:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="180"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="530"/>
+        <source>Contrast:</source>
+        <translation>Contrasto:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="191"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="531"/>
+        <source>Saturation:</source>
+        <translation>Saturazione:</translation>
     </message>
 </context>
 <context>
     <name>Error</name>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="731"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="847"/>
         <source>No file selected</source>
         <translation>Nessun file selezionato</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="737"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="807"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="853"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="923"/>
         <source>renderanim: Width parameter must be positive integer in the range 0..4096</source>
         <translation>renderanim: la larghezza deve essere un intero positivo tra 0 e 4096</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="744"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="814"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="860"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="930"/>
         <source>renderanim: Height parameter must be positive integer in the range 0..4096</source>
         <translation>renderanim: l&apos;altezza deve essere un intero positivo tra 0 e 4096</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="750"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="820"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="866"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="936"/>
         <source>renderanim: Invalid real width and height dimensions</source>
         <translation>renderanim: larghezza e altezza reali non valide</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="755"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="871"/>
         <source>renderanim: invalid framerate</source>
         <translation>renderanim: frequenza dei fotogrammi non valida</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="760"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="826"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="876"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="942"/>
         <source>renderanim: antialiasing not supported in 256 color mode</source>
         <translation>renderanim: antialiasing non supportato nella modalità a 256 colori</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="797"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="913"/>
         <source>Could not render the image</source>
         <translation>Impossibile renderizzare l&apos;immagine</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="877"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="890"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="993"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1006"/>
         <source>animateview: Invalid viewpoint</source>
         <translation>animateview: punto di vista non valido</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="903"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1019"/>
         <source>Invalid viewpoint</source>
         <translation>Punto di vista non valido</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1307"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="1336"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1423"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1452"/>
         <source>Unknown palette type</source>
         <translation>Tipo di tavolozza sconosciuto</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1753"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2053"/>
         <source>Corrupted palette file</source>
         <translation>File della tavolozza danneggiato</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1767"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2067"/>
         <source>RGB out of range. Failed to load palette.</source>
         <translation>RGB fuori intervallo. Caricamento della tavolozza non riuscito.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1783"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2083"/>
         <source>Failed to open palette configuration</source>
         <translation>Impossibile aprire la configurazione della tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1812"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2112"/>
         <source>Failed to save palette configuration</source>
         <translation>Impossibile salvare la configurazione della tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1906"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="1921"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2206"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2221"/>
         <source>Initialization of color cycling failed.</source>
         <translation>Inizializzazione del ciclo dei colori non riuscita.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1908"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="1923"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2208"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2223"/>
         <source>Try to enable palette emulation filter</source>
         <translation>Prova ad attivare il filtro di emulazione della tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2032"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2328"/>
         <source>Algorithm:%i seed:%i size:%i</source>
         <translation>Algoritmo:%i seme:%i dimensione:%i</translation>
     </message>
@@ -1285,12 +1609,49 @@
         <translation>Apertura del file non riuscita</translation>
     </message>
     <message>
+        <location filename="../src/ui-hlp/layercmd.cpp" line="242"/>
+        <source>There is no such layer</source>
+        <translation>Questo livello non esiste</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/layercmd.cpp" line="252"/>
+        <location filename="../src/ui-hlp/layercmd.cpp" line="340"/>
         <location filename="../src/ui-hlp/play.cpp" line="389"/>
         <location filename="../src/ui-hlp/play.cpp" line="508"/>
         <location filename="../src/ui-hlp/play.cpp" line="532"/>
         <location filename="../src/ui-hlp/play.cpp" line="550"/>
         <source>Out of memory</source>
         <translation>Memoria esaurita</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/layercmd.cpp" line="335"/>
+        <source>There are as many layers as there can be</source>
+        <translation>Ci sono già tutti i livelli possibili</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/layercmd.cpp" line="387"/>
+        <source>The only layer cannot be deleted</source>
+        <translation>L&apos;unico livello non può essere eliminato</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/layercmd.cpp" line="672"/>
+        <source>The image of the trap could not be opened</source>
+        <translation>Impossibile aprire l&apos;immagine della trappola</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/layercmd.cpp" line="699"/>
+        <source>The image of a trap has to be in the position&apos;s own directory or below it</source>
+        <translation>L&apos;immagine di una trappola deve stare nella cartella della posizione o in una sua sottocartella</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/layercmd.cpp" line="724"/>
+        <source>The image of the trap is damaged</source>
+        <translation>L&apos;immagine della trappola è danneggiata</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/layercmd.cpp" line="732"/>
+        <source>The image of the trap is not there any more</source>
+        <translation>L&apos;immagine della trappola non c&apos;è più</translation>
     </message>
     <message>
         <location filename="../src/ui-hlp/play.cpp" line="502"/>
@@ -1343,54 +1704,54 @@
         <translation>morphangle disponibile solo durante la riproduzione di un&apos;animazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="692"/>
+        <location filename="../src/ui-hlp/play.cpp" line="702"/>
         <source>Unknown filter</source>
         <translation>Filtro sconosciuto</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="759"/>
+        <location filename="../src/ui-hlp/play.cpp" line="769"/>
         <source>sleep available only in animation replay</source>
         <translation>sleep disponibile solo durante la riproduzione di un&apos;animazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="774"/>
+        <location filename="../src/ui-hlp/play.cpp" line="784"/>
         <source>Internal program error #12 %i
 </source>
         <translation>Errore interno del programma n. 12 %i
 </translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="793"/>
+        <location filename="../src/ui-hlp/play.cpp" line="803"/>
         <source>wait available only in animation replay</source>
         <translation>wait disponibile solo durante la riproduzione di un&apos;animazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="825"/>
+        <location filename="../src/ui-hlp/play.cpp" line="835"/>
         <source>No catalog file loaded</source>
         <translation>Nessun file di catalogo caricato</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="830"/>
+        <location filename="../src/ui-hlp/play.cpp" line="840"/>
         <source>Message not found in catalog file</source>
         <translation>Messaggio non trovato nel file del catalogo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="841"/>
+        <location filename="../src/ui-hlp/play.cpp" line="851"/>
         <source>load available only in animation replay</source>
         <translation>load disponibile solo durante la riproduzione di un&apos;animazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="845"/>
+        <location filename="../src/ui-hlp/play.cpp" line="855"/>
         <source>Include level overflow</source>
         <translation>Troppi livelli di inclusione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="853"/>
+        <location filename="../src/ui-hlp/play.cpp" line="863"/>
         <source>File not found</source>
         <translation>File non trovato</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="871"/>
+        <location filename="../src/ui-hlp/play.cpp" line="881"/>
         <source>Too many parameters</source>
         <translation>Troppi parametri</translation>
     </message>
@@ -1410,164 +1771,173 @@
         <translation>L&apos;antialiasing adattivo lavora sul solo frattale: disattiva gli altri filtri e la rotazione veloce</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="122"/>
+        <location filename="../src/ui-hlp/render.cpp" line="123"/>
         <source>Adaptive antialiasing needs a truecolor image</source>
         <translation>L&apos;antialiasing adattivo richiede un&apos;immagine a colori reali</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="188"/>
+        <location filename="../src/ui-hlp/render.cpp" line="189"/>
         <source>Cannot create palette</source>
         <translation>Impossibile creare la tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="202"/>
+        <location filename="../src/ui-hlp/render.cpp" line="203"/>
         <source>Cannot create image
 </source>
         <translation>Impossibile creare l&apos;immagine
 </translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="210"/>
+        <location filename="../src/ui-hlp/render.cpp" line="211"/>
         <source>Cannot create checking buffer!</source>
         <translation>Impossibile creare il buffer di controllo!</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="219"/>
+        <location filename="../src/ui-hlp/render.cpp" line="220"/>
         <source>Cannot create context
 </source>
         <translation>Impossibile creare il contesto
 </translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="233"/>
+        <location filename="../src/ui-hlp/render.cpp" line="234"/>
         <source>Cannot open animation file
 </source>
         <translation>Impossibile aprire il file dell&apos;animazione
 </translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="398"/>
+        <location filename="../src/ui-hlp/render.cpp" line="402"/>
         <source>Error creating symlink.</source>
         <translation>Errore nella creazione del collegamento simbolico.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="424"/>
+        <location filename="../src/ui-hlp/render.cpp" line="431"/>
         <source>Calculation interrupted</source>
         <translation>Calcolo interrotto</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="427"/>
-        <location filename="../src/ui-hlp/render.cpp" line="429"/>
+        <location filename="../src/ui-hlp/render.cpp" line="434"/>
+        <location filename="../src/ui-hlp/render.cpp" line="436"/>
         <source>Calculation finished</source>
         <translation>Calcolo terminato</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="605"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="528"/>
         <source>Tutorial files not found. Reinstall XaoS</source>
         <translation>File dei tutorial non trovati. Reinstalla XaoS</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="620"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="543"/>
         <source>Could not open examples</source>
         <translation>Impossibile aprire gli esempi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="1812"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="1720"/>
         <source>The palette cannot be read here</source>
         <translation>La tavolozza non può essere letta qui</translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="399"/>
+        <location filename="../src/ui/mainwindow.cpp" line="401"/>
         <source>Can not create palette</source>
         <translation>Impossibile creare la tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="400"/>
-        <location filename="../src/ui/mainwindow.cpp" line="407"/>
-        <location filename="../src/ui/mainwindow.cpp" line="435"/>
+        <location filename="../src/ui/mainwindow.cpp" line="402"/>
+        <location filename="../src/ui/mainwindow.cpp" line="409"/>
+        <location filename="../src/ui/mainwindow.cpp" line="437"/>
         <source>XaoS is out of memory.</source>
         <translation>XaoS ha esaurito la memoria.</translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="406"/>
+        <location filename="../src/ui/mainwindow.cpp" line="408"/>
         <source>Can not create image</source>
         <translation>Impossibile creare l&apos;immagine</translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="434"/>
+        <location filename="../src/ui/mainwindow.cpp" line="436"/>
         <source>Can not allocate tables</source>
         <translation>Impossibile allocare le tabelle</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="645"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="568"/>
         <source>Could not open image</source>
         <translation>Impossibile aprire l&apos;immagine</translation>
     </message>
     <message>
-        <location filename="../src/ui/image_qt.cpp" line="123"/>
+        <location filename="../src/ui/image_qt.cpp" line="134"/>
         <source>This build of XaoS cannot write WebP images: the Qt Image Formats module is missing</source>
         <translation>Questa versione di XaoS non può scrivere immagini WebP: manca il modulo Qt Image Formats</translation>
     </message>
     <message>
-        <location filename="../src/ui/image_qt.cpp" line="129"/>
+        <location filename="../src/ui/image_qt.cpp" line="140"/>
         <source>Could not save the image</source>
         <translation>Impossibile salvare l&apos;immagine</translation>
     </message>
     <message>
-        <location filename="../src/ui/image_qt.cpp" line="200"/>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3557"/>
+        <location filename="../src/ui/image_qt.cpp" line="323"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3494"/>
         <source>Cartesian grid not supported on zoom &gt; 100000x</source>
         <translation>Griglia cartesiana non supportata con zoom &gt; 100000x</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="863"/>
+        <location filename="../src/ui-hlp/save.cpp" line="1116"/>
         <source>Recording is already enabled</source>
         <translation>La registrazione è già attiva</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/save.cpp" line="868"/>
-        <location filename="../src/ui-hlp/save.cpp" line="875"/>
+        <location filename="../src/ui-hlp/save.cpp" line="1121"/>
+        <location filename="../src/ui-hlp/save.cpp" line="1128"/>
         <source>File could not be opened or out of memory</source>
         <translation>Impossibile aprire il file, o memoria esaurita</translation>
+    </message>
+    <message>
+        <location filename="../src/util/trapimage.cpp" line="54"/>
+        <source>The image file is empty or too large</source>
+        <translation>Il file dell&apos;immagine è vuoto o troppo grande</translation>
+    </message>
+    <message>
+        <location filename="../src/util/trapimage.cpp" line="71"/>
+        <source>Not enough memory for the image</source>
+        <translation>Memoria insufficiente per l&apos;immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/util/trapimage.cpp" line="82"/>
+        <source>The file is not an image that can be read</source>
+        <translation>Il file non è un&apos;immagine leggibile</translation>
     </message>
 </context>
 <context>
     <name>Filter</name>
     <message>
-        <location filename="../src/engine/3d.cpp" line="262"/>
         <source>Pseudo 3d</source>
-        <translation>Pseudo 3D</translation>
+        <translation type="vanished">Pseudo 3D</translation>
     </message>
     <message>
-        <location filename="../src/engine/anti.cpp" line="116"/>
+        <location filename="../src/engine/anti.cpp" line="117"/>
         <location filename="../src/ui-hlp/render.cpp" line="92"/>
         <source>Antialiasing</source>
         <translation>Antialiasing</translation>
     </message>
     <message>
-        <location filename="../src/engine/blur.cpp" line="141"/>
         <source>Motionblur</source>
-        <translation>Sfocatura di movimento</translation>
+        <translation type="vanished">Sfocatura di movimento</translation>
     </message>
     <message>
-        <location filename="../src/engine/edge.cpp" line="59"/>
         <source>Edge detection</source>
-        <translation>Rilevamento dei bordi</translation>
+        <translation type="vanished">Rilevamento dei bordi</translation>
     </message>
     <message>
-        <location filename="../src/engine/edge2.cpp" line="90"/>
         <source>Edge detection2</source>
-        <translation>Rilevamento dei bordi 2</translation>
+        <translation type="vanished">Rilevamento dei bordi 2</translation>
     </message>
     <message>
-        <location filename="../src/engine/emboss.cpp" line="101"/>
         <source>Emboss</source>
-        <translation>Rilievo</translation>
+        <translation type="vanished">Rilievo</translation>
     </message>
     <message>
-        <location filename="../src/engine/interlace.cpp" line="60"/>
         <source>Interlace filter</source>
-        <translation>Filtro interlacciato</translation>
+        <translation type="vanished">Filtro interlacciato</translation>
     </message>
     <message>
         <location filename="../src/engine/palettef.cpp" line="88"/>
@@ -1575,14 +1945,12 @@
         <translation>Emulatore di tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/engine/star.cpp" line="117"/>
         <source>Starfield</source>
-        <translation>Campo stellare</translation>
+        <translation type="vanished">Campo stellare</translation>
     </message>
     <message>
-        <location filename="../src/engine/stereogram.cpp" line="74"/>
         <source>Random dot stereogram</source>
-        <translation>Stereogramma a punti casuali</translation>
+        <translation type="vanished">Stereogramma a punti casuali</translation>
     </message>
 </context>
 <context>
@@ -2814,303 +3182,435 @@
     </message>
 </context>
 <context>
+    <name>Layers</name>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="16"/>
+        <source>Layer %i</source>
+        <translation>Livello %i</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="64"/>
+        <source>Layers</source>
+        <translation>Livelli</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="75"/>
+        <source>The layers, the highest first. The one selected is the one the menus work on; the tick shows and hides it, a double click renames it.</source>
+        <translation>I livelli, dal più alto. Quello selezionato è quello su cui agiscono i menu; la spunta lo mostra e lo nasconde, un doppio clic lo rinomina.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="82"/>
+        <source>Add</source>
+        <translation>Aggiungi</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="84"/>
+        <source>A new layer that shares the calculation: another coloring of the same fractal, at almost no cost.</source>
+        <translation>Un nuovo livello che condivide il calcolo: un&apos;altra colorazione dello stesso frattale, quasi senza costo.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="86"/>
+        <source>Add independent</source>
+        <translation>Aggiungi indipendente</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="88"/>
+        <source>A new layer with a calculation of its own: another formula, other iterations. It takes the time of another picture.</source>
+        <translation>Un nuovo livello con un calcolo proprio: un&apos;altra formula, altre iterazioni. Richiede il tempo di un&apos;altra immagine.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="91"/>
+        <source>Delete</source>
+        <translation>Elimina</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="94"/>
+        <source>Move up</source>
+        <translation>Sposta in alto</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="97"/>
+        <source>Move down</source>
+        <translation>Sposta in basso</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="116"/>
+        <source>Opacity:</source>
+        <translation>Opacità:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="123"/>
+        <source>This layer is not drawn: the brighter it is, the further it moves the palette of the one chosen here.</source>
+        <translation>Questo livello non viene disegnato: più è luminoso, più sposta la tavolozza di quello scelto qui.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="125"/>
+        <source>Layer to shift:</source>
+        <translation>Livello da spostare:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="132"/>
+        <source>How far white moves it: 1 is 64 entries of its palette.</source>
+        <translation>Di quanto la sposta il bianco: 1 sono 64 voci della sua tavolozza.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="134"/>
+        <source>Calculation of its own</source>
+        <translation>Calcolo proprio</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="137"/>
+        <source>Transparency palette...</source>
+        <translation>Tavolozza di trasparenza...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="142"/>
+        <source>Background...</source>
+        <translation>Sfondo...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="143"/>
+        <source>Transparent</source>
+        <translation>Trasparente</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="145"/>
+        <source>No background: on the screen it is a chequerboard, and saved images keep the transparency. An orbit trap leaves it to be seen wherever it caught nothing.</source>
+        <translation>Nessuno sfondo: sullo schermo è una scacchiera, e le immagini salvate conservano la trasparenza. Una trappola orbitale la lascia vedere dove non ha preso nulla.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="153"/>
+        <source>Colors as light</source>
+        <translation>Colori come luce</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="156"/>
+        <source>The layers are blended without being cut at black and at white, and what is too dark or too bright to be seen comes back with the exposure.</source>
+        <translation>I livelli si fondono senza essere tagliati al nero e al bianco, e ciò che è troppo scuro o troppo chiaro per vedersi torna con l&apos;esposizione.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="171"/>
+        <source>In doublings: 1 is twice the light, -1 half of it.</source>
+        <translation>In raddoppi: 1 è il doppio della luce, -1 la metà.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="178"/>
+        <source>Below 100 the dark and the bright are drawn together, and both can be seen at once.</source>
+        <translation>Sotto 100 il buio e la luce si avvicinano, e si possono vedere insieme.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="192"/>
+        <source>Black, white and gray remember the tint</source>
+        <translation>Nero, bianco e grigio ricordano la tinta</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="196"/>
+        <source>Those of the palette keep, too faint to be seen, the tint of the colors beside them: the exposure brings it back from black and from white, the saturation from gray.</source>
+        <translation>Quelli della tavolozza conservano, troppo debole per vedersi, la tinta dei colori accanto: l&apos;esposizione la fa tornare dal nero e dal bianco, la saturazione dal grigio.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/layerpanel.cpp" line="293"/>
+        <source>The one below</source>
+        <translation>Quello sotto</translation>
+    </message>
+</context>
+<context>
     <name>Menu</name>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2088"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2384"/>
         <source>Root menu</source>
         <translation>Menu principale</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2089"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2385"/>
         <source>Animation root menu</source>
         <translation>Menu principale dell&apos;animazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2090"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2386"/>
         <source>Replay only commands</source>
         <translation>Comandi solo per la riproduzione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2093"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2389"/>
         <source>Line drawing functions</source>
         <translation>Funzioni di disegno delle linee</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2094"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2390"/>
         <source>Line</source>
         <translation>Linea</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2096"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2392"/>
         <source>Morph line</source>
         <translation>Morphing della linea</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2098"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2394"/>
         <source>Morph last line</source>
         <translation>Morphing dell&apos;ultima linea</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2100"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2396"/>
         <source>Set line key</source>
         <translation>Imposta la chiave della linea</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2102"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2398"/>
         <source>Clear line</source>
         <translation>Cancella la linea</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2104"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2400"/>
         <source>Clear all lines</source>
         <translation>Cancella tutte le linee</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2106"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2402"/>
         <source>Animation functions</source>
         <translation>Funzioni di animazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2107"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2189"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2218"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2337"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2339"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2403"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2485"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2514"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2637"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2639"/>
         <source>View</source>
         <translation>Vista</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2109"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2405"/>
         <source>Morph view</source>
         <translation>Morphing della vista</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2111"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2407"/>
         <source>Morph julia</source>
         <translation>Morphing di Julia</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2113"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2409"/>
         <source>Move view</source>
         <translation>Sposta la vista</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2115"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2411"/>
         <source>Morph angle</source>
         <translation>Morphing dell&apos;angolo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2117"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2413"/>
         <source>Zoom center</source>
         <translation>Centro dello zoom</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2119"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2194"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2415"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2490"/>
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2120"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2416"/>
         <source>Un-zoom</source>
         <translation>Annulla lo zoom</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2122"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2418"/>
         <source>Stop zooming</source>
         <translation>Ferma lo zoom</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2124"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2420"/>
         <source>Smooth morphing parameters</source>
         <translation>Parametri del morphing graduale</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2126"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2422"/>
         <source>Timing functions</source>
         <translation>Funzioni di temporizzazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2127"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2423"/>
         <source>Usleep</source>
         <translation>Usleep</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2129"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2425"/>
         <source>Wait for text</source>
         <translation>Attendi il testo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2131"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2427"/>
         <source>Wait for complete image</source>
         <translation>Attendi l&apos;immagine completa</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2133"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2429"/>
         <source>Include file</source>
         <translation>Includi un file</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2135"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2396"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2431"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2696"/>
         <source>Default palette</source>
         <translation>Tavolozza predefinita</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2139"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2435"/>
         <source>Precision</source>
         <translation>Precisione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2141"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2437"/>
         <source>Formula</source>
         <translation>Formula</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2143"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2439"/>
         <source>Maximal zooming step</source>
         <translation>Passo massimo dello zoom</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2145"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2441"/>
         <source>Zooming speedup</source>
         <translation>Accelerazione dello zoom</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2147"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2443"/>
         <source>Filter</source>
         <translation>Filtro</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2152"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2448"/>
         <source>Antialiasing in linear light</source>
         <translation>Antialiasing in luce lineare</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2158"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2160"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2454"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2456"/>
         <source>Letters per second</source>
         <translation>Lettere al secondo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2162"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2521"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2458"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2852"/>
         <source>Interrupt</source>
         <translation>Interrompi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2165"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2174"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2461"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2470"/>
         <source>Status</source>
         <translation>Stato</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2168"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2178"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2464"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2474"/>
         <source>Ministatus</source>
         <translation>Ministato</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2183"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2212"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2479"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2508"/>
         <source>File</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2184"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2480"/>
         <source>Edit</source>
         <translation>Modifica</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2185"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2481"/>
         <source>Fractal</source>
         <translation>Frattale</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2186"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2482"/>
         <source>Calculation</source>
         <translation>Calcolo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2187"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2567"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2483"/>
         <source>Filters</source>
         <translation>Filtri</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="636"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2210"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2219"/>
+        <location filename="../src/ui/main.cpp" line="665"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2506"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2515"/>
         <source>Help</source>
         <translation>Aiuto</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2211"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2507"/>
         <source>Tutorials</source>
         <translation>Tutorial</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2216"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2512"/>
         <source>Stop replay</source>
         <translation>Ferma la riproduzione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2220"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2516"/>
         <source>Command</source>
         <translation>Comando</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2222"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2518"/>
         <source>Play string</source>
         <translation>Riproduci una stringa</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2225"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2521"/>
         <source>Clear screen</source>
         <translation>Pulisci lo schermo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2227"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2523"/>
         <source>Display fractal</source>
         <translation>Mostra il frattale</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2230"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2526"/>
         <source>Display text</source>
         <translation>Mostra il testo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2235"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2531"/>
         <source>Horizontal text position</source>
         <translation>Posizione orizzontale del testo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2237"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2533"/>
         <source>Vertical text position</source>
         <translation>Posizione verticale del testo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2238"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2534"/>
         <source>Text position</source>
         <translation>Posizione del testo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2241"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2537"/>
         <source>Message</source>
         <translation>Messaggio</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2264"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2560"/>
         <source>Save</source>
         <translation>Salva</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2274"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2573"/>
         <source>Record</source>
         <translation>Registra</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2276"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2575"/>
         <source>Replay</source>
         <translation>Riproduci</translation>
     </message>
@@ -3119,636 +3619,718 @@
         <translation type="obsolete">Salva immagine</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2289"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2588"/>
         <source>Load random example</source>
         <translation>Carica un esempio a caso</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2291"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2590"/>
         <source>Save configuration</source>
         <translation>Salva la configurazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2294"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2593"/>
         <source>Undo</source>
         <translation>Annulla</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2298"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2597"/>
         <source>Redo</source>
         <translation>Ripeti</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2304"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2603"/>
         <source>Formulae</source>
         <translation>Formule</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2305"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2604"/>
         <source>More formulae</source>
         <translation>Altre formule</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2310"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2609"/>
         <source>User formula</source>
         <translation>Formula utente</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2312"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2611"/>
         <source>User initialization</source>
         <translation>Inizializzazione utente</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2314"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2613"/>
         <source>Set p values on first iteration</source>
         <translation>Imposta i valori p alla prima iterazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2316"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2615"/>
         <source>Newton mode simulation</source>
         <translation>Simulazione della modalità Newton</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2321"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2620"/>
         <source>Incoloring mode</source>
         <translation>Colorazione interna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2322"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2621"/>
         <source>Outcoloring mode</source>
         <translation>Colorazione esterna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2324"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2623"/>
         <source>Plane</source>
         <translation>Piano</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2325"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2624"/>
         <source>Palette</source>
         <translation>Tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2328"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2627"/>
         <source>Mandelbrot mode</source>
         <translation>Modalità Mandelbrot</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2331"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2630"/>
         <source>Julia mode</source>
         <translation>Modalità Julia</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2334"/>
+        <location filename="../src/ui/juliawindow.cpp" line="25"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2633"/>
         <source>Fast julia mode</source>
         <translation>Modalità Julia veloce</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2342"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2642"/>
         <source>Rotation</source>
         <translation>Rotazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2343"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2643"/>
         <source>Set angle</source>
         <translation>Imposta l&apos;angolo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2346"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2646"/>
         <source>Set plane</source>
         <translation>Imposta il piano</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2349"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2649"/>
         <source>Inside coloring mode</source>
         <translation>Modalità di colorazione interna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2352"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2652"/>
         <source>Outside coloring mode</source>
         <translation>Modalità di colorazione esterna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2357"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2464"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2657"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2795"/>
         <source>Bailout mode</source>
         <translation>Forma della fuga</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2360"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2660"/>
         <source>Inside truecolor coloring mode</source>
         <translation>Colorazione interna a colori reali</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2363"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2663"/>
         <source>Outside truecolor coloring mode</source>
         <translation>Colorazione esterna a colori reali</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2366"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2666"/>
         <source>Inside coloring speed function</source>
         <translation>Funzione di velocità della colorazione interna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2369"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2669"/>
         <source>Outside coloring speed function</source>
         <translation>Funzione di velocità della colorazione esterna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2372"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2672"/>
         <source>Inside coloring speed</source>
         <translation>Velocità della colorazione interna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2375"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2675"/>
         <source>Outside coloring speed</source>
         <translation>Velocità della colorazione esterna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2378"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2678"/>
         <source>Inside coloring shift</source>
         <translation>Spostamento della colorazione interna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2381"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2681"/>
         <source>Outside coloring shift</source>
         <translation>Spostamento della colorazione esterna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2386"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2686"/>
         <source>Inside coloring frequency</source>
         <translation>Frequenza della colorazione interna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2390"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2690"/>
         <source>Inside coloring periodic function</source>
         <translation>Funzione periodica della colorazione interna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2393"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2693"/>
         <source>Julia seed</source>
         <translation>Seme di Julia</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2398"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2698"/>
         <source>Random palette</source>
         <translation>Tavolozza casuale</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2400"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2402"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2700"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2702"/>
         <source>Custom palette</source>
         <translation>Tavolozza personalizzata</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2415"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2708"/>
+        <source>Transparency palette</source>
+        <translation>Tavolozza di trasparenza</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2713"/>
+        <source>Add layer</source>
+        <translation>Aggiungi livello</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2715"/>
+        <source>Select layer</source>
+        <translation>Seleziona livello</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2717"/>
+        <source>Delete layer</source>
+        <translation>Elimina livello</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2719"/>
+        <source>Move layer</source>
+        <translation>Sposta livello</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2721"/>
+        <source>Layer settings</source>
+        <translation>Impostazioni del livello</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2723"/>
+        <source>Layer calculation</source>
+        <translation>Calcolo del livello</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2725"/>
+        <source>Layers background</source>
+        <translation>Sfondo dei livelli</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2728"/>
+        <source>Transparent background</source>
+        <translation>Sfondo trasparente</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2731"/>
+        <source>Layer palette shift</source>
+        <translation>Shift della tavolozza di un livello</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2734"/>
+        <source>Layers as light</source>
+        <translation>Livelli come luce</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2736"/>
+        <source>One layer</source>
+        <translation>Un solo livello</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2746"/>
         <source>Color cycling</source>
         <translation>Ciclo dei colori</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2417"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2748"/>
         <source>Reversed color cycling</source>
         <translation>Ciclo dei colori inverso</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2420"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2751"/>
         <source>Color cycling speed</source>
         <translation>Velocità del ciclo dei colori</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2423"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2754"/>
         <source>Shift palette</source>
         <translation>Sposta la tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2425"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2756"/>
         <source>Shift one forward</source>
         <translation>Sposta di uno in avanti</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2427"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2758"/>
         <source>Shift one backward</source>
         <translation>Sposta di uno indietro</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2429"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2760"/>
         <source>Solid guessing</source>
         <translation>Stima delle aree uniformi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2430"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2761"/>
         <source>Disable solid guessing</source>
         <translation>Disattiva la stima delle aree uniformi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2433"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2764"/>
         <source>Guess 2x2 rectangles</source>
         <translation>Stima rettangoli 2x2</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2435"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2766"/>
         <source>Guess 3x3 rectangles</source>
         <translation>Stima rettangoli 3x3</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2437"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2768"/>
         <source>Guess 4x4 rectangles</source>
         <translation>Stima rettangoli 4x4</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2439"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2770"/>
         <source>Guess 5x5 rectangles</source>
         <translation>Stima rettangoli 5x5</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2441"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2772"/>
         <source>Guess 6x6 rectangles</source>
         <translation>Stima rettangoli 6x6</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2443"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2774"/>
         <source>Guess 7x7 rectangles</source>
         <translation>Stima rettangoli 7x7</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2445"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2776"/>
         <source>Guess 8x8 rectangles</source>
         <translation>Stima rettangoli 8x8</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2447"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2778"/>
         <source>Guess unlimited rectangles</source>
         <translation>Stima rettangoli illimitati</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2449"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2780"/>
         <source>Dynamic resolution</source>
         <translation>Risoluzione dinamica</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2450"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2781"/>
         <source>Periodicity checking</source>
         <translation>Controllo della periodicità</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2455"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2786"/>
         <source>Iterations</source>
         <translation>Iterazioni</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2457"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2788"/>
         <source>Bailout</source>
         <translation>Raggio di fuga</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2472"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2803"/>
         <source>Circle (classic)</source>
         <translation>Cerchio (classico)</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2473"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2804"/>
         <source>Square</source>
         <translation>Quadrato</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2474"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2805"/>
         <source>Diamond</source>
         <translation>Rombo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2475"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2806"/>
         <source>Real axis</source>
         <translation>Asse reale</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2476"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2807"/>
         <source>Imaginary axis</source>
         <translation>Asse immaginario</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2477"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2808"/>
         <source>Both axes</source>
         <translation>Entrambi gli assi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2478"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2809"/>
         <source>Triangle</source>
         <translation>Triangolo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2479"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2810"/>
         <source>Hexagon</source>
         <translation>Esagono</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2480"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2811"/>
         <source>Octagon</source>
         <translation>Ottagono</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2481"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2485"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2812"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2816"/>
         <source>0 degrees</source>
         <translation>0 gradi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2482"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2486"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2813"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2817"/>
         <source>90 degrees</source>
         <translation>90 gradi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2483"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2814"/>
         <source>180 degrees</source>
         <translation>180 gradi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2484"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2815"/>
         <source>-90 degrees</source>
         <translation>-90 gradi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2488"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2819"/>
         <source>Newton convergence</source>
         <translation>Convergenza di Newton</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2490"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2493"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2571"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2821"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2824"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2901"/>
         <source>Perturbation</source>
         <translation>Perturbazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2497"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2828"/>
         <source>Zooming speed</source>
         <translation>Velocità dello zoom</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2499"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2830"/>
         <source>Fixed step</source>
         <translation>Passo fisso</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2502"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2833"/>
         <source>Solid guessing range</source>
         <translation>Estensione della stima delle aree uniformi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2504"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2835"/>
         <source>Disable rotation</source>
         <translation>Disattiva la rotazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2507"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2838"/>
         <source>Continuous rotation</source>
         <translation>Rotazione continua</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2509"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2840"/>
         <source>Rotate by mouse</source>
         <translation>Ruota con il mouse</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2511"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2842"/>
         <source>Rotation speed</source>
         <translation>Velocità di rotazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2513"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2844"/>
         <source>Automatic rotation</source>
         <translation>Rotazione automatica</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2515"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2846"/>
         <source>Fast rotation mode</source>
         <translation>Modalità di rotazione veloce</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2519"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2850"/>
         <source>Recalculate</source>
         <translation>Ricalcola</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2523"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2854"/>
         <source>Disable dynamic resolution</source>
         <translation>Disattiva la risoluzione dinamica</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2526"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2857"/>
         <source>Use only during animation</source>
         <translation>Usa solo durante l&apos;animazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2528"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2859"/>
         <source>Use also for new images</source>
         <translation>Usa anche per le immagini nuove</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2530"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2861"/>
         <source>Dynamic resolution mode</source>
         <translation>Modalità della risoluzione dinamica</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2537"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2868"/>
         <source>Autopilot</source>
         <translation>Pilota automatico</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2543"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2874"/>
         <source>An introduction to fractals</source>
         <translation>Un&apos;introduzione ai frattali</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2545"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2876"/>
         <source>XaoS features overview</source>
         <translation>Panoramica delle funzioni di XaoS</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2546"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2877"/>
         <source>Math behind fractals</source>
         <translation>La matematica dei frattali</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2547"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2579"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2878"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2909"/>
         <source>Other fractal types in XaoS</source>
         <translation>Altri tipi di frattali in XaoS</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2549"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2880"/>
         <source>What&apos;s new?</source>
         <translation>Novità</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2551"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2574"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2882"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2904"/>
         <source>Whole story</source>
         <translation>Tutta la storia</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2553"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2884"/>
         <source>Introduction</source>
         <translation>Introduzione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2554"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2885"/>
         <source>Mandelbrot set</source>
         <translation>Insieme di Mandelbrot</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2555"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2886"/>
         <source>Julia set</source>
         <translation>Insieme di Julia</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2556"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2887"/>
         <source>Higher power Mandelbrots</source>
         <translation>Mandelbrot di potenza superiore</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2557"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2888"/>
         <source>Newton&apos;s method</source>
         <translation>Metodo di Newton</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2558"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2889"/>
         <source>Barnsley&apos;s formula</source>
         <translation>Formula di Barnsley</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2559"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2890"/>
         <source>Phoenix</source>
         <translation>Phoenix</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2560"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2891"/>
         <source>Octo</source>
         <translation>Octo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2561"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2892"/>
         <source>Magnet</source>
         <translation>Magnet</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2562"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2893"/>
         <source>All features</source>
         <translation>Tutte le funzioni</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2564"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2895"/>
         <source>Outcoloring modes</source>
         <translation>Modalità di colorazione esterna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2565"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2896"/>
         <source>Incoloring modes</source>
         <translation>Modalità di colorazione interna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2566"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2897"/>
         <source>True-color coloring modes</source>
         <translation>Modalità di colorazione a colori reali</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2568"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2898"/>
         <source>Planes</source>
         <translation>Piani</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2569"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2899"/>
         <source>Animations and position files</source>
         <translation>Animazioni e file di posizione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2572"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2902"/>
         <source>Random palettes</source>
         <translation>Tavolozze casuali</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2573"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2903"/>
         <source>Other noteworthy features</source>
         <translation>Altre funzioni notevoli</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2576"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2906"/>
         <source>The definition and fractal dimension</source>
         <translation>La definizione e la dimensione frattale</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2578"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2908"/>
         <source>Escape time fractals</source>
         <translation>Frattali a tempo di fuga</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2581"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2911"/>
         <source>Triceratops and Catseye fractals</source>
         <translation>Frattali Triceratops e Catseye</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2583"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2913"/>
         <source>Mandelbar, Lambda, Manowar and Spider</source>
         <translation>Mandelbar, Lambda, Manowar e Spider</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2585"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2915"/>
         <source>Sierpinski Gasket, S.Carpet, Koch Snowflake</source>
         <translation>Triangolo di Sierpinski, tappeto di S., fiocco di Koch</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2587"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2917"/>
         <source>What&apos;s new in 3.0?</source>
         <translation>Novità della 3.0</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2588"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2918"/>
         <source>What&apos;s new in 4.0?</source>
         <translation>Novità della 4.0</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2609"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2610"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2939"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2940"/>
         <source>Other coloring mode</source>
         <translation>Altra modalità di colorazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2611"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2941"/>
         <source>True-color incoloring mode</source>
         <translation>Colorazione interna a colori reali</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2612"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2942"/>
         <source>True-color outcoloring mode</source>
         <translation>Colorazione esterna a colori reali</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2649"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2654"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2657"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2660"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2664"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2669"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2979"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2984"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2987"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2990"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2994"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2999"/>
         <source>Tessellation</source>
         <translation>Tassellazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2674"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2677"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2689"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2692"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3004"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3007"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3010"/>
+        <source>Orbit trap</source>
+        <translation>Trappola orbitale</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="3014"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3018"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3022"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3026"/>
+        <source>Orbit trap image</source>
+        <translation>Immagine della trappola orbitale</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="3031"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3034"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3052"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3055"/>
         <source>Coloring speed</source>
         <translation>Velocità della colorazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2681"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2684"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3038"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3041"/>
         <source>Decomposition</source>
         <translation>Decomposizione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2695"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2698"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3044"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3047"/>
+        <source>Edges</source>
+        <translation>Bordi</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="3058"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3061"/>
         <source>Coloring shift</source>
         <translation>Spostamento della colorazione</translation>
     </message>
@@ -3777,11 +4359,11 @@
         <translation type="vanished">fbm + iter</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2620"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2624"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2632"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2636"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2642"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2950"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2954"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2962"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2966"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2972"/>
         <source>Fractional Brownian Motion</source>
         <translation>Moto browniano frazionario</translation>
     </message>
@@ -3790,226 +4372,236 @@
         <translation type="vanished">Impostazioni</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2895"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3259"/>
         <source>Speed change after ITER</source>
         <translation>Cambio di velocità dopo ITER</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2907"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3271"/>
         <source>Speed change after ITER (groups)</source>
         <translation>Cambio di velocità dopo ITER (gruppi)</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2919"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3283"/>
         <source>Speed change after ITER (speeds)</source>
         <translation>Cambio di velocità dopo ITER (velocità)</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2931"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3295"/>
         <source>Speed change after ITER (1.8.0)</source>
         <translation>Cambio di velocità dopo ITER (1.8.0)</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2943"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="3307"/>
         <source>Speed change after ITER (two groups, no radius)</source>
         <translation>Cambio di velocità dopo ITER (due gruppi, senza raggio)</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="556"/>
+        <location filename="../src/ui/main.cpp" line="582"/>
         <source>Quit</source>
         <translation>Esci</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="356"/>
-        <location filename="../src/ui/main.cpp" line="649"/>
+        <location filename="../src/ui/main.cpp" line="366"/>
+        <location filename="../src/ui/main.cpp" line="678"/>
         <source>About</source>
         <translation>Informazioni</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2170"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="2180"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2466"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2476"/>
         <source>Cartesian Grid</source>
         <translation>Griglia cartesiana</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2188"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2484"/>
         <source>Action</source>
         <translation>Azione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2195"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2491"/>
         <source>Selection zoom (drag a rectangle)</source>
         <translation>Zoom a selezione (trascina un rettangolo)</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2199"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2495"/>
         <source>Zoom in 2x</source>
         <translation>Ingrandisci 2x</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2201"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2497"/>
         <source>Zoom in 10x</source>
         <translation>Ingrandisci 10x</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2203"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2499"/>
         <source>Zoom out 2x</source>
         <translation>Riduci 2x</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2205"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2501"/>
         <source>Zoom out 10x</source>
         <translation>Riduci 10x</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2207"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2503"/>
         <source>Palette probe (click a point)</source>
         <translation>Sonda della tavolozza (clic su un punto)</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2233"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2529"/>
         <source>Text color</source>
         <translation>Colore del testo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2259"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2555"/>
         <source>Initstate</source>
         <translation>Stato iniziale</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2260"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2556"/>
         <source>New</source>
         <translation>Nuovo</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2261"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2557"/>
         <source>Open</source>
         <translation>Apri</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2266"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2562"/>
         <source>Save as</source>
         <translation>Salva con nome</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2267"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2563"/>
         <source>PNG</source>
         <translation>PNG</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2271"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2567"/>
         <source>WebP</source>
         <translation>WebP</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2283"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2569"/>
+        <source>Embed trap images in positions</source>
+        <translation>Incorpora le immagini delle trappole nelle posizioni</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2582"/>
         <source>Render</source>
         <translation>Renderizza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2285"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2584"/>
         <source>Render Image</source>
         <translation>Renderizza un&apos;immagine</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2405"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2705"/>
         <source>Palette Colors</source>
         <translation>Colori della tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2408"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2739"/>
         <source>Palette Editor</source>
         <translation>Editor della tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2410"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2741"/>
         <source>Load Palette Config</source>
         <translation>Carica la configurazione della tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2412"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2743"/>
         <source>Save Palette Config</source>
         <translation>Salva la configurazione della tavolozza</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2453"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2784"/>
         <source>Threads</source>
         <translation>Thread</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2540"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2871"/>
         <source>Hide Messages</source>
         <translation>Nascondi i messaggi</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="560"/>
-        <location filename="../src/ui/main.cpp" line="561"/>
+        <location filename="../src/ui/main.cpp" line="586"/>
+        <source>Layers</source>
+        <translation>Livelli</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/main.cpp" line="589"/>
+        <location filename="../src/ui/main.cpp" line="590"/>
         <source>Message Font...</source>
         <translation>Carattere dei messaggi...</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="563"/>
+        <location filename="../src/ui/main.cpp" line="592"/>
         <source>Set Language</source>
         <translation>Lingua</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="566"/>
+        <location filename="../src/ui/main.cpp" line="595"/>
         <source>System default</source>
         <translation>Predefinita di sistema</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="607"/>
-        <location filename="../src/ui/main.cpp" line="609"/>
+        <location filename="../src/ui/main.cpp" line="636"/>
+        <location filename="../src/ui/main.cpp" line="638"/>
         <source>Fullscreen</source>
         <translation>Schermo intero</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="616"/>
+        <location filename="../src/ui/main.cpp" line="645"/>
         <source>Aspect ratio</source>
         <translation>Proporzioni</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="638"/>
+        <location filename="../src/ui/main.cpp" line="667"/>
         <source>Info on current fractal</source>
         <translation>Informazioni sul frattale attuale</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="640"/>
+        <location filename="../src/ui/main.cpp" line="669"/>
         <source>User formula reference</source>
         <translation>Riferimento delle formule utente</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="642"/>
+        <location filename="../src/ui/main.cpp" line="671"/>
         <source>Send Feedback</source>
         <translation>Invia un commento</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="644"/>
+        <location filename="../src/ui/main.cpp" line="673"/>
         <source>Get Updates</source>
         <translation>Scarica gli aggiornamenti</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="646"/>
+        <location filename="../src/ui/main.cpp" line="675"/>
         <source>User Forum</source>
         <translation>Forum degli utenti</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="2302"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2601"/>
         <source>Copy position URL</source>
         <translation>Copia l&apos;URL della posizione</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="130"/>
+        <location filename="../src/engine/formulas.cpp" line="134"/>
         <source>Disable truecolor colouring</source>
         <translation>Disattiva la colorazione a colori reali</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="131"/>
+        <location filename="../src/engine/formulas.cpp" line="135"/>
         <source>simple red (for education purposes)</source>
         <translation>rosso semplice (a scopo didattico)</translation>
     </message>
     <message>
-        <location filename="../src/engine/formulas.cpp" line="132"/>
+        <location filename="../src/engine/formulas.cpp" line="136"/>
         <source>simple blue (for education purposes)</source>
         <translation>blu semplice (a scopo didattico)</translation>
     </message>
@@ -4033,45 +4625,45 @@
         <translation>Stima delle aree uniformi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="713"/>
+        <location filename="../src/ui-hlp/play.cpp" line="723"/>
         <source>Saved at higher precision than this build has: the picture will not be reproduced exactly.</source>
         <translation>Salvato con una precisione maggiore di quella di questa build: l&apos;immagine non sarà riprodotta esattamente.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/play.cpp" line="906"/>
+        <location filename="../src/ui-hlp/play.cpp" line="916"/>
         <source>Replay disabled at line %i</source>
         <translation>Riproduzione disattivata alla riga %i</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="126"/>
+        <location filename="../src/ui-hlp/render.cpp" line="127"/>
         <source>Adaptive antialiasing: %i pixels of %i sampled again, up to %i samples each</source>
         <translation>Antialiasing adattivo: %i pixel su %i ricalcolati, fino a %i campioni ciascuno</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="165"/>
+        <location filename="../src/ui-hlp/render.cpp" line="166"/>
         <source>Initializing</source>
         <translation>Inizializzazione</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="244"/>
+        <location filename="../src/ui-hlp/render.cpp" line="245"/>
         <source>Loading catalogs</source>
         <translation>Caricamento dei cataloghi</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="274"/>
+        <location filename="../src/ui-hlp/render.cpp" line="275"/>
         <source>Processing command line options</source>
         <translation>Elaborazione delle opzioni della riga di comando</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="297"/>
+        <location filename="../src/ui-hlp/render.cpp" line="298"/>
         <source>Enabling animation replay
 </source>
         <translation>Attivazione della riproduzione dell&apos;animazione
 </translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="304"/>
-        <location filename="../src/ui-hlp/render.cpp" line="306"/>
+        <location filename="../src/ui-hlp/render.cpp" line="305"/>
+        <location filename="../src/ui-hlp/render.cpp" line="307"/>
         <source>Entering calculation loop!</source>
         <translation>Ingresso nel ciclo di calcolo!</translation>
     </message>
@@ -4080,105 +4672,110 @@
         <translation type="obsolete">Calcolo concluso</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="610"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="533"/>
         <source>Preparing first image</source>
         <translation>Preparazione della prima immagine</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="627"/>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="629"/>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="652"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="550"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="552"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="575"/>
         <source>File %s loaded.</source>
         <translation>File %s caricato.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="662"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="585"/>
         <source>Saving image...</source>
         <translation>Salvataggio dell&apos;immagine...</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="670"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="593"/>
         <source>Save interrupted</source>
         <translation>Salvataggio interrotto</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1808"/>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="681"/>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="698"/>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="828"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1728"/>
+        <source>The trap has no image yet: choose one in the Orbit trap dialog</source>
+        <translation>La trappola non ha ancora un&apos;immagine: scegline una nella finestra Trappola orbitale</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/menu.cpp" line="2108"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="606"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="625"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="757"/>
         <source>File %s saved.</source>
         <translation>File %s salvato.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="692"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="617"/>
         <source>Can not open file</source>
         <translation>Impossibile aprire il file</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="850"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="781"/>
         <source>Recording to file %s enabled.</source>
         <translation>Registrazione nel file %s attivata.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="1819"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="1727"/>
         <source>Palette place none</source>
         <translation>Posizione nella tavolozza: nessuna</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="1831"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="1739"/>
         <source>Palette place %.3f</source>
         <translation>Posizione nella tavolozza %.3f</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3235"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3172"/>
         <source>unzoomed</source>
         <translation>zoom ridotto</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3235"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3172"/>
         <source>zoomed</source>
         <translation>zoom ingrandito</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3241"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3178"/>
         <source>framerate:%f
 </source>
         <translation>fotogrammi al secondo:%f
 </translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3290"/>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3359"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3227"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3296"/>
         <source>Formula:</source>
         <translation>Formula:</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3294"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3231"/>
         <source>(%i characters)</source>
         <translation>(%i caratteri)</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3352"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3289"/>
         <source>Fractal name:%s</source>
         <translation>Nome del frattale:%s</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3367"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3304"/>
         <source>Fractal type:%s</source>
         <translation>Tipo di frattale:%s</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3368"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3305"/>
         <source>Mandelbrot</source>
         <translation>Mandelbrot</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3369"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3306"/>
         <source>Julia</source>
         <translation>Julia</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3455"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3392"/>
         <source>Mouse:[%s,%s]</source>
         <translation>Mouse:[%s,%s]</translation>
     </message>
@@ -4195,104 +4792,104 @@
         <translation type="obsolete">dimensione:[%1.12f,%1.12f]</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3400"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3337"/>
         <source>Rotation:%4.2f   Screen size:%i:%i</source>
         <translation>Rotazione:%4.2f   Dimensione dello schermo:%i:%i</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3406"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3343"/>
         <source>Iterations:%-4u Palette size:%i</source>
         <translation>Iterazioni:%-4u Dimensione della tavolozza:%i</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3416"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3353"/>
         <source>Autopilot:%-4s  Plane:%s</source>
         <translation>Pilota automatico:%-4s  Piano:%s</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3417"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3354"/>
         <source>On</source>
         <translation>Acceso</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3417"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3354"/>
         <source>Off</source>
         <translation>Spento</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3422"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3359"/>
         <source>incoloring:%s    outcoloring:%s</source>
         <translation>colorazione interna:%s    colorazione esterna:%s</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3428"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3365"/>
         <source>zoomspeed:%f</source>
         <translation>velocità dello zoom:%f</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3433"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3370"/>
         <source>Parameter:none</source>
         <translation>Parametro:nessuno</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3435"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3372"/>
         <source>Parameter:[%f,%f]</source>
         <translation>Parametro:[%f,%f]</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="296"/>
+        <location filename="../src/ui/main.cpp" line="306"/>
         <source>Thank you for using XaoS
 </source>
         <translation>Grazie per aver usato XaoS
 </translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="149"/>
+        <location filename="../src/ui/mainwindow.cpp" line="151"/>
         <source>Enabling: %s. </source>
         <translation>Attivato: %s. </translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="151"/>
+        <location filename="../src/ui/mainwindow.cpp" line="153"/>
         <source>Disabling: %s. </source>
         <translation>Disattivato: %s. </translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="190"/>
+        <location filename="../src/ui/mainwindow.cpp" line="192"/>
         <source>Skipping, please wait...</source>
         <translation>Salto in corso, attendere...</translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="307"/>
+        <location filename="../src/ui/mainwindow.cpp" line="309"/>
         <source>Letters per second %i  </source>
         <translation>Lettere al secondo %i  </translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="324"/>
+        <location filename="../src/ui/mainwindow.cpp" line="326"/>
         <source>Rotation speed:%2.2f degrees per second </source>
         <translation>Velocità di rotazione:%2.2f gradi al secondo </translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="332"/>
+        <location filename="../src/ui/mainwindow.cpp" line="334"/>
         <source>Iterations: %i   </source>
         <translation>Iterazioni: %i   </translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="361"/>
+        <location filename="../src/ui/mainwindow.cpp" line="363"/>
         <source>Cycling speed: %i   </source>
         <translation>Velocità del ciclo: %i   </translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="379"/>
+        <location filename="../src/ui/mainwindow.cpp" line="381"/>
         <source>speed:%2.2f </source>
         <translation>velocità:%2.2f </translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="663"/>
+        <location filename="../src/ui/mainwindow.cpp" line="737"/>
         <source>Please wait while calculating %s</source>
         <translation>Attendere: calcolo di %s in corso</translation>
     </message>
     <message>
-        <location filename="../src/ui/mainwindow.cpp" line="774"/>
+        <location filename="../src/ui/mainwindow.cpp" line="848"/>
         <source>Welcome to %s version %s</source>
         <translation>Benvenuto in %s versione %s</translation>
     </message>
@@ -4351,58 +4948,58 @@
         <translation>Un suffisso richiede un conteggio di uno o più: %s</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1201"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1317"/>
         <source>XaoS must restart to change the thread count.</source>
         <translation>XaoS deve essere riavviato per cambiare il numero di thread.</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="413"/>
-        <location filename="../src/ui-hlp/menu.cpp" line="1202"/>
+        <location filename="../src/ui/main.cpp" line="439"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="1318"/>
         <source>Do you want to quit now?</source>
         <translation>Vuoi uscire adesso?</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/menu.cpp" line="1779"/>
+        <location filename="../src/ui-hlp/menu.cpp" line="2079"/>
         <source>File %s opened.</source>
         <translation>File %s aperto.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="326"/>
+        <location filename="../src/ui-hlp/render.cpp" line="327"/>
         <source>Rendering frame %i...</source>
         <translation>Rendering del fotogramma %i...</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/render.cpp" line="386"/>
+        <location filename="../src/ui-hlp/render.cpp" line="390"/>
         <source>Linking frame %i to %i...</source>
         <translation>Collegamento del fotogramma %i al %i...</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3233"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3170"/>
         <source>%s %.2f times (%.1fE) %2.2f frames/sec %c %i %i %i %u            </source>
         <translation>%s %.2f volte (%.1fE) %2.2f fotogrammi/s %c %i %i %i %u            </translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3388"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3325"/>
         <source>View:[%s,%s]</source>
         <translation>Vista:[%s,%s]</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3394"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3331"/>
         <source>size:[%s,%s]</source>
         <translation>dimensione:[%s,%s]</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="3411"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="3348"/>
         <source>Bailout:%4.2f</source>
         <translation>Raggio di fuga:%4.2f</translation>
     </message>
     <message>
-        <location filename="../src/ui/main.cpp" line="411"/>
+        <location filename="../src/ui/main.cpp" line="437"/>
         <source>XaoS must restart to change the language.</source>
         <translation>XaoS deve essere riavviato per cambiare la lingua.</translation>
     </message>
     <message>
-        <location filename="../src/ui-hlp/ui_helper.cpp" line="726"/>
+        <location filename="../src/ui-hlp/ui_helper.cpp" line="654"/>
         <source>Clipboard set to %s.</source>
         <translation>Appunti impostati su %s.</translation>
     </message>
@@ -4411,9 +5008,14 @@
         <translation type="vanished">Mouse:[%1.12f,%1.12f]</translation>
     </message>
     <message>
-        <location filename="../src/ui/image_qt.cpp" line="201"/>
+        <location filename="../src/ui/image_qt.cpp" line="324"/>
         <source>Re-enable after zooming out</source>
         <translation>Riattiva dopo aver ridotto lo zoom</translation>
+    </message>
+    <message>
+        <location filename="../src/ui-hlp/save.cpp" line="415"/>
+        <source>The image of the trap could not be written beside the position: it is saved in it</source>
+        <translation>Impossibile scrivere l&apos;immagine della trappola accanto alla posizione: è salvata al suo interno</translation>
     </message>
 </context>
 <context>

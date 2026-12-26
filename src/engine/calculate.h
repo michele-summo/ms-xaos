@@ -4,12 +4,16 @@
 #include "sffe_cmplx_gsl.h"
 #endif
 
+#include "layers.h"
+
 static pixel32_t inline calculate(number_t x, number_t y, int periodicity);
 static pixel32_t inline calculate(number_t x, number_t y, int periodicity)
 {
     pixel32_t i;
 
     rotateback(cfractalc, x, y);
+    if (cfractalc.layered)
+        return calculate_layered(x, y);
     if (cfractalc.plane) {
         recalculate(cfractalc.plane, &x, &y);
     }

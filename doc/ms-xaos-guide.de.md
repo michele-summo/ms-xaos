@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Übersetzung der [englischen Anleitung](ms-xaos-guide.md) der Version 2.17. Wo
+> Übersetzung der [englischen Anleitung](ms-xaos-guide.md) der Version 3.1. Wo
 > sie voneinander abweichen, gilt das englische Original.
 
 Ein Fork von [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Alles, was das
@@ -252,9 +252,7 @@ ausbreitet, etwa `iter + real`, durchläuft dagegen den ganzen Ring, mehrmals.
 
 Sie liest den Punkt und nicht den Bildschirm, ist also genau: dieselbe Farbe
 kann in zwei Zellen stehen, und ein Echtfarbenbild mischt zwei benachbarte
-Zellen, also benennt keine Farbe eine eigene Zelle. Wie der Auswahlzoom gibt
-die Sonde den Mauszeiger an den schnellen Juliamodus zurück, solange dieser
-läuft.
+Zellen, also benennt keine Farbe eine eigene Zelle.
 
 **Die Leiste.** Fraktal → Benutzerformel öffnet einen Dialog, der etwa halb so
 breit ist wie ein 1280×720-Bildschirm — rund sechshundertfünfzig Pixel, weniger
@@ -1869,6 +1867,200 @@ und `(outdecomposition 6 30 2 3 'left 2)` nur, wenn sie verändert sind, also
 ist eine Zerlegung nicht mehr symmetrisch zur reellen Achse, und XaoS hört auf,
 eine Hälfte als Spiegelbild der anderen zu zeichnen.
 
+### Kanten
+
+**Fraktal → Innere Färbung → Kanten**, und dasselbe unter Äußere Färbung,
+zeichnet von dieser Seite nur die Linien, an denen ihre Farben auf einmal
+wechseln, und nichts dazwischen. Der Dialog fragt, wie dick sie sind, in
+Pixeln, auch in Teilen eines Pixels; bei `0`, dem Anfangswert, wird die Seite
+ganz gefärbt. Die beiden Seiten sind getrennt: Kanten außen um eine innen
+gefärbte Menge, umgekehrt, oder Kanten auf beiden.
+
+Welche Linien es gibt, bestimmt der Färbungsmodus. `iter` gibt die Kanten der
+Iterationen und `binary decomposition` dazu die externen Strahlen; eine
+Orbitfalle gibt den Umriss ihrer Form und eine Kachelung ihre Kacheln. Die
+glatten Modi außen geben die Kanten der Iterationen, die sie glätten. Ein
+Verlauf ist keine Kante, wie steil er auch ist, also lässt ein innerer Modus,
+der nur schattiert, wie `zmag`, die Linie um die Menge übrig. Eine Linie hat
+die Farbe der helleren ihrer beiden Seiten; wo nur eine Seite Kanten hat, wird
+die Linie um die Menge nur auf dieser Seite gezeichnet und ist halb so dick.
+
+Die Dicke gilt in Pixeln des fertigen Bildes, gleich bei jeder Vergrößerung und
+mit jedem Antialiasing oder ohne: das Antialiasing glättet die Linien nur.
+Während eines Zooms haben die Punkte, die er behält, die Linien der Größe, für
+die sie berechnet wurden, und wenn die Ansicht ruht, werden alle neu
+gezeichnet.
+
+Zwischen den Linien ist nichts: die Ebenen darunter scheinen durch, oder der
+Hintergrund, oder, mit **Ausschnitt → Ebenen → Transparent**, das Schachbrett,
+und das gespeicherte Bild ist dort transparent. Die Kanten gehören zur Färbung,
+also hat jede Ebene ihre eigenen. Jeder Punkt wird mit denen um ihn herum
+verglichen, also dauert ein Bild mit Kanten mehrmals so lange.
+
+Eine Position speichert sie als `(outedge 2.5)` und `(inedge 1)`, nur wenn sie
+nicht null sind. Sie treten an die Stelle der beiden Kantenfilter, die auf dem
+fertigen Bild arbeiteten; auch die anderen Filter dieser Art, 3D, Sternenfeld,
+Stereogramm, Zeilensprung, Bewegungsunschärfe und Relief, gibt es nicht mehr.
+Eine Datei, die einen davon benutzt, lässt sich weiterhin öffnen und wird ohne
+ihn gezeichnet, und eine, die einen Kantenfilter benutzt, mit Kanten von einem
+Pixel auf beiden Seiten.
+
+## Orbitfallen
+
+**Fraktal → Innere Färbung → Orbitfalle** und **Äußere Färbung → Orbitfalle**
+stellen eine Form in die Ebene und färben einen Punkt nach dem, was sein Orbit
+dort tut. Die Falle betrachtet jeden Durchgang, nicht den Ort, an dem der Orbit
+endete; sie wirkt daher auf beiden Seiten, und eine Falle dient beiden. Die
+Färbungsgeschwindigkeit, die Frequenz und die übrigen Einstellungen einer Seite
+gelten für sie wie für jeden anderen Modus.
+
+| Feld | |
+| --- | --- |
+| **Modus** | `Orbitfalle` färbt über die Palette; `Orbitfalle mit Bild` bringt die Farben eines Bildes mit |
+| **Bild** | anstelle der Form, bei `Orbitfalle mit Bild`: die Schaltfläche **...** wählt das Bild |
+| **Form der Falle** | Punkt, waagerechte Linie, senkrechte Linie, Kreuz, Ring, Quadrat oder Raute. Ein Bild ist ein Rechteck und benutzt sie nicht |
+| **Zentrum**, **Größe**, **Drehung** | wo die Mitte liegt, der Radius eines Rings (die halbe Seite eines Quadrats, die halbe Diagonale einer Raute, die Breite eines Bildes) und die Grad, um die sie gegen den Uhrzeigersinn gedreht ist |
+| **Durchgang, der zählt** | der nächste, oder der erste oder letzte, der in die Falle fällt. Bei einem Bild mit Löchern legt der erste die späteren Durchgänge unter sich, der letzte legt sie darüber |
+| **Breite der Falle** | wie nah als gefangen gilt. Bei null genügt für den nächsten jeder Abstand; für den ersten und den letzten ist eine Breite nötig |
+| **Zu überspringende Punkte des Orbits** | der erste Punkt ist das Pixel selbst, wenn die Formel dort beginnt: bei null sieht man die Form dort, wo sie liegt, und dann überall, wohin die Orbits sie tragen, bei eins nur dort, wohin sie sie tragen |
+| **Farbe aus** | dem Abstand, der Iteration, der Richtung von der Mitte oder der Entfernung von ihr (dem Betrag) |
+
+Wo die Falle nichts gefangen hat, zeigt die unterste Ebene innen die
+einheitliche Farbe und außen die Iterationszählung; eine Ebene über anderen
+lässt diese sehen. Soll dort stattdessen nichts sein, auch in den Löchern eines
+Bildes, setzen Sie das Häkchen bei **Ausschnitt → Ebenen → Transparent**: eine
+einzige Ebene genügt.
+
+Das Bild ist ein PNG, JPEG, WebP, BMP, GIF oder SVG, Transparenz
+eingeschlossen. Das Feld zeigt den Namen des verwendeten Bildes: unverändert
+bleibt es bei diesem, geleert gibt es keines. Eine Seite von mehr als 4096
+Pixeln wird verkleinert.
+
+Ein SVG ist eine Zeichnung und hat keine Pixel, bis es gezeichnet wird: **Nur
+SVG, Pixel der längsten Seite** sagt, wie viele, von 16 bis 16384; am Anfang
+sind es 2048 davon. Je mehr es sind, desto näher kann man die Falle betrachten,
+bevor sie unscharf wird, und desto mehr Speicher braucht sie, vier Byte je
+Pixel. Wie groß sie auf der Ebene liegt, ändert sich dadurch nicht. Für ein
+Rendering von der Befehlszeile zeichnet `-svgscale 4` jedes SVG viermal so
+groß; erlaubt ist jede Zahl über null bis 1024, innerhalb derselben Grenzen.
+Eine Position speichert die Größe als `(trapresolution 4096)`, nur wenn sie
+nicht 2048 ist.
+
+Von einem SVG wird nur gezeichnet, was in der Datei steht: ein Bild, auf das es
+verweist, auf der Festplatte oder im Netz, bleibt weg und muss also vorher in
+das SVG eingebettet werden. Ein komprimiertes, `.svgz`, wird nicht gelesen.
+
+Eine Position bewahrt das Bild auf eine von zwei Arten auf. Voreingestellt ist
+eine Kopie in einem Ordner `xaos-images` neben der Position, die sie mit einem
+relativen Pfad nennt: Beide müssen zusammen verschoben werden. Mit einem
+Häkchen bei **Datei → Bilder der Fallen in Positionen einbetten** steht es in
+Base64 in der Datei selbst, und sonst wird nichts gebraucht; die Position
+wächst um ein Drittel mehr als das Bild. Bilder, die mit ihrer Position
+gespeichert werden, betten es immer ein. Ein Pfad, der den Ordner der Position
+verlässt, wird abgelehnt, denn eine Position kann von jedem kommen.
+
+## Ebenen
+
+**Ausschnitt → Ebenen** öffnet ein Fenster, das über dem Bild schwebt, und
+schließt es. Es führt die Ebenen auf, die oberste zuerst, bis zu sechzehn. Auf
+die ausgewählte wirkt jedes Menü: ihre Färbung, ihre Palette, ihre Falle. Das
+Häkchen blendet eine Ebene ein und aus, ein Doppelklick benennt sie um, und
+jede Änderung ist ein Schritt des Verlaufs zum Rückgängigmachen.
+
+**Hinzufügen** erzeugt eine Ebene, die die Berechnung teilt: eine andere
+Färbung derselben Orbits, die nur einmal berechnet werden, wie viele solcher
+Ebenen es auch gibt. Eine Änderung der Formel, der Iterationen oder des
+Fluchtradius ändert sie alle. **Unabhängige hinzufügen** erzeugt eine mit
+eigener Berechnung — Formel, Iterationen, Fluchtradius, Ebene der Zahlen und
+Startwert —, die die Zeit eines weiteren Bildes braucht; ihr Name steht kursiv.
+Das Häkchen **Eigene Berechnung** macht aus der einen die andere. Alle Ebenen
+zeigen dieselbe Stelle; solange eine unabhängig ist, behält die Wahl einer
+Formel daher den Ausschnitt bei, statt zu dem der Formel zu wechseln.
+
+Jede Ebene hat eine Deckkraft und einen Mischmodus: normal, multiplizieren,
+negativ multiplizieren, überlagern, addieren, Differenz, aufhellen, abdunkeln,
+subtrahieren, hartes Licht, weiches Licht und punktuelles Licht. Gemischt
+werden die Farbwerte, wie sie sind, so wie in Bildbearbeitungen; subtrahieren
+ist auf Grau zentriert, sodass zwei gleiche Farben ein mittleres Grau ergeben
+und nicht Schwarz. Die letzten beiden, die die Palette verschieben, sind weiter
+unten beschrieben. Unter der untersten Ebene liegt die Hintergrundfarbe oder,
+mit **Transparent**, nichts: Der Bildschirm zeigt dort ein Schachbrett, und
+PNG- und WebP-Bilder behalten die Transparenz.
+
+### Die Palette einer Ebene verschieben
+
+Mit dem Mischmodus **Palette vorwärts verschieben** oder **Palette rückwärts
+verschieben** wird eine Ebene nicht gezeichnet. Sie verschiebt stattdessen die
+Palette einer anderen: Je heller sie an einem Punkt ist, desto weiter entlang
+dieser Palette wird die andere gelesen, vorwärts mit dem ersten und rückwärts
+mit dem zweiten. **Zu verschiebende Ebene** wählt, welche; ohne Angabe ist es
+die darunter, und sie darf darüber oder darunter liegen. **Multiplikator**
+sagt, wie weit: Mit der anfänglichen 1 verschiebt Weiß sie um 64 Einträge, also
+acht Farben der Palette, mit der das Programm startet, mit 2 um das Doppelte,
+und Schwarz verschiebt sie nie. Auch die Deckkraft zählt: Die halbe verschiebt
+halb so weit.
+
+Mehrere Ebenen können dieselbe verschieben, und die Verschiebungen addieren
+sich; eine kann eine andere dieser Ebenen, die weiter unten liegt, verschieben,
+bevor diese ihren Teil tut. Was keinen Platz auf der Palette hat, bleibt, wo es
+ist: ein einfarbiges Inneres, Echtfarben, das Bild einer Falle.
+
+### Farben als Licht
+
+So gemischt, wie sie sind, enden Farben bei Schwarz und bei Weiß: Zwei helle
+Ebenen addiert sind weiß, zwei dunkle multipliziert schwarz, und welche Farben
+es waren, ist verloren. Das Häkchen **Farben als Licht** des Fensters behält
+sie von der Palette bis zum Bildschirm, und erst am Ende werden sie zu dem, was
+der Bildschirm zeigt. Mit den Anfangswerten ist das Bild auf ein oder zwei von
+256 Stufen dasselbe, zu wenig, um sichtbar zu sein, außer bei dem, was addiert
+wird: Es endet nicht mehr bei Weiß, sondern nähert sich ihm und behält den
+Farbton.
+
+- **Belichtung** holt zurück, was zu dunkel oder zu hell ist. Sie zählt
+  Verdopplungen: 1 ist das doppelte Licht, -1 das halbe.
+- **Kontrast** unter 100 rückt Dunkel und Hell zusammen, sodass beides zugleich
+  zu sehen ist; darüber trennt er sie. Der Farbton bleibt.
+- **Sättigung** ist 1 für die Farben, wie sie sind, und 0 für Grautöne; über 1
+  geht sie so weit, wie der Bildschirm zeigen kann, und nicht weiter.
+- **Schwarz, Weiß und Grau merken sich den Farbton** gibt denen der Palette, zu
+  schwach, um sichtbar zu sein, den Farbton der Farben daneben. Die Belichtung
+  holt ihn aus Schwarz und Weiß zurück, die Sättigung aus Grau. Eine Palette
+  ohne Farben hat keinen zu geben.
+
+Die Belichtung gilt für das ganze Bild, nicht für eine Ebene.
+
+### Die Transparenzpalette
+
+**Fraktal → Palette → Transparenzpalette** und der Knopf im Fenster geben der
+Ebene eine zweite Palette, aus Deckkräften. Sie ist eine Liste von Zahlen von 0
+bis 100, zum Beispiel `100 0 60`, gleichmäßig über **Länge** Paletteneinträge
+verteilt, durch Geraden verbunden und wiederholt; **Verschiebung** schiebt sie
+weiter. Eine Palette des Editors ist 248 Einträge lang: Bei dieser Länge gehen
+die Deckkräfte mit ihren Farben im Gleichschritt, bei jeder anderen wandern sie
+darüber hinweg. Das einfarbige Innere hat keinen Platz auf der Palette und eine
+eigene Deckkraft. Eine leere Liste bedeutet keine Transparenz.
+
+### Was es kostet
+
+Mit einer Ebene, ohne Falle, ohne Transparenz und ohne Farben als Licht hat
+sich nichts geändert: Es zeichnen die alten Schleifen, bis aufs Bit. Sonst wird
+jeder Punkt von einer Schleife berechnet, die den Orbit behält, ohne
+Randverfolgung und ohne die Symmetrie der Formel. Die erste hat ein eigenes
+Gitter, ein halbes Pixel daneben; eine Ebene zu einem Bild mit einfarbigem
+Inneren hinzuzufügen verschiebt es daher um so viel, wie es die Wahl einer
+inneren Färbung schon immer getan hat.
+
+Eine Position speichert all das nur, wenn es benutzt wird; eine, die es nicht
+benutzt, öffnet sich also weiterhin in 2.17:
+
+```
+(orbittrap 'ring 0.125 -0.25 0.75 30 'first 0.2 1 'direction)
+(trapimage "xaos-images/76084d6d869afc66-face.png")
+(alphapalette "100 0 60" 60 3.5 30)
+(layershift 2 1 1.5)
+(layerlight #t -1.5 60 2 #t)
+```
+
 ## Geschwindigkeitsfunktionen der Färbung
 
 **Fraktal → Innere Färbung → Färbungsgeschwindigkeit**, und dasselbe unter
@@ -2185,6 +2377,27 @@ Prozent gekostet und im Quad 8 gespart — ein double trägt den Bruchteil auf
 sechzehn Stellen, wo eine Geschwindigkeit von zehntausend neun braucht —, aber
 die Färbung wird durchweg im eigenen Typ des Builds berechnet, wie die Formeln.
 
+## Schneller Juliamodus
+
+**Fraktal → Schneller Juliamodus** oder die Taste `j` öffnet neben dem Bild ein
+kleines Fenster mit der Julia-Menge des Punktes unter dem Mauszeiger, die neu
+gezeichnet wird, während er sich bewegt. Die Maus arbeitet weiter wie immer auf
+dem Bild: Zoom, Auswahl, Palettensonde. Das Fenster lässt sich verschieben, in
+der Größe ändern und schließen, und beim nächsten Mal ist es dort, wo es war.
+
+Es zeigt allein die erste Ebene, die unterste der Liste, gleich welche
+bearbeitet wird und was darüber liegt: ihre Formel, auch eine Benutzerformel
+mit ihren `p1`, `p2` und den weiteren, ihre Iterationen, ihre Färbung und ihre
+Palette. Während der Zeiger sich bewegt, ist das Bild darin so grob, wie es
+sein muss, um mitzukommen; ruht er, wird es in voller Größe gezeichnet. Während
+das Hauptbild berechnet wird, wartet das Fenster.
+
+Im Bild ist davon nichts: nicht in den gespeicherten Bildern, nicht in den
+Renderings, nicht in den Positionen. Bis 2.17 wurde es in einer Ecke des Bildes
+selbst gezeichnet. Eine Datei mit `(fastjulia #t)` lässt sich weiterhin öffnen
+und öffnet das Fenster; eine daraus gerenderte Animation enthält die
+Julia-Menge nicht mehr.
+
 ## Zoomen
 
 **Auswahlzoom** (Ausschnitt → Zoom) ersetzt den stufenlosen Zoom durch ein
@@ -2192,8 +2405,6 @@ Rechteck: mit der linken Taste aufziehen und loslassen, um dorthin zu gehen,
 wie bei Ultra Fractal. Nur hinein. Das Rechteck wird auf das Seitenverhältnis
 des Fensters gebracht, indem seine kurze Seite verlängert wird, nie indem die
 lange beschnitten wird, und es funktioniert auch bei gedrehtem Fraktal richtig.
-Der schnelle Juliamodus übernimmt das Ziehen, solange er läuft, und gibt es
-beim Verlassen zurück.
 
 **Feste Schritte**, im selben Untermenü:
 
@@ -2268,20 +2479,6 @@ Phase berechnet, wird innerhalb dieser nicht als Nachbar benutzt. Die Nachbarn
 sind dann dieselben, wie viele Threads es auch sind, und die 3000 Renderings
 kommen alle gleich heraus. Mit einem Thread ist die Reihenfolge die, die sie
 immer war.
-
-Auch die Filter kommen gleich heraus. **3D** zeichnet ein Band von Spalten pro
-Thread, und die Schattierung einer Spalte wird von der Spalte zwei rechts davon
-in der Zeile darunter übernommen, also lesen die letzten beiden Spalten eines
-Bandes die ersten beiden des Bandes rechts davon; früher las jedes Band dort
-Kopien seiner eigenen letzten Spalte, und das Bild änderte sich entlang der
-Bandkanten mit der Zahl der Threads. Jetzt wartet ein Band Zeile für Zeile auf
-das, was das Band rechts davon dort gezeichnet hat, und die Bänder laufen
-weiterhin nebeneinander. **Sternenfeld** zog seine Sterne aus einem einzigen
-Zufallsgenerator, den jeder Thread zugleich weiterschaltete; jetzt beginnt jede
-Zeile an der Stelle der Folge, die ein einziger Thread, der das ganze Bild
-zeichnet, erreicht hätte, also sind die Sterne mit jeder Anzahl von Threads
-dieselben. Sie ändern sich weiterhin von einem Start von XaoS zum nächsten, wie
-sie es immer taten: der Generator bekommt seinen Anfangswert von der Uhr.
 
 **Antialiasing** war nie die Ursache, obwohl drei damit gezeichnete Beispiele —
 `circle`, `helloween` und `warriormask` — von einem Rendering zum nächsten

@@ -147,6 +147,7 @@ int adaptive_antialias(struct filter *engine, struct image *out,
      * the picture spans [nc + x dx, nc + (x+1) dx) across and the same down
      * from ni: the engine's own points for it fall inside that square. */
     set_fractalc(engine->fractalc, base);
+    layers_exact();
     struct adaptive_job j;
     j.base = base;
     j.out = out;

@@ -1,0 +1,19 @@
+; Three layers kept as light: added and laid by the pin light, exposed, with
+; less contrast and more colour, and a palette whose black, white and grey
+; remember the tint beside them.
+(initstate)
+(maxiter 120)
+(palettecolors "000000" "c83c28" "000000" "ffffff" "2850c8" "808080" "28b43c" "ffffff" "c8a028" "000000" "6ac23a" "9f2357" "d48474" "ffffff" "3e46ae" "73a7cb" "808080" "dd6905" "12ca22" "472b3f" "7c8c5c" "000000" "e64e96" "1bafb3" "5010d0" "8571ed" "bad20a" "ef3327" "249444" "59f561" "8e567e")
+(outcoloring 9)
+(incoloring 4)
+(layeradd "Added" 'shared)
+(defaultpalette 0)
+(outcoloring 11)
+(incoloring 2)
+(layerset 2 "Added" #t 80 'add)
+(layeradd "Pins" 'shared)
+(palette 2 77 9)
+(outcoloring 7)
+(layerset 3 "Pins" #t 60 'pin-light)
+(layerlight #t -2.5 45 3 #t)
+(view -0.6 0.1 2.5 2.5)

@@ -7,6 +7,7 @@
 #include "xerror.h"
 #include "filter.h"
 #include "fractal.h"
+#include "layers.h"
 #include "xthread.h"
 struct antidata {
     int shift;
@@ -312,6 +313,12 @@ static void anti32(void *data, struct taskinfo */*task*/, int r1, int r2)
     unsigned int sum1 = 0, sum2 = 0;
     unsigned int xstep = 1U << s->shift;
     int i;
+    /* What the layers leave of a transparent picture is each colour by how
+     * much there is of it, and that beside it: what the curve would make of
+     * either is not a colour. */
+    const int linear = antialias_linear &&
+                       !(f->fractalc != NULL && f->fractalc->layers != NULL &&
+                         f->fractalc->layers->transparent);
     if (!srci->palette->info.truec.byteexact) {
         x_fatalerror(
             "Antialiasing filter:Unsupported colormask2!  ask authors to add support for this :)");
@@ -322,7 +329,7 @@ static void anti32(void *data, struct taskinfo */*task*/, int r1, int r2)
         ystart = ((unsigned int)i) << s->shift;
         xstart = 0;
         for (; dest < destend; dest++) {
-            if (antialias_linear) {
+            if (linear) {
                 /* One accumulator per byte instead of two channels packed into
                  * one register: the curve has to be applied per channel, so
                  * the packing cannot survive. */

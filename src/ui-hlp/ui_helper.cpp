@@ -78,19 +78,13 @@ static const struct filteraction uih_filter = {"XaoS's user interface layer",
 static uih_context *uih;
 static int waitcount, waitcount1, waitcount2;
 
-const struct filteraction *const uih_filters[MAXFILTERS] = {&edge_filter,
-                                                            &edge2_filter,
-                                                            &threed_filter,
-                                                            &starfield_filter,
-                                                            &stereogram_filter,
-                                                            &interlace_filter,
-                                                            &blur_filter,
-                                                            &emboss_filter,
-                                                            &palette_filter,
-                                                            &antialias_filter,
-                                                            NULL};
+/* What a filter could do to a finished picture is left to the programs that
+ * work on pictures; these two change how one is drawn. See uih_playfilter for
+ * the ones there were. */
+const struct filteraction *const uih_filters[MAXFILTERS] = {
+    &palette_filter, &antialias_filter, NULL};
 
-const int uih_nfilters = 10;
+const int uih_nfilters = 2;
 
 static void uih_invalidatepos(uih_context *uih)
 {
@@ -208,9 +202,7 @@ void uih_disablefilter(uih_context *c, int n)
 int uih_fastrotateenable(uih_context *c)
 {
     int wascycling = 0;
-    if (c->juliamode)
-        uih_disablejulia(c);
-    if (!c->fastrotate && !c->juliamode) {
+    if (!c->fastrotate) {
         if (c->cycling)
             uih_cycling_off(c), wascycling = 1;
         c->rotatef = rotate_filter.getinstance(&rotate_filter);
@@ -370,94 +362,25 @@ void uih_rotatemode(uih_context *c, int mode)
     }
 }
 
-int uih_enablejulia(uih_context *c)
+/* The window with the Julia set of the point under the pointer is the user
+ * interface's, and none of the picture: here is only whether it is wanted. */
+void uih_enablejulia(uih_context *c)
 {
-    int wascycling = 0;
-    if (!c->juliamode && c->fcontext->mandelbrot
-        /*&&c->fcontext->currentformula->calculate_julia != NULL */) {
-        struct filter *addf = c->zengine;
-        uih_newimage(c);
-        if (c->fastrotate)
-            uih_fastrotatedisable(c);
-        if (c->cycling)
-            uih_cycling_off(c), wascycling = 1;
-        if (c->fcontext->currentformula->calculate_julia == NULL ||
-            c->fcontext->slowmode)
-            c->julia = zoom_filter.getinstance(&zoom_filter);
-        else
-            c->julia = julia_filter.getinstance(&julia_filter);
-        if (c->julia == NULL)
-            goto end;
-
-        c->subwindow = subwindow_filter.getinstance(&subwindow_filter);
-        if (c->subwindow == NULL)
-            goto end2;
-        if (c->fcontext->currentformula->calculate_julia != NULL &&
-            !c->fcontext->slowmode) {
-            c->smalliter = smalliter_filter.getinstance(&smalliter_filter);
-            if (c->smalliter == NULL)
-                goto end3;
-        } else
-            c->smalliter = NULL;
-        addfilter(c->subwindow, addf);
-        if (c->fcontext->currentformula->calculate_julia != NULL &&
-            !c->fcontext->slowmode) {
-            addfilter(c->smalliter, addf);
-        }
-        addfilter(c->julia, addf);
-        subwindow_setsecond(c->subwindow, addf);
-        if (!initqueue(c->queue))
-            goto end4;
-        if (c->fcontext->currentformula->calculate_julia == NULL ||
-            c->fcontext->slowmode)
-            c->juliamode = 2;
-        else
-            c->juliamode = 1;
-        uih_updatemenus(c, "fastjulia");
-        return 1;
-    }
+    c->juliamode = 1;
     uih_updatemenus(c, "fastjulia");
-    return 0;
-end4:;
-    removefilter(c->subwindow);
-    removefilter(c->julia);
-    if (c->smalliter != NULL)
-        removefilter(c->smalliter);
-    initqueue(c->queue);
-end3:;
-    c->smalliter->action->destroyinstance(c->smalliter);
-end2:;
-    c->subwindow->action->destroyinstance(c->subwindow);
-end:;
-    c->julia->action->destroyinstance(c->julia);
-    if (wascycling)
-        uih_cycling_on(c);
-    uih_updatemenus(c, "fastjulia");
-    return 0;
 }
 
 void uih_disablejulia(uih_context *c)
 {
-    int wascycling = 0;
-    if (c->juliamode) {
-        uih_newimage(c);
-        c->fcontext->version++;
-        if (c->cycling)
-            uih_cycling_off(c), wascycling = 1;
-        removefilter(c->subwindow);
-        removefilter(c->julia);
-        if (c->smalliter != NULL)
-            removefilter(c->smalliter);
-        initqueue(c->queue);
-        if (c->smalliter != NULL)
-            c->smalliter->action->destroyinstance(c->smalliter);
-        c->subwindow->action->destroyinstance(c->subwindow);
-        c->julia->action->destroyinstance(c->julia);
-        if (wascycling)
-            uih_cycling_on(c);
-        c->juliamode = 0;
-        uih_updatemenus(c, "fastjulia");
-    }
+    c->juliamode = 0;
+    uih_updatemenus(c, "fastjulia");
+}
+
+void uih_pointat(uih_context *c, int x, int y, number_t *re, number_t *im)
+{
+    uih_getcoord(c, x, y, re, im);
+    if (c->fcontext->plane)
+        recalculate(c->fcontext->plane, re, im);
 }
 
 void uih_rotationspeed(uih_context *c, number_t speed)
@@ -672,6 +595,8 @@ void uih_savepngfile(struct uih_context *c, xio_constpath d)
     }
     c->errstring = NULL;
     xio_file xpf_data = xio_strwopen();
+    /* one file: whatever the picture needs goes in it */
+    uih_nextimages(c, UIH_IMAGES_EMBEDDED, NULL);
     uih_save_position(c, xpf_data, UIH_SAVEPOS);
     s = uih_save(c, d, xpf_data);
     if (s != NULL)
@@ -692,6 +617,8 @@ void uih_saveposfile(struct uih_context *c, xio_constpath d)
         uih_error(c, TR("Message", "Can not open file"));
         return;
     }
+    uih_nextimages(c, uih_embedimages ? UIH_IMAGES_EMBEDDED
+                                      : UIH_IMAGES_BESIDE, d);
     uih_save_position(c, f, UIH_SAVEPOS);
     if (c->errstring == NULL) {
         char s[256];
@@ -705,6 +632,7 @@ void uih_saveposfile(struct uih_context *c, xio_constpath d)
 void uih_copyposurl(struct uih_context *c)
 {
     c->errstring = NULL;
+    uih_nextimages(c, UIH_IMAGES_EMBEDDED, NULL);
     char *pos = uih_savepostostr(c);
     QString qPos = QString(pos);
     QStringList qPosCommands = qPos.split("\n");
@@ -822,6 +750,7 @@ void uih_savecfg(struct uih_context *c)
         uih_message(c, (char *)xio_errorstring());
         return;
     }
+    uih_nextimages(c, UIH_IMAGES_EMBEDDED, NULL);
     uih_save_position(c, f, UIH_SAVEALL);
     if (c->errstring == NULL) {
         char s[256];
@@ -844,6 +773,8 @@ void uih_saveanimfile(struct uih_context *c, xio_constpath d)
         uih_message(c, (char *)xio_errorstring());
         return;
     }
+    uih_nextimages(c, uih_embedimages ? UIH_IMAGES_EMBEDDED
+                                      : UIH_IMAGES_BESIDE, d);
     uih_save_enable(c, f, UIH_SAVEANIMATION);
     if (c->errstring == NULL) {
         char s[256];
@@ -859,7 +790,8 @@ const char *uih_save(struct uih_context *c, xio_constpath filename, xio_file xpf
     uih_cycling_stop(c);
     uih_stoptimers(c);
     uih_clearwindows(c);
-    r = writeimage(filename, c->queue->saveimage, xpf_data);
+    r = writeimage(filename, c->queue->saveimage, xpf_data,
+                   c->layers->transparent);
     uih_cycling_continue(c);
     uih_resumetimers(c);
     return (r);
@@ -1172,20 +1104,6 @@ void uih_do_fractal(uih_context *c)
     c->interrupt = 0;
     c->display = 0;
     uih = c;
-    if (c->juliamode && !c->fcontext->mandelbrot) {
-        uih_disablejulia(c);
-    }
-    if ((c->juliamode == 1 &&
-         (c->fcontext->currentformula->calculate_julia == NULL ||
-          c->fcontext->slowmode)) ||
-        (c->juliamode == 2 &&
-         c->fcontext->currentformula->calculate_julia != NULL &&
-         !c->fcontext->slowmode)) {
-        uih_disablejulia(c);
-        uih_enablejulia(c);
-        c->fcontext->version++;
-    }
-
     tl_update_time();
     if (c->recalculatemode < c->fastmode && c->emulator == NULL &&
         !c->fixedstep)
@@ -1228,6 +1146,10 @@ void uih_do_fractal(uih_context *c)
             c->uifilter->previous, c->interruptiblemode ? INTERRUPTIBLE : 0,
             time);
     c->indofractal = 0;
+    if (c->edgeversion != c->fcontext->version) {
+        c->edgeversion = c->fcontext->version;
+        c->edgesize = layers_edged(c->fcontext, c->image);
+    }
 
     if (!(c->flags & ROTATE_INSIDE_CALCULATION))
         uih_cycling_continue(c);
@@ -1715,19 +1637,6 @@ void uih_zoomout10(uih_context *c) { uih_scaleview(c, (number_t)10); }
  * zoom XaoS does while a button is held. Zoom in only -- a rectangle drawn on
  * the screen says what to look at, and there is no reading of it that means
  * "go further out".
- *
- * Two states rather than one, which is the whole of it. The flag below is what
- * the user asked for and is what the menu shows ticked; whether the mode is in
- * force is derived, because fast julia needs the same drag and takes it while
- * it runs.
- *
- * Nothing is saved and restored. An earlier attempt had julia borrow the mode
- * and hand it back, which needed a second flag and still got the interesting
- * cases wrong: asking for the mode while julia held the drag went nowhere, and
- * withdrawing it left a remembered value to spring back later. Deriving the
- * answer instead means a request always registers -- the box ticks, and the
- * mode starts the moment julia stops wanting the pointer -- and a withdrawal
- * is simply gone.
  */
 int uih_selectionzoom_mode = 0;
 
@@ -1742,8 +1651,7 @@ void uih_selectionzoom(uih_context *c)
     uih_updatemenus(c, "selectionzoom");
 }
 
-/* What the menu ticks: the request, not its effect. Someone who asks for the
- * mode while fast julia is running should see that they were heard. */
+/* What the menu ticks. */
 int uih_selectionzoomenabled(uih_context *)
 {
     return uih_selectionzoom_mode;
@@ -1752,7 +1660,7 @@ int uih_selectionzoomenabled(uih_context *)
 /* Whether the drag belongs to the selection right now. */
 int uih_selectionzoom_active(uih_context *c)
 {
-    return uih_selectionzoom_mode && c != NULL && !c->juliamode;
+    return uih_selectionzoom_mode && c != NULL;
 }
 
 /* --- the palette probe ----------------------------------------------------
@@ -1787,11 +1695,10 @@ void uih_palettepick(uih_context *c)
 
 int uih_palettepickenabled(uih_context *) { return uih_palettepick_mode; }
 
-/* Whether the click belongs to the probe right now. Fast julia holds the
- * pointer for itself, the way it does for the selection. */
+/* Whether the click belongs to the probe right now. */
 int uih_palettepick_active(uih_context *c)
 {
-    return uih_palettepick_mode && c != NULL && !c->juliamode;
+    return uih_palettepick_mode && c != NULL;
 }
 
 void uih_palettepick_at(uih_context *c, int x, int y)
@@ -1974,83 +1881,47 @@ int uih_update(uih_context *c, int mousex, int mousey, int mousebuttons)
             inmovement = 1;
         }
     } else {
-        if (!c->juliamode) {
-            if (c->autopilot) { /*now handle autopilot */
-                mousex = c->autopilotx;
-                mousey = c->autopiloty;
-                mousebuttons = c->autopilotbuttons;
-                inmovement = 1;
+        if (c->autopilot) { /*now handle autopilot */
+            mousex = c->autopilotx;
+            mousey = c->autopiloty;
+            mousebuttons = c->autopilotbuttons;
+            inmovement = 1;
+        }
+        if (c->step) {
+            number_t x;
+            number_t y;
+            if (mousex != c->xcenterm || mousey != c->ycenterm) {
+                c->xcenterm = mousex;
+                c->ycenterm = mousey;
+                uih_getcoord(uih, mousex, mousey, &x, &y);
+                c->xcenter = x;
+                c->ycenter = y;
             }
-            if (c->step) {
-                number_t x;
-                number_t y;
-                if (mousex != c->xcenterm || mousey != c->ycenterm) {
-                    c->xcenterm = mousex;
-                    c->ycenterm = mousey;
-                    uih_getcoord(uih, mousex, mousey, &x, &y);
-                    c->xcenter = x;
-                    c->ycenter = y;
-                }
-                uih_zoomupdate(c), inmovement = 1;
+            uih_zoomupdate(c), inmovement = 1;
+        }
+        c->zoomactive = 0;
+        if (c->rotatemode != ROTATE_MOUSE)
+            switch (mousebuttons) { /*process buttons */
+                case BUTTON1:
+                    c->zoomactive = 1;
+                    inmovement = 1;
+                    break;
+                case BUTTON3:
+                    c->zoomactive = -1;
+                    inmovement = 1;
+                    break;
             }
-            c->zoomactive = 0;
-            if (c->rotatemode != ROTATE_MOUSE)
-                switch (mousebuttons) { /*process buttons */
-                    case BUTTON1:
-                        c->zoomactive = 1;
-                        inmovement = 1;
-                        break;
-                    case BUTTON3:
-                        c->zoomactive = -1;
-                        inmovement = 1;
-                        break;
-                }
-            uih_saveframe(c);
-            if (c->rotatemode != ROTATE_MOUSE) {
-                c->rotatepressed = 0;
-                switch (mousebuttons) { /*process buttons */
-                    case BUTTON1:
-                        uih_zoom(c), slowdown = 0;
-                        break;
-                    case BUTTON3:
-                        uih_unzoom(c), slowdown = 0;
-                        break;
-                    case BUTTON2: { /* handles panning */
-                        number_t x, y;
-                        uih_getcoord(uih, mousex, mousey, &x, &y);
-                        if (c->pressed && (c->oldx != x || c->oldy != y)) {
-                            c->fcontext->s.cr -= x - c->oldx;
-                            c->fcontext->s.ci -= y - c->oldy;
-                            uih_animate_image(c);
-                            c->moved = 1;
-                        }
-                        c->speed = 0;
-
-                        /* issue 115 - disable rotation to update panning */
-                        if(c->pressed == 0) {
-                            int old_mode = c->rotatemode;
-                            uih_rotate(c, 0);
-                            uih_getcoord(uih, mousex, mousey, &c->oldx, &c->oldy);
-                            uih_rotate(c, old_mode);
-                        }
-                        c->pressed = 1;
-                    } break;
-                }
-            } else {
-                if (mousebuttons & BUTTON1) {
-                    number_t x, y;
-                    number_t angle;
-
-                    x = (mousex - c->image->width / 2) * c->image->pixelwidth;
-                    y = (mousey - c->image->height / 2) * c->image->pixelheight;
-                    angle = -atan2(x, y) * 180 / M_PI;
-                    if (c->rotatepressed) {
-                        uih_angle(uih,
-                                  c->fcontext->angle + angle - c->oldangle);
-                    }
-                    c->rotatepressed = 1;
-                    c->oldangle = angle;
-                } else if (mousebuttons & BUTTON2) {
+        uih_saveframe(c);
+        if (c->rotatemode != ROTATE_MOUSE) {
+            c->rotatepressed = 0;
+            switch (mousebuttons) { /*process buttons */
+                case BUTTON1:
+                    uih_zoom(c), slowdown = 0;
+                    break;
+                case BUTTON3:
+                    uih_unzoom(c), slowdown = 0;
+                    break;
+                case BUTTON2: { /* handles panning */
                     number_t x, y;
                     uih_getcoord(uih, mousex, mousey, &x, &y);
                     if (c->pressed && (c->oldx != x || c->oldy != y)) {
@@ -2069,36 +1940,63 @@ int uih_update(uih_context *c, int mousex, int mousey, int mousebuttons)
                         uih_rotate(c, old_mode);
                     }
                     c->pressed = 1;
-                } else
-                    c->rotatepressed = 0;
+                } break;
             }
-            if (!(mousebuttons & BUTTON2))
-                c->pressed = 0;
-            if (slowdown)
-                uih_slowdown(c);
         } else {
             if (mousebuttons & BUTTON1) {
-                number_t x, x1 = c->fcontext->pre;
-                number_t y, y1 = c->fcontext->pim;
-                c->zoomactive = 0;
-                uih_getcoord(uih, mousex, mousey, &x, &y);
-                c->fcontext->pre = x;
-                c->fcontext->pim = y;
-                uih_saveframe(c);
-                c->pressed = 1;
-                recalculate(c->fcontext->plane, &c->fcontext->pre,
-                            &c->fcontext->pim);
-                if (c->fcontext->pre != x1 || c->fcontext->pim != y1) {
-                    uih_animate_image(c);
+                number_t x, y;
+                number_t angle;
+
+                x = (mousex - c->image->width / 2) * c->image->pixelwidth;
+                y = (mousey - c->image->height / 2) * c->image->pixelheight;
+                angle = -atan2(x, y) * 180 / M_PI;
+                if (c->rotatepressed) {
+                    uih_angle(uih,
+                              c->fcontext->angle + angle - c->oldangle);
                 }
+                c->rotatepressed = 1;
+                c->oldangle = angle;
+            } else if (mousebuttons & BUTTON2) {
+                number_t x, y;
+                uih_getcoord(uih, mousex, mousey, &x, &y);
+                if (c->pressed && (c->oldx != x || c->oldy != y)) {
+                    c->fcontext->s.cr -= x - c->oldx;
+                    c->fcontext->s.ci -= y - c->oldy;
+                    uih_animate_image(c);
+                    c->moved = 1;
+                }
+                c->speed = 0;
+
+                /* issue 115 - disable rotation to update panning */
+                if(c->pressed == 0) {
+                    int old_mode = c->rotatemode;
+                    uih_rotate(c, 0);
+                    uih_getcoord(uih, mousex, mousey, &c->oldx, &c->oldy);
+                    uih_rotate(c, old_mode);
+                }
+                c->pressed = 1;
             } else
-                c->pressed = 0;
+                c->rotatepressed = 0;
         }
+        if (!(mousebuttons & BUTTON2))
+            c->pressed = 0;
+        if (slowdown)
+            uih_slowdown(c);
     }
     if (!inmovement)
         uih_tbreak(c);
     if (c->incomplete)
         inmovement = 1;
+    if (!inmovement && !c->recalculatemode && !c->display && !c->play) {
+        /* A zoom keeps the points it has, with the edges as thick as they
+         * were for the size it had then. Once it rests they are drawn again,
+         * all for this one. */
+        const number_t size = layers_edged(c->fcontext, c->image);
+        if (size > 0 && nfabs(size - c->edgesize) > size * (number_t)1e-6) {
+            uih_recalculate(c);
+            inmovement = 1;
+        }
+    }
     if (!c->recalculatemode && !c->display)
         uih_finishpalette(c);
     if (!inmovement)
@@ -2197,6 +2095,7 @@ static void uih_alloctables(uih_context *c)
         return;
     c->fcontext = make_fractalc(0, c->image->pixelwidth * c->image->width,
                                 c->image->pixelheight * c->image->height);
+    uih_layers_init(c);
     uih_updatemenus(c, "periodicity") uih_updatemenus(c, "in0")
         uih_updatemenus(c, "int0") uih_updatemenus(c, "out0")
             uih_updatemenus(c, "outt0") uih_updatemenus(c, "plane0")
@@ -2331,6 +2230,21 @@ void uih_setincolorfrequency(uih_context *c, number_t frequency)
 {
     if (c->fcontext->incolorfrequency != frequency) {
         c->fcontext->incolorfrequency = frequency;
+        c->fcontext->version++;
+        uih_newimage(c);
+    }
+}
+
+/* The edges of a side's colouring, and how thick; see inedge. */
+void uih_setedge(uih_context *c, int inset, number_t thickness)
+{
+    number_t *edge = inset ? &c->fcontext->inedge : &c->fcontext->outedge;
+    if (!(thickness > 0)) /* nor what is no number */
+        thickness = 0;
+    if (thickness > EDGE_MOST)
+        thickness = EDGE_MOST;
+    if (*edge != thickness) {
+        *edge = thickness;
         c->fcontext->version++;
         uih_newimage(c);
     }
@@ -2688,16 +2602,12 @@ void uih_setjuliaseed(uih_context *c, number_t zre, number_t zim)
     if (c->fcontext->pre != zre || c->fcontext->pim != zim) {
         c->fcontext->pre = zre;
         c->fcontext->pim = zim;
-        if (c->juliamode) {
-            uih_animate_image(c);
-        } else {
-            if (!c->fcontext->mandelbrot) {
-                c->fcontext->version++;
-                if (c->playc && c->playc->morphjulia)
-                    uih_animate_image(c);
-                else
-                    uih_newimage(c);
-            }
+        if (!c->fcontext->mandelbrot) {
+            c->fcontext->version++;
+            if (c->playc && c->playc->morphjulia)
+                uih_animate_image(c);
+            else
+                uih_newimage(c);
         }
     }
 }
@@ -2808,13 +2718,9 @@ void uih_setmandelbrot(uih_context *c, int mode, int mousex, int mousey)
         mode = 1;
     if (c->fcontext->mandelbrot != mode) {
         c->fcontext->mandelbrot = mode;
-        if (c->fcontext->mandelbrot == 0 && !c->juliamode) {
-            uih_getcoord(c, mousex, mousey, &c->fcontext->pre,
-                         &c->fcontext->pim);
-            recalculate(c->fcontext->plane, &c->fcontext->pre,
+        if (c->fcontext->mandelbrot == 0)
+            uih_pointat(c, mousex, mousey, &c->fcontext->pre,
                         &c->fcontext->pim);
-        } else
-            uih_disablejulia(c);
         c->fcontext->version++;
         uih_newimage(c);
         uih_updatemenus(c, "uimandelbrot");
@@ -2986,9 +2892,24 @@ void uih_restorepalette(uih_context *uih)
     uih_finishpalette(uih);
 }
 
+/* A formula comes with a view, which is the whole picture's: the other
+ * layers, where one has a calculation of its own, go on looking where they
+ * did, and so does this one. */
+void uih_changeformula(uih_context *c, int num)
+{
+    fractal_context *f = c->fcontext;
+    const vinfo view = f->s;
+    const number_t angle = f->angle;
+    set_formula(f, num);
+    if (uih_layers_holdview(c)) {
+        f->s = view;
+        f->angle = angle;
+    }
+}
+
 void uih_setformula(uih_context *c, int num)
 {
-    set_formula(c->fcontext, num);
+    uih_changeformula(c, num);
     uih_newimage(c);
     uih_updatemenus(c, "uimandelbrot");
     uih_updatemenus(c, "uiperturbation");
@@ -3034,7 +2955,7 @@ void uih_initstate(struct uih_context *uih)
     uih->speedup = STEP;
     uih->maxstep = MAXSTEP;
     uih_fastrotatedisable(uih);
-    uih_disablejulia(uih);
+    uih_layerreset(uih);
     uih->color = 0;
     uih_cycling_off(uih);
     for (i = 0; i < uih_nfilters; i++)
@@ -3058,6 +2979,8 @@ void uih_initstate(struct uih_context *uih)
     uih_setincolorshift(uih, 0);
     uih_setincolorfrequency(uih, 1);
     uih_setincolorperiodicfun(uih, 0);
+    uih_setedge(uih, 1, 0);
+    uih_setedge(uih, 0, 0);
     uih_setoutcolorspeed(uih, 1.0);
     uih_setoutcolorfun(uih, 0);
     uih_setoutcolorshift(uih, 0);
@@ -3076,6 +2999,11 @@ void uih_initstate(struct uih_context *uih)
     uih_settessellationintensity(uih, 1);
     uih_setouttessellation(uih, 3, TESSELL_ANGLE, TESSELL_TURNED, 1, 8,
                            FBM_SCALE_FIXED, 1);
+    uih_setorbittrap(uih, TRAP_POINT, 0, 0, TRAP_SIZE, 0, TRAP_CLOSEST, 0, 0,
+                     TRAP_DISTANCE);
+    uih_settrapimage(uih, 0);
+    uih_settrapresolution(uih, TRAPIMAGE_DRAWN);
+    uih_setalphapalette(uih, "", ALPHA_LENGTH, 0, 100);
     uih_setpndefault(uih, 0);
     uih_setnewtonmodesffe(uih, 0);
     uih_setnewtonconvergence(uih, 1E-6);
@@ -3106,6 +3034,13 @@ void uih_initstate(struct uih_context *uih)
         uih->recalculatemode || uih->fcontext->version != ver) {
         uih_newimage(uih);
     }
+    /* And what it is made from, as uih_mkdefaultpalette puts it: a position
+     * saved next would otherwise say the last palette. */
+    uih->palettetype = 0;
+    uih->paletteshift = 0;
+    uih->manualpaletteshift = 0;
+    uih->palettepickerenabled = 0;
+    uih->palettechanged = 1;
 }
 
 void uih_freecontext(uih_context *c)
@@ -3123,6 +3058,7 @@ void uih_freecontext(uih_context *c)
     uih_destroytext(c);
     uih_removew(c, c->cscreenwindow);
     free(c->queue);
+    uih_layers_free(c);
     free_fractalc(c->fcontext);
     free(c);
 }

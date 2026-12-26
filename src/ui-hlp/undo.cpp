@@ -10,8 +10,23 @@ static void cut_redo(struct undo_history *h)
         free(h->states[--h->count]);
 }
 
+/* Takes out the line that says when a position was made. It says nothing of
+ * the picture, and one picture recorded in two different seconds would be two
+ * states: a step that undoes nothing. */
+static void drop_date(char *state)
+{
+    static const char date[] = "\n;Created: ";
+    char *line = strstr(state, date);
+    if (line == NULL)
+        return;
+    const char *next = strchr(line + 1, '\n');
+    if (next != NULL)
+        memmove(line, next, strlen(next) + 1);
+}
+
 int undo_record(struct undo_history *h, char *state)
 {
+    drop_date(state);
     if (h->count && !strcmp(state, h->states[h->current])) {
         free(state);
         return 0;

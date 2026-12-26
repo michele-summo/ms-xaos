@@ -26,6 +26,4 @@
 
 extern const struct filteraction zoom_filter;
 extern struct filter cfilter;
-extern const struct filteraction subwindow_filter;
-void subwindow_setsecond(struct filter *f, struct filter *f1);
 #endif /* ZOOM_H */

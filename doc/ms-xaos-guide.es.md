@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Traducción de la [guía en inglés](ms-xaos-guide.md) de la versión 2.17. Donde
+> Traducción de la [guía en inglés](ms-xaos-guide.md) de la versión 3.1. Donde
 > difieran, la referencia es el original en inglés.
 
 Un fork de [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Todo lo que hace
@@ -244,8 +244,7 @@ en cambio todo el anillo, varias veces.
 
 Lee el punto y no la pantalla, así que es exacta: el mismo color puede estar en
 dos celdas, y una imagen en color real mezcla dos celdas vecinas, así que
-ningún color nombra una celda propia. Como el zoom por selección, la sonda
-devuelve el puntero al modo Julia rápido mientras este está activo.
+ningún color nombra una celda propia.
 
 **La barra.** Fractal → Fórmula de usuario abre un diálogo de aproximadamente
 la mitad del ancho de una pantalla de 1280×720 — unos seiscientos cincuenta
@@ -1803,6 +1802,193 @@ posición que no los toca sigue abriéndose en 2.5. Cambiados, una descomposici�
 ya no es simétrica respecto al eje real, y XaoS deja de dibujar una mitad como
 espejo de la otra.
 
+### Bordes
+
+**Fractal → Coloreado interior → Bordes**, y lo mismo bajo Coloreado exterior,
+dibuja de ese lado solo las líneas donde sus colores cambian de golpe, y nada
+entre ellas. El diálogo pregunta su grosor, en píxeles, también en fracciones
+de píxel; en `0`, donde empieza, el lado se colorea entero. Los dos lados van
+por separado: bordes en el exterior alrededor de un conjunto coloreado por
+dentro, al revés, o bordes en ambos.
+
+Qué líneas hay lo decide el modo de coloreado. `iter` da los bordes de las
+iteraciones y `binary decomposition` además los rayos externos; una trampa
+orbital da el contorno de su forma, y un teselado sus teselas. Los modos suaves
+del exterior dan los bordes de las iteraciones que suavizan. Un degradado no es
+un borde, por muy pronunciado que sea, así que un modo interior que solo
+sombrea, como `zmag`, deja la línea alrededor del conjunto. Una línea tiene el
+color del más luminoso de sus dos lados; donde solo un lado tiene bordes, la
+línea alrededor del conjunto se dibuja solo en ese lado y tiene la mitad de
+grosor.
+
+El grosor está en píxeles de la imagen terminada, el mismo en cualquier
+ampliación y con cualquier antialiasing o sin él: el antialiasing solo suaviza
+las líneas. Durante un zoom, los puntos que conserva tienen las líneas del
+tamaño al que se calcularon, y cuando la vista se detiene se dibujan todos de
+nuevo.
+
+Entre las líneas no hay nada: se ven las capas de debajo, o el fondo, o, con
+**Vista → Capas → Transparente**, el tablero de ajedrez, y la imagen guardada
+es transparente ahí. Los bordes son parte del coloreado, así que cada capa
+tiene los suyos. Cada punto se compara con los que lo rodean, así que una
+imagen con bordes tarda varias veces más.
+
+Una posición los guarda como `(outedge 2.5)` y `(inedge 1)`, solo cuando no son
+cero. Ocupan el lugar de los dos filtros de bordes, que trabajaban sobre la
+imagen terminada; los demás filtros de ese tipo, 3D, campo de estrellas,
+estereograma, entrelazado, desenfoque de movimiento y relieve, tampoco están
+ya. Un archivo que usa uno de ellos sigue abriéndose y se dibuja sin él, y uno
+que usa un filtro de bordes se dibuja con bordes de un píxel en ambos lados.
+
+## Trampas orbitales
+
+**Fractal → Coloreado interior → Trampa orbital** y **Coloreado exterior →
+Trampa orbital** ponen una forma en el plano y colorean un punto según lo que
+su órbita hace allí. La trampa mira cada paso, no dónde acabó la órbita; por
+eso funciona en los dos lados, y una sola trampa sirve a ambos. La velocidad
+del coloreado, la frecuencia y los demás ajustes de un lado valen para ella
+como para cualquier otro modo.
+
+| campo | |
+| --- | --- |
+| **Modo** | `trampa orbital` colorea con la paleta; `trampa orbital con imagen` trae los colores de una imagen |
+| **Imagen** | en lugar de la forma, con `trampa orbital con imagen`: el botón **...** elige la imagen |
+| **Forma de la trampa** | punto, línea horizontal, línea vertical, cruz, anillo, cuadrado o rombo. Una imagen es un rectángulo y no la usa |
+| **Centro**, **Tamaño**, **Rotación** | dónde está el centro, el radio de un anillo (la mitad del lado de un cuadrado, la mitad de la diagonal de un rombo, la anchura de una imagen) y los grados que está girada, en sentido antihorario |
+| **Paso que cuenta** | el más cercano, o el primero o el último que cae en la trampa. Con una imagen que tiene huecos, el primero pone debajo los pasos siguientes y el último los pone encima |
+| **Anchura de la trampa** | qué cercanía cuenta como dentro. A cero, para el más cercano vale cualquier distancia; para el primero y el último hay que darle una anchura |
+| **Puntos de la órbita que se omiten** | el primer punto es el propio píxel, cuando la fórmula empieza allí: a cero la forma se ve donde está y después adonde la lleven las órbitas, a uno solo adonde la llevan ellas |
+| **Color según** | la distancia, la iteración, la dirección desde el centro o la distancia a él (el módulo) |
+
+Donde la trampa no ha cogido nada, la capa más baja tiene el color uniforme en
+el interior y el recuento de iteraciones en el exterior; una capa que tiene
+otras debajo deja verlas. Para que allí no haya nada, tampoco en los huecos de
+una imagen, marque **Vista → Capas → Transparente**: basta una sola capa.
+
+La imagen es PNG, JPEG, WebP, BMP, GIF o SVG, con su transparencia. El campo
+muestra el nombre de la que está en uso: déjelo como está para conservarla,
+vacíelo para no tener ninguna. Un lado de más de 4096 píxeles se reduce.
+
+Un SVG es un dibujo, y no tiene píxeles hasta que se dibuja: **Solo SVG,
+píxeles del lado más largo** dice cuántos, de 16 a 16384, y empieza en 2048.
+Cuantos más son, más de cerca se puede mirar la trampa antes de que se vea
+borrosa, y más memoria ocupa, cuatro bytes por píxel. El tamaño que tiene en el
+plano no cambia. En un renderizado desde la línea de comandos `-svgscale 4`
+dibuja cada SVG cuatro veces más grande, y admite cualquier número por encima
+de cero, hasta 1024, dentro de los mismos límites. Una posición guarda la
+medida como `(trapresolution 4096)`, solo cuando no es 2048.
+
+De un SVG solo se dibuja lo que está en el archivo: una imagen a la que remite,
+en el disco o en la red, queda fuera, así que antes hay que incrustarla en el
+SVG. Uno comprimido, `.svgz`, no se lee.
+
+Una posición guarda la imagen de una de dos maneras. Por defecto es una copia
+en una carpeta `xaos-images` junto a la posición, que la nombra con una ruta
+relativa: hay que mover las dos juntas. Con **Archivo → Incrustar las imágenes
+de las trampas en las posiciones** marcado, se escribe en el propio archivo, en
+base64, y no hace falta nada más; la posición crece un tercio más que la
+imagen. Las imágenes que se guardan con su posición dentro la incrustan
+siempre. Una ruta que sale de la carpeta de la posición se rechaza, porque una
+posición puede venir de cualquiera.
+
+## Capas
+
+**Vista → Capas** abre un panel que flota sobre la imagen, y lo cierra. Muestra
+las capas, la más alta primero, hasta dieciséis. Todos los menús actúan sobre
+la seleccionada: su coloreado, su paleta, su trampa. La marca muestra y oculta
+una capa, un doble clic le cambia el nombre, y cada cambio es un paso del
+historial de deshacer.
+
+**Añadir** crea una capa que comparte el cálculo: otro coloreado de las mismas
+órbitas, que se calculan una sola vez sea cual sea el número de estas capas.
+Cambiar la fórmula, las iteraciones o el radio de escape las cambia todas.
+**Añadir independiente** crea una con un cálculo propio — fórmula, iteraciones,
+radio de escape, plano y semilla —, que lleva el tiempo de otra imagen; su
+nombre está en cursiva. La marca **Cálculo propio** convierte una en otra.
+Todas las capas miran al mismo sitio; por eso, mientras alguna sea
+independiente, elegir una fórmula conserva la vista en lugar de ir a la propia
+de la fórmula.
+
+Cada capa tiene una opacidad y una fusión: normal, multiplicar, trama,
+superponer, sumar, diferencia, aclarar, oscurecer, restar, luz fuerte, luz
+suave y luz focal. Se funden los valores de los colores tal como son, igual que
+en los editores de imágenes; restar está centrada en el gris, de modo que dos
+colores iguales dan un gris medio y no negro. Las dos últimas, que desplazan la
+paleta, se describen más abajo. Debajo de la capa más baja está el color de
+fondo o, con **Transparente**, nada: la pantalla muestra allí un damero, y las
+imágenes PNG y WebP conservan la transparencia.
+
+### Desplazar la paleta de una capa
+
+Con la fusión **desplazar la paleta hacia delante** o **desplazar la paleta
+hacia atrás** una capa no se dibuja. En su lugar desplaza la paleta de otra: en
+cada punto, cuanto más luminosa es, más lejos en esa paleta se lee la otra,
+hacia delante con la primera y hacia atrás con la segunda. **Capa que se
+desplaza** elige cuál, la de debajo si no se indica otra, y puede estar encima
+o debajo. **Multiplicador** dice cuánto: con el 1 inicial el blanco la desplaza
+64 entradas, es decir, ocho colores de la paleta con la que se abre el
+programa, con 2 el doble, y el negro nunca la desplaza. También cuenta la
+opacidad: con la mitad se desplaza la mitad.
+
+Varias capas pueden desplazar la misma, y los desplazamientos se suman; una
+puede desplazar otra de ellas, más abajo, antes de que haga su parte. Lo que no
+tiene lugar en la paleta se queda donde está: un interior uniforme, el color
+verdadero, la imagen de una trampa.
+
+### Colores como luz
+
+Fundidos tal como son, los colores se detienen en el negro y en el blanco: dos
+capas claras sumadas son blancas, dos oscuras multiplicadas son negras, y se
+pierde qué colores eran. La casilla **Colores como luz** del panel los
+conserva, de la paleta a la pantalla, y solo al final los convierte en lo que
+la pantalla muestra. Con los valores iniciales la imagen es la misma, a uno o
+dos niveles de 256, demasiado poco para verse, salvo lo que se suma: ya no se
+detiene en el blanco sino que se le acerca, conservando el tono.
+
+- **Exposición** recupera lo que es demasiado oscuro o demasiado claro. Cuenta
+  duplicaciones: 1 es el doble de luz, -1 la mitad.
+- **Contraste**, por debajo de 100, acerca lo oscuro y lo luminoso, para que se
+  vean a la vez; por encima, los separa. El tono se mantiene.
+- **Saturación** vale 1 para los colores tal como son y 0 para los grises; por
+  encima de 1 llega hasta donde la pantalla puede mostrar y no más allá.
+- **Negro, blanco y gris recuerdan el tono** da a los de la paleta, demasiado
+  débil para verse, el tono de los colores de al lado. La exposición lo
+  recupera del negro y del blanco, la saturación del gris. Una paleta sin
+  colores no tiene ninguno que dar.
+
+La exposición es la de toda la imagen, no la de una capa.
+
+### La paleta de transparencia
+
+**Fractal → Paleta → Paleta de transparencia**, y el botón del panel, dan a la
+capa una segunda paleta, de opacidades. Es una lista de números de 0 a 100, por
+ejemplo `100 0 60`, repartidos por igual en **Longitud** entradas de la paleta,
+unidos por rectas y repetidos; **Desplazamiento** la hace avanzar. Una paleta
+del editor tiene 248 entradas: con esa longitud las opacidades van al paso de
+sus colores, y con cualquier otra se deslizan sobre ellos. El interior uniforme
+no tiene lugar en la paleta y tiene una opacidad propia. Una lista vacía es
+ninguna transparencia.
+
+### Lo que cuestan
+
+Con una sola capa, sin trampa, sin transparencia y sin colores como luz no ha
+cambiado nada: dibujan los bucles de antes, bit a bit. Si no, cada punto lo
+calcula un bucle que conserva la órbita, sin el trazado de contornos ni la
+simetría de la fórmula. El primero tiene una rejilla propia, a medio píxel; por
+eso añadir una capa a una imagen con el interior uniforme la mueve esa
+distancia, como siempre ha hecho elegir un coloreado interior.
+
+Una posición guarda todo esto solo cuando se usa, así que una que no lo usa se
+sigue abriendo en la 2.17:
+
+```
+(orbittrap 'ring 0.125 -0.25 0.75 30 'first 0.2 1 'direction)
+(trapimage "xaos-images/76084d6d869afc66-face.png")
+(alphapalette "100 0 60" 60 3.5 30)
+(layershift 2 1 1.5)
+(layerlight #t -1.5 60 2 #t)
+```
+
 ## Funciones de velocidad del coloreado
 
 **Fractal → Coloreado interior → Velocidad del coloreado**, y lo mismo bajo
@@ -2102,14 +2288,35 @@ fracción a dieciséis cifras, donde una velocidad de diez mil necesita nueve �
 pero el coloreado se calcula entero en el tipo propio de la compilación, como
 las fórmulas.
 
+## Modo Julia rápido
+
+**Fractal → Modo Julia rápido**, o la tecla `j`, abre junto a la imagen una
+pequeña ventana con el conjunto de Julia del punto que está bajo el puntero,
+que se vuelve a dibujar mientras este se mueve. El ratón sigue trabajando sobre
+la imagen como siempre: el zoom, la selección, la sonda de la paleta. La
+ventana se puede mover, cambiar de tamaño y cerrar, y la próxima vez está donde
+se dejó.
+
+Muestra solo la primera capa, la más baja de la lista, sea cual sea la que se
+edita y lo que tenga encima: su fórmula, incluidas las fórmulas de usuario con
+`p1`, `p2` y los demás, sus iteraciones, su coloreado y su paleta. Mientras el
+puntero se mueve la imagen es tan basta como haga falta para seguirlo; cuando
+se detiene se dibuja a tamaño completo. Mientras se calcula la imagen principal
+la ventana espera.
+
+En la imagen no queda nada de ello: ni en las imágenes guardadas, ni en los
+renderizados, ni en las posiciones. Hasta la 2.17 se dibujaba en una esquina de
+la propia imagen. Un archivo que contiene `(fastjulia #t)` se sigue abriendo, y
+abre la ventana; una animación renderizada a partir de uno ya no contiene el
+conjunto de Julia.
+
 ## Zoom
 
 **Zoom por selección** (Vista → Zoom) sustituye el zoom continuo por un
 rectángulo: arrastra con el botón izquierdo y suelta para ir allí, como hace
 Ultra Fractal. Solo para acercar. El rectángulo se ajusta a la relación de
 aspecto de la ventana alargando su lado corto, nunca recortando el largo, y
-funciona correctamente con el fractal girado. El modo Julia rápido toma el
-arrastre mientras está activo, y lo devuelve al salir.
+funciona correctamente con el fractal girado.
 
 **Pasos fijos**, en el mismo submenú:
 
@@ -2180,20 +2387,6 @@ cada hilo termina una antes de que ninguno empiece la siguiente; lo que calcula
 una fase no se usa como vecino dentro de ella. Los vecinos son entonces los
 mismos sea cual sea el número de hilos, y los 3000 renders salen todos iguales.
 Con un hilo el orden es el de siempre.
-
-Los filtros también salen iguales. **3D** dibuja una franja de columnas por
-hilo, y el sombreado de una columna se lleva desde la columna dos a su derecha
-en la fila de abajo, así que las dos últimas columnas de una franja leen las
-dos primeras de la franja a su derecha; antes cada franja leía ahí copias de su
-propia última columna, y la imagen cambiaba a lo largo de los bordes de las
-franjas con el número de hilos. Ahora una franja espera, fila a fila, a lo que
-la franja de su derecha ha dibujado ahí, y las franjas siguen avanzando lado a
-lado. **Campo de estrellas** sacaba sus estrellas de un único generador
-aleatorio que todos los hilos hacían avanzar a la vez; ahora cada fila empieza
-en el punto de la secuencia al que habría llegado un solo hilo dibujando toda
-la imagen, así que las estrellas son las mismas con cualquier número de hilos.
-Siguen cambiando de un arranque de XaoS al siguiente, como siempre: el
-generador toma su semilla del reloj.
 
 **El antialiasing** nunca fue la causa, aunque tres ejemplos dibujados con él —
 `circle`, `helloween` y `warriormask` — salían distintos de un render a otro.

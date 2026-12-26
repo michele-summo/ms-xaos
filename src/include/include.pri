@@ -16,6 +16,8 @@ HEADERS += \
     $$PWD/grlib.h \
     $$PWD/hicolor.h \
     $$PWD/i18n.h \
+    $$PWD/layers.h \
+    $$PWD/juliaview.h \
     $$PWD/misc-f.h \
     $$PWD/param.h \
     $$PWD/phist.h \
@@ -24,6 +26,7 @@ HEADERS += \
     $$PWD/sffe.h \
     $$PWD/sffe_cmplx_gsl.h \
     $$PWD/timers.h \
+    $$PWD/trapimage.h \
     $$PWD/true24.h \
     $$PWD/truecolor.h \
     $$PWD/ui_helper.h \

@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Traduzione della [guida in inglese](ms-xaos-guide.md) della versione 2.17.
+> Traduzione della [guida in inglese](ms-xaos-guide.md) della versione 3.1.
 > Dove le due differiscono, fa fede l'originale inglese.
 
 Un fork di [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tutto ciò che fa
@@ -247,8 +247,7 @@ modificarli non cambia nulla. Una colorazione che si allarga, per esempio
 
 Legge il punto e non lo schermo, quindi è esatta: lo stesso colore può stare in
 due celle, e un'immagine a colori reali mescola due celle vicine, quindi nessun
-colore indica una cella sua. Come lo zoom a selezione, la sonda restituisce il
-puntatore alla modalità Julia veloce finché questa è attiva.
+colore indica una cella sua.
 
 **La barra.** Frattale → Formula utente apre un dialogo largo circa metà di uno
 schermo 1280×720 — circa seicentocinquanta pixel, meno su uno schermo più
@@ -1808,6 +1807,195 @@ posizione che non le tocca si apre ancora nella 2.5. Cambiate, una
 decomposizione non è più simmetrica rispetto all'asse reale, e XaoS smette di
 disegnarne una metà come specchio dell'altra.
 
+### Bordi
+
+**Frattale → Colorazione interna → Bordi**, e lo stesso sotto Colorazione
+esterna, disegna di quel lato solo le linee dove i colori cambiano di colpo, e
+nulla in mezzo. La finestra chiede quanto sono spesse, in pixel, anche in
+frazioni di pixel; a `0`, dove parte, il lato è colorato per intero. I due lati
+sono separati: bordi all'esterno attorno a un insieme colorato all'interno, il
+contrario, oppure bordi su entrambi.
+
+Quali linee ci sono lo decide la modalità di colorazione. `iter` dà i bordi
+delle iterazioni e `binary decomposition` anche i raggi esterni; una trappola
+orbitale dà il contorno della sua forma, e una tassellazione le sue tessere. Le
+modalità sfumate all'esterno danno i bordi delle iterazioni che sfumano. Una
+sfumatura non è un bordo, per quanto ripida, quindi una modalità interna che si
+limita a sfumare, come `zmag`, lascia la linea attorno all'insieme. Una linea
+ha il colore del più luminoso dei suoi due lati; dove solo un lato ha i bordi,
+la linea attorno all'insieme è disegnata su quel lato soltanto, ed è spessa la
+metà.
+
+Lo spessore è in pixel dell'immagine finita, lo stesso a ogni ingrandimento e
+con qualunque antialiasing o senza: l'antialiasing rende solo più morbide le
+linee. Durante uno zoom i punti che si conservano hanno le linee della scala a
+cui sono stati calcolati, e quando la vista si ferma sono ridisegnati tutti.
+
+Fra le linee non c'è nulla: si vedono i livelli sotto, o lo sfondo, oppure, con
+**Vista → Livelli → Trasparente**, la scacchiera, e lì l'immagine salvata è
+trasparente. I bordi fanno parte della colorazione, quindi ogni livello ha i
+suoi. Ogni punto è confrontato con quelli attorno, quindi un'immagine con i
+bordi richiede un tempo diverse volte più lungo.
+
+Una posizione li salva come `(outedge 2.5)` e `(inedge 1)`, solo quando non
+sono a zero. Prendono il posto dei due filtri dei bordi, che lavoravano
+sull'immagine finita; anche gli altri filtri di quel tipo, 3D, campo stellare,
+stereogramma, interlacciamento, sfocatura da movimento e rilievo, non ci sono
+più. Un file che usa uno di questi si apre ancora ed è disegnato senza, e uno
+che usa un filtro dei bordi è disegnato con bordi di un pixel su entrambi i
+lati.
+
+## Trappole orbitali
+
+**Frattale → Colorazione interna → Trappola orbitale** e **Colorazione esterna
+→ Trappola orbitale** mettono una forma nel piano e colorano un punto secondo
+ciò che la sua orbita vi fa. La trappola guarda ogni passaggio, non dove
+l'orbita è finita: funziona quindi su entrambi i lati, e una sola trappola
+serve a tutti e due. La velocità della colorazione, la frequenza e le altre
+impostazioni di un lato valgono per lei come per ogni altra modalità.
+
+| campo | |
+| --- | --- |
+| **Modalità** | `trappola orbitale` colora con la tavolozza; `trappola orbitale con immagine` porta i colori dell'immagine |
+| **Immagine** | al posto della forma, con `trappola orbitale con immagine`: il pulsante **...** sceglie l'immagine |
+| **Forma della trappola** | punto, linea orizzontale, linea verticale, croce, anello, quadrato o rombo. Un'immagine è un rettangolo e non la usa |
+| **Centro**, **Dimensione**, **Rotazione** | dove sta il centro, il raggio di un anello (metà del lato di un quadrato, metà della diagonale di un rombo, la larghezza di un'immagine) e i gradi di cui è ruotata, in senso antiorario |
+| **Passaggio che conta** | il più vicino, oppure il primo o l'ultimo che cade nella trappola. Con un'immagine che ha dei buchi, il primo mette sotto di sé i passaggi successivi e l'ultimo li mette sopra |
+| **Larghezza della trappola** | quanto vicino è dentro la trappola. A zero, per il più vicino va bene ogni distanza; per il primo e l'ultimo occorre darle una larghezza |
+| **Punti dell'orbita da saltare** | il primo punto è il pixel stesso, quando la formula parte da lì: a zero la forma si vede dove si trova e poi ovunque la portino le orbite, a uno solo dove la portano loro |
+| **Colore da** | la distanza, l'iterazione, la direzione dal centro o la distanza da esso (il modulo) |
+
+Dove la trappola non ha preso nulla, il livello più basso ha all'interno il
+colore uniforme e all'esterno il conteggio delle iterazioni; un livello che ne
+ha altri sotto lascia vedere quelli. Per non averci nulla, buchi dell'immagine
+compresi, metti la spunta su **Vista → Livelli → Trasparente**: basta un
+livello solo.
+
+L'immagine è PNG, JPEG, WebP, BMP, GIF o SVG, trasparenza compresa. Il campo
+mostra il nome di quella in uso: lascialo com'è per tenerla, svuotalo per non
+averne nessuna. Un lato più lungo di 4096 pixel viene ridotto.
+
+Un SVG è un disegno, e non ha pixel finché non viene disegnato: **Solo SVG,
+pixel del lato più lungo** dice quanti, da 16 a 16384, e parte da 2048. Più
+sono, più da vicino si può guardare la trappola prima che si sfochi, e più
+memoria occupa, quattro byte a pixel. La grandezza che ha sul piano non cambia.
+Per un rendering da riga di comando `-svgscale 4` disegna ogni SVG quattro
+volte più grande, e accetta qualunque numero sopra lo zero, fino a 1024, entro
+gli stessi limiti. Una posizione salva la misura come `(trapresolution 4096)`,
+solo quando non è 2048.
+
+Di un SVG si disegna solo quello che è nel file: un'immagine a cui rimanda, su
+disco o in rete, viene lasciata fuori, quindi va prima incorporata nell'SVG.
+Uno compresso, `.svgz`, non viene letto.
+
+Una posizione conserva l'immagine in uno di due modi. Per impostazione
+predefinita è una copia in una cartella `xaos-images` accanto alla posizione,
+che la nomina con un percorso relativo: le due vanno spostate insieme. Con la
+spunta su **File → Incorpora le immagini delle trappole nelle posizioni** è
+scritta nel file stesso, in base64, e non serve altro; la posizione cresce di
+un terzo più dell'immagine. Le immagini salvate con la posizione al loro
+interno la incorporano sempre. Un percorso che esce dalla cartella della
+posizione è rifiutato, perché una posizione può venire da chiunque.
+
+## Livelli
+
+**Vista → Livelli** apre un pannello che galleggia sopra l'immagine, e lo
+chiude. Elenca i livelli, dal più alto, fino a sedici. Quello selezionato è
+quello su cui agisce ogni menu: la sua colorazione, la sua tavolozza, la sua
+trappola. La spunta mostra e nasconde un livello, un doppio clic lo rinomina, e
+ogni modifica è un passo della cronologia di annullamento.
+
+**Aggiungi** crea un livello che condivide il calcolo: un'altra colorazione
+delle stesse orbite, calcolate una volta sola qualunque sia il numero di questi
+livelli. Cambiare la formula, le iterazioni o la soglia di fuga li cambia
+tutti. **Aggiungi indipendente** ne crea uno con un calcolo proprio — formula,
+iterazioni, soglia di fuga, piano e seme — che richiede il tempo di un'altra
+immagine; il suo nome è in corsivo. La spunta **Calcolo proprio** trasforma
+l'uno nell'altro. Tutti i livelli guardano lo stesso punto: finché uno è
+indipendente, scegliere una formula conserva quindi la vista invece di passare
+a quella propria della formula.
+
+Ogni livello ha un'opacità e una fusione: normale, moltiplica, scolora,
+sovrapponi, somma, differenza, schiarisci, scurisci, sottrai, luce pesante,
+luce tenue e luce puntiforme. Si fondono sui valori dei colori così come sono,
+come nei programmi di grafica; sottrai è centrata sul grigio, quindi due colori
+uguali danno un grigio medio e non il nero. Le ultime due, che spostano la
+tavolozza, sono descritte più sotto. Sotto il livello più basso c'è il colore
+di sfondo, oppure nulla con **Trasparente**: lo schermo lì mostra la
+scacchiera, e le immagini PNG e WebP conservano la trasparenza.
+
+### Spostare la tavolozza di un livello
+
+Con la fusione **shift tavolozza positivo** o **shift tavolozza negativo** un
+livello non viene disegnato. Sposta invece la tavolozza di un altro: in ogni
+punto, più è luminoso, più lontano su quella tavolozza viene letto l'altro, in
+avanti con la prima e all'indietro con la seconda. **Livello da spostare**
+sceglie quale, quello sotto se non si indica altro, e può stare sopra o sotto.
+**Moltiplicatore** dice di quanto: con l'1 iniziale il bianco la sposta di 64
+voci, cioè otto colori della tavolozza con cui il programma si apre, con 2 del
+doppio, e il nero non la sposta mai. Conta anche l'opacità: a metà sposta la
+metà.
+
+Più livelli possono spostare lo stesso, e gli spostamenti si sommano; uno può
+spostarne un altro di questi, più in basso, prima che faccia la sua parte. Ciò
+che non ha un posto sulla tavolozza resta dov'è: un interno uniforme, il colore
+vero, l'immagine di una trappola.
+
+### Colori come luce
+
+Fusi così come sono, i colori si fermano al nero e al bianco: due livelli
+chiari sommati sono bianchi, due scuri moltiplicati sono neri, e quali colori
+fossero è perduto. La spunta **Colori come luce** del pannello li conserva,
+dalla tavolozza allo schermo, e solo alla fine li trasforma in ciò che lo
+schermo mostra. Ai valori iniziali l'immagine è la stessa, a uno o due livelli
+su 256, troppo poco per vedersi, tranne ciò che è sommato: non si ferma più al
+bianco ma gli si avvicina, conservando la tinta.
+
+- **Esposizione** fa tornare ciò che è troppo scuro o troppo chiaro. Conta i
+  raddoppi: 1 è il doppio della luce, -1 la metà.
+- **Contrasto**, sotto 100, avvicina il buio e la luce, così che si vedano
+  insieme; sopra, li allontana. La tinta resta.
+- **Saturazione** vale 1 per i colori così come sono e 0 per i grigi; sopra 1
+  arriva fin dove lo schermo può mostrare e non oltre.
+- **Nero, bianco e grigio ricordano la tinta** dà a quelli della tavolozza,
+  troppo debole per vedersi, la tinta dei colori accanto. L'esposizione la fa
+  tornare dal nero e dal bianco, la saturazione dal grigio. Una tavolozza senza
+  colori non ne ha da dare.
+
+L'esposizione è quella dell'immagine intera, non di un livello.
+
+### La tavolozza di trasparenza
+
+**Frattale → Tavolozza → Tavolozza di trasparenza**, e il pulsante del
+pannello, danno al livello una seconda tavolozza, di opacità. È un elenco di
+numeri da 0 a 100, per esempio `100 0 60`, distribuiti in modo uniforme su
+**Lunghezza** voci della tavolozza, uniti da rette e ripetuti; **Spostamento**
+la fa scorrere. Una tavolozza dell'editor è lunga 248 voci: a quella lunghezza
+le opacità vanno di pari passo con i suoi colori, a ogni altra scorrono
+rispetto a essi. L'interno uniforme non ha un posto nella tavolozza e ha
+un'opacità propria. Un elenco vuoto è nessuna trasparenza.
+
+### Quanto costa
+
+Con un solo livello, nessuna trappola, nessuna trasparenza e senza colori come
+luce non è cambiato nulla: disegnano i vecchi cicli, al bit. Altrimenti ogni
+punto è calcolato da un ciclo che conserva l'orbita, senza il tracciamento dei
+contorni né la simmetria della formula. Il primo ha una griglia propria, a
+mezzo pixel di distanza: aggiungere un livello a un'immagine con l'interno
+uniforme la sposta quindi di quel tanto, come ha sempre fatto scegliere una
+colorazione interna.
+
+Una posizione salva tutto questo solo quando è usato, perciò una che non lo usa
+si apre ancora con la 2.17:
+
+```
+(orbittrap 'ring 0.125 -0.25 0.75 30 'first 0.2 1 'direction)
+(trapimage "xaos-images/76084d6d869afc66-face.png")
+(alphapalette "100 0 60" 60 3.5 30)
+(layershift 2 1 1.5)
+(layerlight #t -1.5 60 2 #t)
+```
+
 ## Funzioni di velocità della colorazione
 
 **Frattale → Colorazione interna → Velocità della colorazione**, e lo stesso
@@ -2109,14 +2297,35 @@ quad — un double porta la frazione a sedici cifre, dove una velocità di
 diecimila ne richiede nove — ma la colorazione è calcolata per intero nel tipo
 proprio della compilazione, come le formule.
 
+## Modalità Julia veloce
+
+**Frattale → Modalità Julia veloce**, o il tasto `j`, apre accanto all'immagine
+una piccola finestra con l'insieme di Julia del punto sotto il puntatore,
+ridisegnato mentre il puntatore si muove. Il mouse continua a lavorare
+sull'immagine come sempre: lo zoom, la selezione, la sonda della tavolozza. La
+finestra si può spostare, ridimensionare e chiudere, e la volta dopo è dove era
+stata lasciata.
+
+Mostra solo il primo livello, il più basso dell'elenco, qualunque sia quello in
+modifica e qualunque cosa ci sia sopra: la sua formula, comprese le formule
+utente con `p1`, `p2` e gli altri, le sue iterazioni, la sua colorazione e la
+sua tavolozza. Mentre il puntatore si muove l'immagine è grossolana quanto
+serve per stargli dietro; quando si ferma viene disegnata a piena grandezza.
+Mentre l'immagine principale è in calcolo la finestra aspetta.
+
+Nell'immagine non ne resta nulla: né nelle immagini salvate, né nei rendering,
+né nelle posizioni. Fino alla 2.17 era disegnato in un angolo dell'immagine
+stessa. Un file che contiene `(fastjulia #t)` si apre ancora, e apre la
+finestra; un'animazione renderizzata da uno di questi non contiene più
+l'insieme di Julia.
+
 ## Zoom
 
 **Zoom a selezione** (Vista → Zoom) sostituisce lo zoom continuo con un
 rettangolo: trascina con il tasto sinistro e rilascia per andarci, come fa
 Ultra Fractal. Solo in ingrandimento. Il rettangolo viene forzato alle
 proporzioni della finestra allungandone il lato corto, mai tagliando quello
-lungo, e funziona correttamente con il frattale ruotato. La modalità Julia
-veloce prende il trascinamento mentre è attiva, e lo restituisce all'uscita.
+lungo, e funziona correttamente con il frattale ruotato.
 
 **Passi fissi**, nello stesso sottomenu:
 
@@ -2187,20 +2396,6 @@ thread finisce una fase prima che qualcuno cominci la successiva; ciò che una
 fase calcola non viene usato come vicino al suo interno. I vicini sono allora
 gli stessi qualunque sia il numero di thread, e i 3000 render escono tutti
 uguali. Con un thread l'ordine è quello di sempre.
-
-Anche i filtri escono uguali. **3D** disegna una fascia di colonne per thread,
-e l'ombra di una colonna è portata dalla colonna due a destra nella riga sotto,
-quindi le ultime due colonne di una fascia leggono le prime due della fascia
-alla sua destra; prima ogni fascia leggeva lì copie della propria ultima
-colonna, e l'immagine cambiava lungo i bordi delle fasce con il numero di
-thread. Ora una fascia aspetta, riga per riga, ciò che la fascia alla sua
-destra ha disegnato lì, e le fasce girano ancora fianco a fianco. **Campo
-stellare** disegnava le sue stelle da un unico generatore casuale che ogni
-thread faceva avanzare insieme; ora ogni riga parte dal punto della sequenza
-che avrebbe raggiunto un solo thread che disegna l'intera immagine, quindi le
-stelle sono le stesse con qualunque numero di thread. Cambiano ancora da un
-avvio di XaoS al successivo, come hanno sempre fatto: il generatore prende il
-seme dall'orologio.
 
 **L'antialiasing** non è mai stato la causa, anche se tre esempi disegnati con
 esso — `circle`, `helloween` e `warriormask` — uscivano diversi da un render

@@ -62,6 +62,7 @@ struct image *create_image_lines(int width, int height, int nimages,
     img->width = width;
     img->height = height;
     img->nimages = nimages;
+    img->samples = 1;
     img->bytesperpixel = bytesperpixel(palette->type);
     img->palette = palette;
     img->currimage = 0;

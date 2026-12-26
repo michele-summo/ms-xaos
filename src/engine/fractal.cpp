@@ -29,6 +29,7 @@
 #include "config.h"
 #include "number_math.h"
 #include "filter.h"
+#include "layers.h"
 #include "cmplx.h"
 #include "plane.h"
 #include "timers.h"
@@ -124,6 +125,10 @@ combine_methods(void)
         s1 = &nosymmetry;
     if (!decomp_plain(&cfractalc, 1) && cfractalc.incoloringmode == 2)
         s2 = &nosymmetry;
+    /* The layers are each symmetric about something else, if about anything,
+     * and so is a trap. */
+    if (cfractalc.layered)
+        s1 = s2 = &nosymmetry;
     if (angle < 0) {
         angle = 360 - ((-angle) % 360);
     } else
@@ -200,6 +205,74 @@ combine_methods(void)
 
 void update_view(fractal_context *context) { set_view(context, &context->s); }
 
+/* The bailout polygon, worked out here so the inner loop does not have to.
+ * The apothem is the square root of the bailout, which puts a polygon's sides
+ * where the circle of the same bailout would be. */
+void prepare_bailout(fractal_context *c)
+{
+    int sides = 0;
+    number_t turn = 0;
+    switch (c->bailoutmode) {
+        case BAILOUT_TRIANGLE0: sides = 3; turn = 0; break;
+        case BAILOUT_TRIANGLE90: sides = 3; turn = N_PI / 2; break;
+        case BAILOUT_TRIANGLEM90: sides = 3; turn = -N_PI / 2; break;
+        case BAILOUT_TRIANGLE180: sides = 3; turn = N_PI; break;
+        case BAILOUT_HEXAGON0: sides = 6; turn = 0; break;
+        case BAILOUT_HEXAGON90: sides = 6; turn = N_PI / 2; break;
+        case BAILOUT_OCTAGON: sides = 8; turn = 0; break;
+        default: break;
+    }
+    c->bailoutsides = sides;
+    c->bailoutapothem = nsqrt(c->bailout);
+    c->bailoutloglogof = c->bailout;
+    c->bailoutloglog = c->bailout > 1 ? nlog(nlog(c->bailout)) : 0;
+    for (int k = 0; k < sides; k++) {
+        number_t t = turn + (number_t)k * 2 * N_PI / (number_t)sides;
+        c->bailoutnx[k] = ncos(t);
+        c->bailoutny[k] = nsin(t);
+    }
+}
+
+/* Whether a period may be looked for, and how near is one: about a pixel. */
+void prepare_periodicity(fractal_context *c, struct image *img)
+{
+    if (!c->periodicity)
+        return;
+    if (!c->currentformula->hasperiodicity || c->incoloringmode ||
+        !c->mandelbrot)
+        c->periodicity = 0;
+    else if (!c->plane)
+        c->periodicity_limit = (c->rs.mc - c->rs.nc) / (double)img->width;
+    else {
+        int x, y;
+        number_t xstep = ((c->rs.mc - c->rs.nc) / (double)img->width);
+        number_t ystep = ((c->rs.mc - c->rs.nc) / (double)img->height);
+        number_t xstep2 = ((c->rs.mc - c->rs.nc) / 5);
+        number_t ystep2 = ((c->rs.mc - c->rs.nc) / 5);
+
+        for (x = 0; x < 5; x++)
+            for (y = 0; y < 5; y++) {
+                number_t x1 = c->rs.mc + xstep2 * x;
+                number_t y1 = c->rs.mi + ystep2 * y;
+                number_t x2 = c->rs.mc + xstep2 * x + xstep;
+                number_t y2 = c->rs.mi + ystep2 * y + ystep;
+
+                recalculate(c->plane, &x1, &y1);
+                recalculate(c->plane, &x2, &y2);
+
+                x1 = myabs(x2 - x1);
+                y1 = myabs(y2 - y1);
+
+                if (x == y && x == 0)
+                    c->periodicity_limit = x1;
+                if (c->periodicity > x1)
+                    c->periodicity_limit = x1;
+                if (c->periodicity > y1)
+                    c->periodicity_limit = y1;
+            }
+    }
+}
+
 void set_fractalc(fractal_context *context, struct image *img)
 {
     update_view(context);
@@ -220,73 +293,18 @@ void set_fractalc(fractal_context *context, struct image *img)
      * corners and how sharply the smooth ones turn -- worked out here, once a
      * picture, rather than once a pixel. */
     color_change_prepare(&cfractalc);
+    prepare_bailout(&cfractalc);
+    prepare_periodicity(&cfractalc, img);
 
-    /* The bailout polygon, worked out here so the inner loop does not have to.
-     * The apothem is the square root of the bailout, which puts a polygon's
-     * sides where the circle of the same bailout would be. */
-    {
-        int sides = 0;
-        number_t turn = 0;
-        switch (cfractalc.bailoutmode) {
-            case BAILOUT_TRIANGLE0: sides = 3; turn = 0; break;
-            case BAILOUT_TRIANGLE90: sides = 3; turn = N_PI / 2; break;
-            case BAILOUT_TRIANGLEM90: sides = 3; turn = -N_PI / 2; break;
-            case BAILOUT_TRIANGLE180: sides = 3; turn = N_PI; break;
-            case BAILOUT_HEXAGON0: sides = 6; turn = 0; break;
-            case BAILOUT_HEXAGON90: sides = 6; turn = N_PI / 2; break;
-            case BAILOUT_OCTAGON: sides = 8; turn = 0; break;
-            default: break;
-        }
-        cfractalc.bailoutsides = sides;
-        cfractalc.bailoutapothem = nsqrt(cfractalc.bailout);
-        cfractalc.bailoutloglogof = cfractalc.bailout;
-        cfractalc.bailoutloglog =
-            cfractalc.bailout > 1 ? nlog(nlog(cfractalc.bailout)) : 0;
-        for (int k = 0; k < sides; k++) {
-            number_t t = turn + (number_t)k * 2 * N_PI / (number_t)sides;
-            cfractalc.bailoutnx[k] = ncos(t);
-            cfractalc.bailoutny[k] = nsin(t);
-        }
-    }
-
-    if (cfractalc.periodicity) {
-        if (!cformula.hasperiodicity || cfractalc.incoloringmode ||
-            !cfractalc.mandelbrot)
-            cfractalc.periodicity = 0;
-        else if (!cfractalc.plane)
-            cfractalc.periodicity_limit =
-                (context->rs.mc - context->rs.nc) / (double)img->width;
-        else {
-            int x, y;
-            number_t xstep =
-                ((context->rs.mc - context->rs.nc) / (double)img->width);
-            number_t ystep =
-                ((context->rs.mc - context->rs.nc) / (double)img->height);
-            number_t xstep2 = ((context->rs.mc - context->rs.nc) / 5);
-            number_t ystep2 = ((context->rs.mc - context->rs.nc) / 5);
-
-            for (x = 0; x < 5; x++)
-                for (y = 0; y < 5; y++) {
-                    number_t x1 = context->rs.mc + xstep2 * x;
-                    number_t y1 = context->rs.mi + ystep2 * y;
-                    number_t x2 = context->rs.mc + xstep2 * x + xstep;
-                    number_t y2 = context->rs.mi + ystep2 * y + ystep;
-
-                    recalculate(cfractalc.plane, &x1, &y1);
-                    recalculate(cfractalc.plane, &x2, &y2);
-
-                    x1 = myabs(x2 - x1);
-                    y1 = myabs(y2 - y1);
-
-                    if (x == y && x == 0)
-                        cfractalc.periodicity_limit = x1;
-                    if (cfractalc.periodicity > x1)
-                        cfractalc.periodicity_limit = x1;
-                    if (cfractalc.periodicity > y1)
-                        cfractalc.periodicity_limit = y1;
-                }
-        }
-    }
+    /* Several layers, a trap or a transparency palette: every pixel goes
+     * through calculate_layered. Nothing else ever does. */
+    cfractalc.layered = layers_needed(context, img->palette);
+    if (cfractalc.layered)
+        layers_prepare(context, img);
+    /* A thin line can cross an area without touching the points it would be
+     * guessed from. */
+    if (layers_edged(context, img) > 0)
+        cfractalc.range = 0;
 
     combine_methods();
 
@@ -296,24 +314,8 @@ void set_fractalc(fractal_context *context, struct image *img)
     if (cursymmetry.ysym == (number_t)INT_MAX)
         cursymmetry.ysym = cfractalc.rs.mi + INT_MAX;
 
-    /* The smooth loop for the smooth modes, and for the other two fbm modes
-     * outside when their marks are sized by the smooth count, which only
-     * this loop works out; and the same for the tessellation modes, but for
-     * tessellation alone always, since the angle and zmag of z read past the
-     * bailout need it to run on without the edges of the iterations. */
-    if ((cfractalc.coloringmode == OutColormodeType::ColOut_smooth ||
-         cfractalc.coloringmode == OutColormodeType::ColOut_smooth_log ||
-         cfractalc.coloringmode == OutColormodeType::ColOut_fbm_smooth ||
-         ((cfractalc.coloringmode == OutColormodeType::ColOut_fbm_iter ||
-           cfractalc.coloringmode == OutColormodeType::ColOut_fbm) &&
-          cfractalc.outfbmscaling == FBM_SCALE_SMOOTH) ||
-         cfractalc.coloringmode == OutColormodeType::ColOut_tessell_smooth ||
-         cfractalc.coloringmode == OutColormodeType::ColOut_tessell ||
-         (cfractalc.coloringmode == OutColormodeType::ColOut_tessell_iter &&
-          cfractalc.outtessellscaling == FBM_SCALE_SMOOTH)) &&
-        cformula.smooth_calculate != NULL &&
-        (cpalette.type &
-         (TRUECOLOR | TRUECOLOR16 | TRUECOLOR24 | GRAYSCALE | LARGEITER))) {
+    if (wants_smooth(&cfractalc, &cpalette) &&
+        cformula.smooth_calculate != NULL) {
         cfractalc.calculate[0] = cformula.smooth_calculate;
         if (cformula.smooth_calculate_periodicity && cfractalc.periodicity)
             cfractalc.calculate[1] = cformula.smooth_calculate_periodicity;
@@ -394,7 +396,18 @@ int fractal_palette_cell(fractal_context *context, struct image *img,
         serviced = size;
     }
 
+    /* The layer being edited, by itself: it is its palette that is probed. */
+    struct fractal_layers *layers = context->layers;
+    context->layers = NULL;
     set_fractalc(context, img);
+    context->layers = layers;
+    if (cfractalc.layered) {
+        struct palette served = *img->palette;
+        served.type = SMALLITER;
+        served.pixels = service;
+        *cell = layered_palette_cell(x, y, &served);
+        return *cell >= 0;
+    }
     struct palette real = cpalette;
     cpalette.type = SMALLITER;
     cpalette.pixels = service;
@@ -542,6 +555,23 @@ fractal_context *make_fractalc(const int formula, float wi, float he)
     new_ctxt->outtessellfrequency = 8;
     new_ctxt->outtessellscaling = FBM_SCALE_FIXED;
     new_ctxt->outtessellfactor = 1;
+    /* An orbit trap about the origin, which is where most orbits pass; the
+     * transparency palette off, and as long as the palette editor's when it
+     * is turned on, so that a stop stands over a colour. */
+    new_ctxt->trapshape = TRAP_POINT;
+    new_ctxt->trapx = new_ctxt->trapy = 0;
+    new_ctxt->trapsize = TRAP_SIZE;
+    new_ctxt->traprotation = 0;
+    new_ctxt->trapwhich = TRAP_CLOSEST;
+    new_ctxt->trapwidth = 0;
+    new_ctxt->trapskip = 0;
+    new_ctxt->trapcolor = TRAP_DISTANCE;
+    new_ctxt->trapimage = 0;
+    new_ctxt->trapresolution = TRAPIMAGE_DRAWN;
+    new_ctxt->alphacount = 0;
+    new_ctxt->alphalength = ALPHA_LENGTH;
+    new_ctxt->alphashift = 0;
+    new_ctxt->alphainside = 100;
     new_ctxt->pndefault = 0;
     new_ctxt->newtonmodesffe = 0;
     new_ctxt->newtonconvergence = 1E-6;

@@ -116,7 +116,8 @@ static int adaptive_frame(struct uih_context *c, int aliasnum, int adaptive)
         return 0;
     }
     int n = adaptive_antialias(c->zengine, anti->image, adaptive,
-                               ADAPTIVE_BUSY_CODES, antialias_linear,
+                               ADAPTIVE_BUSY_CODES,
+                               antialias_linear && !c->layers->transparent,
                                adaptive_pass, c);
     if (n < 0) {
         uih_error(c, TR("Error", "Adaptive antialiasing needs a truecolor "
@@ -328,7 +329,9 @@ int uih_renderanimation(struct uih_context *gc1, const char *basename,
             newline = 1;
             newimage = 0;
             if (uih->recalculatemode > 0) {
-                if (slowmode)
+                /* no point is kept from a frame of another size while a layer
+                 * draws its edges: see layers_edged */
+                if (slowmode || layers_edged(uih->fcontext, uih->image) > 0)
                     uih_newimage(uih), uih->fcontext->version++;
             }
             if (antialias && !uih->filter[aliasnum]) {
@@ -362,7 +365,8 @@ int uih_renderanimation(struct uih_context *gc1, const char *basename,
                 curframe.angle = uih->fcontext->angle;
                 curframe.name = s;
                 curframe.newimage = newimage;
-                const char *r = writeimage(s, uih->image, NULL);
+                const char *r = writeimage(s, uih->image, NULL,
+                                           uih->layers->transparent);
                 if (r != NULL)
                     uih_error(uih, r);
                 uih_displayed(uih);
@@ -378,7 +382,7 @@ int uih_renderanimation(struct uih_context *gc1, const char *basename,
             sprintf(t, "%s%06i.%s", basename, framenum, extension);
 #ifdef _WIN32
             // No symlinks on windows, so just save another copy
-            writeimage(t, uih->image, NULL);
+            writeimage(t, uih->image, NULL, uih->layers->transparent);
 #else
             // On Unix, save a symlink.
             const char *link_target;
@@ -420,6 +424,9 @@ int uih_renderanimation(struct uih_context *gc1, const char *basename,
     uih_freecontext(uih);
     destroy_image(img);
     destroypalette(pal);
+    /* the threads have gone by its user formulas */
+    if (gc)
+        uih_layers_resync(gc);
     if (interrupt)
         error(TR("Error", "Calculation interrupted"));
     else {

@@ -66,7 +66,7 @@
         iter += far_k;                                                         \
         beyond = far_m >= far_b &&                                             \
                  smooth_count_far(cfractalc.maxiter - iter + far_k, far_s,     \
-                                  far_m, far_t, smoothed);                     \
+                                  far_m, far_t, smoothed, cfractalc);          \
         if (!beyond && far_k) {                                                \
             smoothed = smooth_count_near(cfractalc.maxiter - iter, far_s0,     \
                                          far_m0, far_t);                       \
@@ -596,138 +596,133 @@ periodicity:
 #undef PCHECK
 #endif
 
-#ifndef SMOOTHMODE
-#ifdef JULIA
-static void JULIA(struct image *image, number_t pre, number_t pim)
-{
-    int i, i1, i2, j, x, y;
-    unsigned char iter, itmp2, itmp;
-    number_t rp = 0, ip = 0;
-    number_t zre, zim, im, xdelta, ydelta, range, rangep;
-    number_t xstep, ystep;
-    unsigned char *queue[QMAX];
-    unsigned char **qptr;
-    unsigned char *addr, **addr1 = image->currlines;
-#ifdef STATISTICS
-    int guessed = 0, unguessed = 0, iters = 0;
-#endif
-    VARIABLES;
-    range = (number_t)RANGE;
-    rangep = range * range;
 
-    xdelta = image->width / (RMAX - RMIN);
-    ydelta = image->height / (IMAX - IMIN);
-    xstep = (RMAX - RMIN) / image->width;
-    ystep = (IMAX - IMIN) / image->height;
-    init_julia(image, rangep, range, xdelta, ystep);
-    for (i2 = 0; i2 < 2; i2++)
-        for (i1 = 0; i1 < image->height; i1++) {
-            if (i1 % 2)
-                i = image->height / 2 - i1 / 2;
-            else
-                i = image->height / 2 + i1 / 2 + 1;
-            if (i >= image->height)
-                continue;
-            im = IMIN + (i + 0.5) * ystep;
-            for (j = (i + i2) & 1; j < image->width; j += 2) {
-                STAT(total2++);
-                addr = addr1[i] + j;
-                if (*addr != NOT_CALCULATED)
-                    continue;
-                x = j;
-                y = i;
-                if (y > 0 && y < image->height - 1 && *(addr + 1) && x > 0 &&
-                    x < image->width - 1) {
-                    if ((iter = *(addr + 1)) != NOT_CALCULATED &&
-                        iter == *(addr - 1) && iter == addr1[y - 1][x] &&
-                        iter == addr1[y + 1][x]) {
-                        *addr = *(addr + 1);
-                        continue;
-                    }
-                }
-                zim = im;
-                zre = RMIN + (j + 0.5) * xstep;
-                iter = (unsigned char)0;
-                qptr = queue;
-                ip = (zim * zim);
-                rp = (zre * zre);
-                INIT;
-                while (1) {
-                    if (*addr != NOT_CALCULATED
-#ifdef SAG
-                        && (*addr == INPROCESS ||
-                            (*addr != (unsigned char)1 &&
-                             (itmp2 = *(addr + 1)) != NOT_CALCULATED &&
-                             ((itmp2 != (itmp = *(addr - 1)) &&
-                               itmp != NOT_CALCULATED) ||
-                              (itmp2 != (itmp = *((addr1[y + 1]) + x)) &&
-                               itmp != NOT_CALCULATED) ||
-                              (itmp2 != (itmp = *((addr1[y - 1]) + x)) &&
-                               itmp != NOT_CALCULATED))))
+#ifndef SMOOTHMODE
+/* The same calculation handing back the orbit instead of a colour, for the
+ * layers and the orbit traps; see layers.h. It goes by the context it is given
+ * and not by the picture's, since a layer may have a calculation of its own:
+ * cfractalc in here, and in every macro above, is that one.
+ *
+ * One loop with the questions asked inside it, not the four unrolled ones
+ * above: what is asked for does not change within a pixel, so the answers are
+ * predicted, and beside a trap they cost nothing. */
+#define ORBIT_NAME2(calc) calc##_orbit
+#define ORBIT_NAME(calc) ORBIT_NAME2(calc)
+#ifdef SMOOTH
+#ifdef CUSTOMSAVEZMAG
+#define ORBITSAVE CUSTOMSAVEZMAG
+#else
+#define ORBITSAVE szmag = bailout_measure(zre, zim, rp, ip)
 #endif
-                    ) {
-                        if (*addr == INPROCESS || *addr == INSET) {
-                            *qptr = addr;
-                            qptr++;
-                            STAT(guessed++);
-                            goto inset;
-                        }
-                        STAT(guessed++);
-                        iter = *addr;
-                        goto outset;
-                    }
-#ifdef STATISTICS
-                    if (*addr != NOT_CALCULATED)
-                        unguessed++;
 #endif
-                    if (*addr != INPROCESS) {
-                        *qptr = addr;
-                        qptr++;
-                        *addr = INPROCESS;
-                        if (qptr >= queue + QMAX)
-                            goto inset;
+static void ORBIT_NAME(CALC)(number_t zre, number_t zim, number_t pre,
+                             number_t pim,
+                             const struct fractal_context &cfractalc,
+                             struct orbit &orbit)
+{
+    const unsigned int passes = cfractalc.maxiter;
+    unsigned int iter = passes;
+    /* where the orbit was span passes ago, to tell a period by */
+    number_t r1 = INFINITY, s1 = INFINITY;
+    unsigned int span = 8, left = 8;
+#ifdef RPIP
+    number_t rp = 0, ip = 0;
+#endif
+#ifdef SMOOTH
+    number_t szmag = 0;
+    const int smooth = orbit.smooth;
+#endif
+    const int periodic = orbit.periodic, ntraps = orbit.ntraps;
+    orbit.inperiod = orbit.smoothed = 0;
+    for (int k = 0; k < ntraps; k++)
+        trap_clear(orbit.hits[k]);
+    VARIABLES;
+    INIT;
+    /* Where the orbit starts is a point of it, as long as it is the pixel's:
+     * most formulas start there, one pass on from the nought the books start
+     * from. One that starts from the same place for every pixel has nothing
+     * to say by it. */
+    if (ntraps && (zre == orbit.px ||
+                   (cfractalc.mandelbrot && zre == orbit.px + cfractalc.bre)) &&
+        (zim == orbit.py ||
+         (cfractalc.mandelbrot && zim == orbit.py + cfractalc.bim)))
+        for (int k = 0; k < ntraps; k++)
+            trap_see(orbit.traps[k], orbit.hits[k], 0, zre, zim);
+    if (PRETEST)
+        iter = 0;
+    else {
+#ifdef RPIP
+        rp = zre * zre;
+        ip = zim * zim;
+#endif
+        if (BTEST && iter) {
+            do {
+#ifdef SMOOTH
+                if (smooth) {
+                    ORBITSAVE;
+                }
+#endif
+                FORMULA;
+                iter--;
+                for (int k = 0; k < ntraps; k++)
+                    trap_see(orbit.traps[k], orbit.hits[k], passes - iter,
+                             zre, zim);
+                if (periodic) {
+                    if (abs_less_than(r1 - zre, cfractalc.periodicity_limit) &&
+                        abs_less_than(s1 - zim, cfractalc.periodicity_limit)) {
+                        orbit.inperiod = 1;
+                        iter = 0;
+                        break;
                     }
-                    STAT(iters++);
-                    FORMULA;
-                    ip = (zim * zim);
-                    rp = (zre * zre);
-                    if (greater_than(rp + ip, RANGE) || !(BTEST))
-                        goto outset;
-                    x = (int)((zre - RMIN) * xdelta);
-                    y = (int)((zim - IMIN) * ydelta);
-                    addr = addr1[y] + x;
-                    if ((itmp = *(addr + 1)) != NOT_CALCULATED &&
-                        itmp == *(addr - 1) && itmp == addr1[y - 1][x] &&
-                        itmp == addr1[y + 1][x]) {
-                        *addr = *(addr + 1);
+                    if (!--left) {
+                        r1 = zre;
+                        s1 = zim;
+                        left = span *= 2;
                     }
                 }
-            inset:
-                while (qptr > queue) {
-                    qptr--;
-                    **qptr = INSET;
-                }
-                continue;
-            outset:
-                y = image->palette->size;
-                while (qptr > queue) {
-                    qptr--;
-                    iter++;
-                    if ((int)iter >= y)
-                        iter = (unsigned char)1;
-                    **qptr = iter;
-                }
-            }
+            } while (BTEST && iter);
         }
-#ifdef STATISTICS
-    printf("guessed %i, unguessed %i, iterations %i\n", guessed, unguessed,
-           iters);
-    guessed2 += guessed;
-    unguessed2 += unguessed;
-    iters2 += iters;
+    }
+    const number_t endre = zre, endim = zim;
+    const unsigned int end = iter;
+    orbit.pre = pre;
+    orbit.pim = pim;
+    orbit.inside = !end;
+    POSTCALC;
+    orbit.zre = zre;
+    orbit.zim = zim;
+    orbit.iter = passes - iter;
+    orbit.sre = endre;
+    orbit.sim = endim;
+#ifdef SMOOTH
+    /* the smooth count, as SMOOTHOUTPUT works it out */
+    if (smooth && end) {
+        number_t smoothed = 0;
+        int beyond = 0;
+        zre = endre;
+        zim = endim;
+        iter = end;
+        smooth_tau = -1;
+        SMOOTHBEYOND(beyond, smoothed);
+        orbit.sre = zre;
+        if (!beyond) {
+            PRESMOOTH;
+            smoothed = smooth_count_near(passes - iter, szmag, zre,
+                                         SMOOTHTHRESHOLD);
+            smooth_tau_near(szmag, zre, SMOOTHTHRESHOLD);
+        }
+        orbit.sim = zim;
+        orbit.count = smoothed;
+        orbit.tau = smooth_tau;
+        orbit.degree = smooth_degree;
+        orbit.smoothed = 1;
+    }
 #endif
+    orbit.passes = passes - end;
 }
-#endif
+#undef ORBIT_NAME
+#undef ORBIT_NAME2
+#undef ORBITSAVE
 #endif
 
 #undef FORMULALOOP
@@ -756,7 +751,6 @@ static void JULIA(struct image *image, number_t pre, number_t pim)
 #undef SMOOTH
 #undef SMOOTHMODE
 #undef RANGE
-#undef JULIA
 #undef PERI
 #undef SPERI
 #undef INIT
