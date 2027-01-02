@@ -189,6 +189,15 @@ endif()
 # set c++ flags
 set(CMAKE_CXX_STANDARD 17)
 
+# A multiplication and the addition after it are rounded one at a time. Where the
+# processor can do the two at once (Apple Silicon, and the Linux compilers that
+# build for x86-64-v3), the compiler joins them unless it is told not to, and the
+# last bit comes out another: the same position would not be the same picture on
+# every machine, and the tests that go by the bit would fail there.
+if(NOT MSVC)
+   add_compile_options(-ffp-contract=off)
+endif()
+
 # the include and link paths
 include_directories(
    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine
