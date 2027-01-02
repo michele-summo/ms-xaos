@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Tradução do [guia em inglês](ms-xaos-guide.md) da versão 3.2. Onde
+> Tradução do [guia em inglês](ms-xaos-guide.md) da versão 3.2.1. Onde
 > diferirem, a referência é o original em inglês.
 
 Um fork do [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tudo o que o
@@ -1794,11 +1794,15 @@ onde as cores dos seus dois lados são iguais por acaso. A cor verdadeira e a
 imagem de uma armadilha orbital não são lidas da paleta e reconhecem-se pelas
 suas cores, onde mudam de repente, seja qual for a definição.
 
-A espessura é em píxeis da imagem terminada, a mesma em qualquer ampliação e
-com qualquer antialiasing ou sem ele: o antialiasing só suaviza as linhas.
-Durante um zoom as linhas crescem e encolhem com a imagem, são desenhadas de
-novo quando chegam ao dobro ou a dois terços da espessura, e mais uma vez
-quando a vista para.
+A espessura é em píxeis de uma imagem terminada de 1920 píxeis no lado mais
+comprido, Full HD, a mesma em qualquer ampliação e com qualquer antialiasing ou
+sem ele: o antialiasing só suaviza as linhas. Em qualquer outra resolução as
+linhas são mais grossas ou mais finas em proporção, para que a imagem tenha o
+mesmo aspeto: uma espessura de `4` são oito píxeis a 3840 por 2160 e dois numa
+janela de 960 por 540. Nem por isso descem abaixo de um píxel, por isso uma
+espessura de `1` continua a ser um píxel numa imagem pequena. Durante um zoom
+as linhas crescem e encolhem com a imagem, são desenhadas de novo quando chegam
+ao dobro ou a dois terços da espessura, e mais uma vez quando a vista para.
 
 Entre as linhas não há nada: veem-se as camadas de baixo, ou o fundo, ou, com
 **Vista → Camadas → Transparente**, o xadrez, e a imagem guardada é

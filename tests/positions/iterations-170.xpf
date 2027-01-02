@@ -1,0 +1,7 @@
+; 170 iterations are what a saved position leaves out: read as any other number
+; the one saved from this would draw another picture.
+(initstate)
+(maxiter 170)
+(defaultpalette 0)
+(outcoloring 1)
+(view -0.7436 0.1318 0.004 0.004)

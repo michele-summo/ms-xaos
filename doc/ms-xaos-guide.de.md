@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Übersetzung der [englischen Anleitung](ms-xaos-guide.md) der Version 3.2. Wo
+> Übersetzung der [englischen Anleitung](ms-xaos-guide.md) der Version 3.2.1. Wo
 > sie voneinander abweichen, gilt das englische Original.
 
 Ein Fork von [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Alles, was das
@@ -1902,11 +1902,16 @@ Farben auf ihren beiden Seiten zufällig gleich sind. Echtfarben und das Bild
 einer Orbitfalle werden nicht aus der Palette gelesen und werden an ihren
 Farben erkannt, wo sie auf einmal wechseln, wie sie auch eingestellt ist.
 
-Die Dicke gilt in Pixeln des fertigen Bildes, gleich bei jeder Vergrößerung und
-mit jedem Antialiasing oder ohne: das Antialiasing glättet die Linien nur.
-Während eines Zooms wachsen und schrumpfen die Linien mit dem Bild, werden neu
-gezeichnet, wenn sie doppelt so dick oder zwei Drittel so dick sind, und noch
-einmal, wenn die Ansicht ruht.
+Die Dicke gilt in Pixeln eines fertigen Bildes mit 1920 Pixeln auf der längeren
+Seite, Full HD, gleich bei jeder Vergrößerung und mit jedem Antialiasing oder
+ohne: das Antialiasing glättet die Linien nur. Bei jeder anderen Auflösung sind
+die Linien im Verhältnis dicker oder dünner, damit das Bild gleich aussieht:
+eine Dicke von `4` sind acht Pixel bei 3840 mal 2160 und zwei in einem Fenster
+von 960 mal 540. Dünner als ein Pixel werden sie dadurch nicht, also bleibt
+eine Dicke von `1` auch in einem kleinen Bild ein Pixel. Während eines Zooms
+wachsen und schrumpfen die Linien mit dem Bild, werden neu gezeichnet, wenn sie
+doppelt so dick oder zwei Drittel so dick sind, und noch einmal, wenn die
+Ansicht ruht.
 
 Zwischen den Linien ist nichts: die Ebenen darunter scheinen durch, oder der
 Hintergrund, oder, mit **Ausschnitt → Ebenen → Transparent**, das Schachbrett,

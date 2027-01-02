@@ -1678,24 +1678,36 @@ static void test_julia_window(void)
     free_fractalc(high);
 }
 
-/* The points a line is wide across the real axis at two, where the second
- * iteration of a count begins, in a picture 200 of the finished one's pixels
- * wide of as much of the plane as is asked for; nought if it is not one line
- * or there is anything beside it. */
-static int line_width(struct fractal_context *c, number_t range, int samples)
+/* The thickness to ask for to have so many pixels of it in a picture of the
+ * test's own size: what is asked for is what one of EDGE_FULL_SIZE has. */
+static number_t edge_of(number_t pixels, int longer = 200)
 {
-    const int width = picture.width, height = picture.height, n = 200 * samples;
+    return pixels * EDGE_FULL_SIZE / longer;
+}
+
+/* The points a line is wide across the real axis at two, where the second
+ * iteration of a count begins, in a picture of the finished one's pixels
+ * given, 200 by 150 unless told, of as much of the plane across as is asked
+ * for; nought if it is not one line or there is anything beside it. */
+static int line_width(struct fractal_context *c, number_t range, int samples,
+                      int across = 200, int down = 150)
+{
+    const int width = picture.width, height = picture.height;
+    const int n = across * samples;
     picture.width = n;
-    picture.height = n * 3 / 4;
+    picture.height = down * samples;
     picture.samples = samples;
     c->s.cr = 2;
     c->s.ci = 0;
     c->s.rr = range;
-    c->s.ri = range * 3 / 4;
+    c->s.ri = range * down / across;
     set_fractalc(c, &picture);
     int first = -1, last = -1, there = 0;
-    for (int i = 0; i < n; i++)
-        if (calculate_layered(c->rs.nc + i * range / n, 0) != 0) {
+    /* of a large one the middle */
+    const int from = across > 200 ? n / 2 - 100 * samples : 0;
+    for (int i = from; i < n - from; i++)
+        if (calculate_layered(c->rs.nc + i * (c->rs.mc - c->rs.nc) / n, 0) !=
+            0) {
             first = first < 0 ? i : first;
             last = i;
             there++;
@@ -1743,7 +1755,7 @@ static void test_edges(void)
     c->inedge = 0;
     int good = 1, more = 1, before = 0;
     for (int edge = 1; edge <= 16; edge *= 2) {
-        c->outedge = edge;
+        c->outedge = edge_of(edge);
         for (int samples = 1; samples <= 4; samples *= 2)
             for (number_t range = 1; range > (number_t)1e-7; range /= 64) {
                 const int w = line_width(c, range, samples);
@@ -1755,9 +1767,28 @@ static void test_edges(void)
     }
     check(good, "an edge is as thick as asked for, at any size and sampling");
     check(more, "and thicker the more is asked for");
-    c->outedge = (number_t)2.5;
+    c->outedge = edge_of((number_t)2.5);
     check(abs(line_width(c, 1, 4) - 10) <= 1, "in parts of a pixel too");
-    c->outedge = 4;
+    /* the same picture at any size has the same lines */
+    good = more = 1;
+    static const int sizes[][2] = {{640, 480},   {1280, 720},  {1920, 1080},
+                                   {1080, 1920}, {2560, 1440}, {3000, 3000},
+                                   {3840, 2160}, {2160, 3840}, {7680, 4320}};
+    for (const auto &size : sizes)
+        for (int edge = 1; edge <= 4; edge *= 2)
+            for (int samples = 1; samples <= 4; samples *= 2) {
+                c->outedge = edge;
+                const int longer = size[0] > size[1] ? size[0] : size[1];
+                const int w = line_width(c, 1, samples, size[0], size[1]);
+                const double as = edge * samples * (double)longer / 1920;
+                if (as >= samples)
+                    good &= fabs(w - as) <= 1.5;
+                else
+                    more &= abs(w - samples) <= 1;
+            }
+    check(good, "an edge is as thick for its picture at any resolution");
+    check(more, "but never under a pixel for that");
+    c->outedge = edge_of(4);
     /* the points a zoom adds: as thick as those it keeps */
     set_colouring(c, OutColormodeType::ColOut_iter, 0);
     good = 1;
@@ -1797,7 +1828,7 @@ static void test_edges(void)
               calculate_layered((number_t)2.1, 0) == below,
           "between the edges of a layer is the one under it");
     c->outedge = 0;
-    under->outedge = 4;
+    under->outedge = edge_of(4);
     check(layers_edged(c, &picture) > 0,
           "and one that is not the edited one has edges too");
     c->layers->layer[0].visible = 0;
@@ -1861,7 +1892,7 @@ static void test_edge_values(void)
     c->layers = stack(1, 0);
     c->layers->transparent = 1;
     c->incoloringmode = 0;
-    c->outedge = 4;
+    c->outedge = edge_of(4, ACROSS);
     const number_t cr = (number_t)-1.1, ci = (number_t)0.9, range = 1;
 
     /* at one, iter has all its bands */
@@ -1900,7 +1931,7 @@ static void test_edge_values(void)
                   what);
         }
     c->inedge = 0;
-    c->outedge = 4;
+    c->outedge = edge_of(4, ACROSS);
     /* and where the colours all but stand still there are none, count or no
      * count */
     for (int m : {0, 7, 9, 11, 18}) {
@@ -1977,7 +2008,7 @@ static void test_edge_values(void)
         c->s.rr = c->s.ri = (number_t)0.05;
         unsigned int with[200];
         int full = 1, near = 0;
-        c->outedge = 4;
+        c->outedge = edge_of(4, ACROSS);
         set_fractalc(c, &picture);
         for (int j = 0; j < 200; j++)
             with[j] = calculate_layered(
@@ -1999,7 +2030,7 @@ static void test_edge_values(void)
     }
     /* any change at all is an edge at nought */
     set_colouring(c, OutColormodeType::ColOut_iter_plus_imag, 0);
-    c->outedge = 4;
+    c->outedge = edge_of(4, ACROSS);
     c->outedgeleast = 0;
     check(drawn(edges_drawn(c, &palettes[0], 3, (number_t)1.0007, 1)) ==
               ACROSS * ACROSS,
@@ -2017,7 +2048,7 @@ static void test_edge_values(void)
     layers_prepare(c, &picture);
     const unsigned int up = calculate_layered(3, (number_t)0.1),
                        down = calculate_layered(3, (number_t)-0.1);
-    c->outedge = 4;
+    c->outedge = edge_of(4, ACROSS);
     set_fractalc(c, &picture);
     int kept = up != down;
     for (int j = -1; j <= 1; j++) {

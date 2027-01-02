@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Traduzione della [guida in inglese](ms-xaos-guide.md) della versione 3.2.
+> Traduzione della [guida in inglese](ms-xaos-guide.md) della versione 3.2.1.
 > Dove le due differiscono, fa fede l'originale inglese.
 
 Un fork di [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tutto ciò che fa
@@ -1842,11 +1842,16 @@ per caso uguali. Il colore reale e l'immagine di una trappola orbitale non sono
 letti dalla tavolozza e si riconoscono dai colori, dove cambiano di colpo,
 qualunque sia l'impostazione.
 
-Lo spessore è in pixel dell'immagine finita, lo stesso a ogni ingrandimento e
-con qualunque antialiasing o senza: l'antialiasing rende solo più morbide le
-linee. Durante uno zoom le linee crescono e calano con l'immagine, sono
-ridisegnate quando arrivano al doppio o a due terzi dello spessore, e ancora
-una volta quando la vista si ferma.
+Lo spessore è in pixel di un'immagine finita di 1920 pixel sul lato più lungo,
+il Full HD, lo stesso a ogni ingrandimento e con qualunque antialiasing o
+senza: l'antialiasing rende solo più morbide le linee. A ogni altra risoluzione
+le linee sono più spesse o più sottili in proporzione, così che l'immagine
+appaia uguale: uno spessore di `4` è di otto pixel a 3840 per 2160 e di due in
+una finestra di 960 per 540. Per questo non scendono mai sotto un pixel, quindi
+uno spessore di `1` resta di un pixel in un'immagine piccola. Durante uno zoom
+le linee crescono e calano con l'immagine, sono ridisegnate quando arrivano al
+doppio o a due terzi dello spessore, e ancora una volta quando la vista si
+ferma.
 
 Fra le linee non c'è nulla: si vedono i livelli sotto, o lo sfondo, oppure, con
 **Vista → Livelli → Trasparente**, la scacchiera, e lì l'immagine salvata è

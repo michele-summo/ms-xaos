@@ -658,6 +658,19 @@ static void save_state(struct uih_context *uih)
     if (s->fcontext->bailoutmode != uih->fcontext->bailoutmode)
         save_intc(uih, "bailoutmode", uih->fcontext->bailoutmode),
             s->fcontext->bailoutmode = uih->fcontext->bailoutmode;
+    /* Which true colour comes before the mode: after a mode 10 it would read as
+     * the true colour of the positions from before there were more modes, see
+     * uih_setintcolor. */
+    if ((uih->fcontext->incoloringmode == INCOLORING_TRUECOLOR || s->mode >= UIH_SAVEALL ||
+         uih->layers->count > 1) &&
+        s->fcontext->intcolor != uih->fcontext->intcolor)
+        save_intc(uih, "intcoloring", uih->fcontext->intcolor),
+            s->fcontext->intcolor = uih->fcontext->intcolor;
+    if ((uih->fcontext->coloringmode == OutColormodeType::ColOut_True_color || s->mode >= UIH_SAVEALL ||
+         uih->layers->count > 1) &&
+        s->fcontext->outtcolor != uih->fcontext->outtcolor)
+        save_intc(uih, "outtcoloring", uih->fcontext->outtcolor),
+            s->fcontext->outtcolor = uih->fcontext->outtcolor;
     if (uih->save || s->fcontext->coloringmode != uih->fcontext->coloringmode)
         save_intc(uih, "outcoloring", uih->fcontext->coloringmode.AsInt()),
             s->fcontext->coloringmode = uih->fcontext->coloringmode;
@@ -821,16 +834,6 @@ static void save_state(struct uih_context *uih)
         s->fcontext->outdecomprotation = uih->fcontext->outdecomprotation;
         s->fcontext->outdecompradial = uih->fcontext->outdecompradial;
     }
-    if ((s->fcontext->incoloringmode == INCOLORING_TRUECOLOR || s->mode >= UIH_SAVEALL ||
-         uih->layers->count > 1) &&
-        s->fcontext->intcolor != uih->fcontext->intcolor)
-        save_intc(uih, "intcoloring", uih->fcontext->intcolor),
-            s->fcontext->intcolor = uih->fcontext->intcolor;
-    if ((s->fcontext->coloringmode == OutColormodeType::ColOut_True_color || s->mode >= UIH_SAVEALL ||
-         uih->layers->count > 1) &&
-        s->fcontext->outtcolor != uih->fcontext->outtcolor)
-        save_intc(uih, "outtcoloring", uih->fcontext->outtcolor),
-            s->fcontext->outtcolor = uih->fcontext->outtcolor;
     if (s->fcontext->incolorfun != uih->fcontext->incolorfun)
         save_intc(uih, "incolorfun", uih->fcontext->incolorfun),
             s->fcontext->incolorfun = uih->fcontext->incolorfun;
@@ -1156,7 +1159,7 @@ int uih_save_enable(struct uih_context *uih, xio_file f, int mode)
     s->fcontext->bre = s->fcontext->bim = 0;
     s->fcontext->currentformula = NULL;
     s->fcontext->periodicity = 1;
-    s->fcontext->maxiter = 170;
+    s->fcontext->maxiter = SAVED_MAX_ITER;
     s->fcontext->bailout = 4;
     s->fcontext->coloringmode = OutColormodeType::ColOut_iter;
     s->fcontext->incoloringmode = 0;

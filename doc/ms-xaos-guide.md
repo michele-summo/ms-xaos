@@ -2,7 +2,7 @@
 
 A fork of [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Everything the
 original does, it still does; this describes what has been added or changed,
-and why. Version 3.2.
+and why. Version 3.2.1.
 
 ## Two binaries
 
@@ -1738,10 +1738,15 @@ either side of it happen to be the same. True colour and the picture of an
 orbit trap are not read from the palette and are told by their colours, where
 they change at once, whatever it is set to.
 
-The thickness is in pixels of the finished picture, the same at every zoom and
-with any antialiasing or none: the antialiasing only smooths the lines. While a
-zoom runs the lines grow and shrink with the picture, are drawn anew when they
-are twice as thick or two thirds, and once more when the view rests.
+The thickness is in pixels of a finished picture 1920 pixels long on its longer
+side, Full HD, the same at every zoom and with any antialiasing or none: the
+antialiasing only smooths the lines. At any other resolution the lines are
+thicker or thinner in proportion, so that the picture looks the same: a
+thickness of `4` is eight pixels at 3840 by 2160, and two in a 960 by 540
+window. They do not get thinner than a pixel for that, so one of `1` is still a
+pixel in a small picture. While a zoom runs the lines grow and shrink with the
+picture, are drawn anew when they are twice as thick or two thirds, and once
+more when the view rests.
 
 Between the lines there is nothing: the layers under show through, or the
 background, or, with **View → Layers → Transparent**, the chequerboard, and the

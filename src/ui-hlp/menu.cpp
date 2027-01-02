@@ -2225,6 +2225,7 @@ static void uih_newtonmodesffesw(struct uih_context *c)
 static void uih_newfractal(struct uih_context *c)
 {
     uih_initstate(c);
+    uih_setmaxiter(c, DEFAULT_MAX_ITER);
     uih_setpndefault(c, 1);
 }
 

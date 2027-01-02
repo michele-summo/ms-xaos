@@ -407,17 +407,18 @@ bailout_threshold_of(const struct fractal_context &cfractalc)
     //return (cfractalc.coloringmode == OutColormodeType::ColOut_iter          \                                 \
                 ? cpalette.pixels[(iter % (cpalette.size - 1)) + 1]            \
                 : color_output(zre, zim, iter))
+/* True colour is asked for here and not in OUTPUT: the smooth loops end with
+ * this one, and with a smooth mode outside the inside came out as one colour. */
 #define INOUTPUT()                                                             \
     STAT(niter1 += iter; ninside2++);                                          \
-    return (cfractalc.incoloringmode                                           \
+    return (cfractalc.incoloringmode == INCOLORING_TRUECOLOR                   \
+                ? truecolor_output(zre, zim, pre, pim, cfractalc.intcolor, 1)  \
+            : cfractalc.incoloringmode                                         \
                 ? incolor_output(zre, zim, pre, pim, iter)                     \
                 : cpalette.pixels[0])
 
 #define OUTPUT()                                                               \
     if (iter >= (unsigned int)cfractalc.maxiter) {                             \
-        if (cfractalc.incoloringmode == INCOLORING_TRUECOLOR)                                    \
-            return (                                                           \
-                truecolor_output(zre, zim, pre, pim, cfractalc.intcolor, 1));  \
         INOUTPUT();                                                            \
     } else {                                                                   \
         if (cfractalc.coloringmode == OutColormodeClass::ColOut_True_color)                                      \
@@ -2518,10 +2519,7 @@ void orbit_paint(const struct orbit &orbit, const struct trap_hit *hit,
             paint->alpha =
                 context.alphacount > 0 ? (float)context.alphainside / 100 : 1;
             paint_flat(paint, palette, light);
-        } else if (context.incoloringmode == INCOLORING_TRUECOLOR &&
-                   /* with a smooth mode outside true colour never came to the
-                    * inside: INOUTPUT ends the smooth loops, not OUTPUT */
-                   !smooth) {
+        } else if (context.incoloringmode == INCOLORING_TRUECOLOR) {
             paint->pixel =
                 truecolor_output(orbit.zre, orbit.zim, orbit.pre, orbit.pim,
                                  context.intcolor, 1, context, palette);

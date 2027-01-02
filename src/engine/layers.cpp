@@ -203,8 +203,8 @@ static int edged(const struct fractal_context *c)
     return c->inedge > 0 || c->outedge > 0;
 }
 
-number_t layers_edged(const struct fractal_context *context,
-                      const struct image *img)
+/* Whether any layer that is seen draws edges. */
+static int edges_any(const struct fractal_context *context)
 {
     const struct fractal_layers *layers = context->layers;
     int any = edged(context);
@@ -212,7 +212,14 @@ number_t layers_edged(const struct fractal_context *context,
         for (int i = 0; i < layers->count; i++)
             any |= i != layers->active && layers->layer[i].visible &&
                    edged(layers->layer[i].context);
-    return any ? (context->rs.mc - context->rs.nc) * img->samples / img->width
+    return any;
+}
+
+number_t layers_edged(const struct fractal_context *context,
+                      const struct image *img)
+{
+    return edges_any(context)
+               ? (context->rs.mc - context->rs.nc) * img->samples / img->width
                : (number_t)0;
 }
 
@@ -296,6 +303,19 @@ static int add_trap(struct plan_group *g, const struct fractal_context *c,
     return g->ntraps++;
 }
 
+/* How far off the edges of a thickness are looked for, in points, of which
+ * antialiasing has several to a pixel. In a small picture a line would be lost
+ * for being in proportion, and stays a pixel wide if it was ever that. */
+static number_t edge_reach(number_t thickness, const struct image *img)
+{
+    const int longer = img->width > img->height ? img->width : img->height;
+    const number_t least = (thickness < 1 ? thickness : 1) * img->samples;
+    const number_t reach = thickness * longer / EDGE_FULL_SIZE;
+    return reach < least        ? least
+           : reach > EDGE_REACH ? (number_t)EDGE_REACH
+                                : reach;
+}
+
 static void add_layer(struct plan_layer *l, const struct fractal_context *from,
                       const struct fractal_context *view,
                       const struct palette *palette, int group, int bottom,
@@ -318,8 +338,8 @@ static void add_layer(struct plan_layer *l, const struct fractal_context *from,
     l->opacity = opacity / (float)100;
     /* a point is on an edge when there is one within half its thickness: as
      * wide a line is drawn along it */
-    l->reach[0] = l->context.outedge * img->samples;
-    l->reach[1] = l->context.inedge * img->samples;
+    l->reach[0] = edge_reach(l->context.outedge, img);
+    l->reach[1] = edge_reach(l->context.inedge, img);
     l->least[0] = (double)l->context.outedgeleast * 256;
     l->least[1] = (double)l->context.inedgeleast * 256;
     l->id = id;
@@ -343,7 +363,9 @@ static void edges_prepare(const struct fractal_context *context,
         lattice.exact = 1;
         lattice.scale = context->edgepixel / pixel;
     }
-    if (!(pixel > 0)) {
+    /* Not by the pixel: in a view too deep for the numbers to tell its sides
+     * apart it is nought, and the edges are drawn all the same. */
+    if (!edges_any(context)) {
         if (!lattice.kept.empty())
             std::vector<struct edge_kept>().swap(lattice.kept);
         return;

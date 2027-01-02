@@ -444,4 +444,16 @@ if(TARGET XaoS)
       set_tests_properties(layer_shift PROPERTIES
                            ENVIRONMENT QT_QPA_PLATFORM=offscreen)
    endif()
+
+   # What a position of an older version leaves unsaid or says by a number
+   # that has since become another mode's.
+   add_test(NAME old_positions
+            COMMAND ${CMAKE_COMMAND}
+                    "-DXAOS=${XAOS_TEST_RUN}$<TARGET_FILE:XaoS>"
+                    -DWORK=${CMAKE_CURRENT_BINARY_DIR}/old_positions
+                    -P ${CMAKE_CURRENT_SOURCE_DIR}/old_positions.cmake)
+   if(UNIX AND NOT APPLE)
+      set_tests_properties(old_positions PROPERTIES
+                           ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+   endif()
 endif()

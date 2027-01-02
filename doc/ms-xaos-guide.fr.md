@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Traduction du [guide en anglais](ms-xaos-guide.md) de la version 3.2. En cas
+> Traduction du [guide en anglais](ms-xaos-guide.md) de la version 3.2.1. En cas
 > de différence, l'original anglais fait foi.
 
 Un fork de [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tout ce que fait
@@ -1874,9 +1874,14 @@ l'image d'un piège à orbite ne sont pas lues dans la palette et se
 reconnaissent à leurs couleurs, là où elles changent d'un coup, quel que soit
 le réglage.
 
-L'épaisseur est en pixels de l'image finie, la même à tout grossissement et
-avec n'importe quel anticrénelage ou sans : l'anticrénelage ne fait qu'adoucir
-les lignes. Pendant un zoom, les lignes grandissent et rétrécissent avec
+L'épaisseur est en pixels d'une image finie de 1920 pixels sur son plus long
+côté, le Full HD, la même à tout grossissement et avec n'importe quel
+anticrénelage ou sans : l'anticrénelage ne fait qu'adoucir les lignes. À toute
+autre résolution, les lignes sont plus épaisses ou plus fines en proportion,
+pour que l'image ait le même aspect : une épaisseur de `4` fait huit pixels en
+3840 sur 2160 et deux dans une fenêtre de 960 sur 540. Elles ne descendent pas
+pour autant sous un pixel, donc une épaisseur de `1` reste d'un pixel dans une
+petite image. Pendant un zoom, les lignes grandissent et rétrécissent avec
 l'image, sont redessinées quand elles atteignent le double ou les deux tiers de
 leur épaisseur, et encore une fois quand la vue s'arrête.
 

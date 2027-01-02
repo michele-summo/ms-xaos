@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Traducción de la [guía en inglés](ms-xaos-guide.md) de la versión 3.2. Donde
+> Traducción de la [guía en inglés](ms-xaos-guide.md) de la versión 3.2.1. Donde
 > difieran, la referencia es el original en inglés.
 
 Un fork de [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Todo lo que hace
@@ -1836,11 +1836,15 @@ también donde los colores de sus dos lados son iguales por casualidad. El color
 verdadero y la imagen de una trampa orbital no se leen de la paleta y se
 reconocen por sus colores, donde cambian de golpe, sea cual sea el ajuste.
 
-El grosor está en píxeles de la imagen terminada, el mismo en cualquier
-ampliación y con cualquier antialiasing o sin él: el antialiasing solo suaviza
-las líneas. Durante un zoom las líneas crecen y menguan con la imagen, se
-dibujan de nuevo cuando llegan al doble o a dos tercios del grosor, y una vez
-más cuando la vista se detiene.
+El grosor está en píxeles de una imagen terminada de 1920 píxeles en su lado
+más largo, Full HD, el mismo en cualquier ampliación y con cualquier
+antialiasing o sin él: el antialiasing solo suaviza las líneas. En cualquier
+otra resolución las líneas son más gruesas o más finas en proporción, para que
+la imagen se vea igual: un grosor de `4` son ocho píxeles a 3840 por 2160 y dos
+en una ventana de 960 por 540. No por ello bajan de un píxel, así que un grosor
+de `1` sigue siendo un píxel en una imagen pequeña. Durante un zoom las líneas
+crecen y menguan con la imagen, se dibujan de nuevo cuando llegan al doble o a
+dos tercios del grosor, y una vez más cuando la vista se detiene.
 
 Entre las líneas no hay nada: se ven las capas de debajo, o el fondo, o, con
 **Vista → Capas → Transparente**, el tablero de ajedrez, y la imagen guardada

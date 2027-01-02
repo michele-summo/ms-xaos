@@ -2163,8 +2163,28 @@ void uih_setincoloringmode(uih_context *c, int mode)
     }
 }
 
+/* True colour was the last colouring mode, number 10 on both sides, until modes
+ * were added in front of it. Every position saved before that says 10 and then
+ * which true colour; one saved since names the true colour first when it has to
+ * name it at all (see save.cpp), so a 10 already in force here is the old one,
+ * and so is that of the other side, which may leave its true colour unsaid.
+ * No position that old has layers. */
+#define OLD_TRUECOLOR 10
+static void old_truecolor(uih_context *c)
+{
+    const int inside = c->fcontext->incoloringmode == OLD_TRUECOLOR;
+    const int outside = c->fcontext->coloringmode.AsInt() == OLD_TRUECOLOR;
+    if ((!inside && !outside) || c->layers->count > 1)
+        return;
+    if (inside)
+        uih_setincoloringmode(c, INCOLORING_TRUECOLOR);
+    if (outside)
+        uih_setoutcoloringmode(c, OutColormodeType::ColOut_True_color);
+}
+
 void uih_setintcolor(uih_context *c, int mode)
 {
+    old_truecolor(c);
     if (mode < 0)
         mode = rand() % TCOLOR;
     if (mode > TCOLOR)
@@ -2172,7 +2192,7 @@ void uih_setintcolor(uih_context *c, int mode)
     if (c->fcontext->intcolor != mode) {
         char str[10];
         c->fcontext->intcolor = mode;
-        if (c->fcontext->incoloringmode == 10) {
+        if (c->fcontext->incoloringmode == INCOLORING_TRUECOLOR) {
             c->fcontext->version++;
             uih_newimage(c);
         }
@@ -2183,6 +2203,7 @@ void uih_setintcolor(uih_context *c, int mode)
 
 void uih_setouttcolor(uih_context *c, int mode)
 {
+    old_truecolor(c);
     if (mode < 0)
         mode = rand() % TCOLOR;
     if (mode > TCOLOR)
@@ -2993,7 +3014,10 @@ void uih_initstate(struct uih_context *uih)
     sffe_parse(&uih->fcontext->userinitial, "");
 #endif
     uih_setperiodicity(uih, 1);
-    uih_setmaxiter(uih, DEFAULT_MAX_ITER);
+    /* Every saved position starts from here, and leaves out what it was saved
+     * with when it is this. With the default in its place, one saved at 170
+     * iterations opened with 100. */
+    uih_setmaxiter(uih, SAVED_MAX_ITER);
     uih_setbailout(uih, DEFAULT_BAILOUT);
     /* The shape as well as the size: a new fractal that kept the last one's
      * triangle or hexagon is not a new fractal. */

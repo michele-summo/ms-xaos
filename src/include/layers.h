@@ -203,6 +203,10 @@ void layer_copy_view(struct fractal_context *to,
 
 /* The thickest an edge can be. */
 #define EDGE_MOST 1000
+/* The longer side, in pixels, of the picture an edge is as many pixels thick in
+ * as was asked for. In one of any other size it is thicker or thinner in
+ * proportion: it is the same picture, and is to look the same. */
+#define EDGE_FULL_SIZE 1920
 /* The most of the palette that can be asked for from one to the next. */
 #define EDGE_LEAST_MOST 1000000
 /* How far apart, in steps of 255, the colours either side have to be, where
