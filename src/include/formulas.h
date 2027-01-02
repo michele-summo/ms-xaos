@@ -40,6 +40,11 @@ extern const struct formula formulas[];
 extern const char *const outcolorname[];
 extern const char *const tcolorname[];
 extern const char *const colorfun[];
+/* The orbit trap's: the shapes, which pass counts, what the palette is read
+ * by; a position saves them by these names. */
+extern const char *const trap_shapes[];
+extern const char *const trap_whiches[];
+extern const char *const trap_colors[];
 /* The modes of the speed change after ITER, by the number fractal_context
  * holds: the names the dialog offers and a position saves. */
 extern const char *const colorfun_modes[];

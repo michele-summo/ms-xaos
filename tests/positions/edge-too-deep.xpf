@@ -1,0 +1,7 @@
+; Edges in a view whose sides the numbers cannot tell apart: one colour, and no
+; memory for the edges where there was none to be had.
+(initstate)
+(maxiter 60)
+(outedge 1)
+(inedge 1)
+(view -0.3464063433 -0.5576852773 8.1E-58 8.1E-58)

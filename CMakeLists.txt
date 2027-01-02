@@ -189,6 +189,15 @@ endif()
 # set c++ flags
 set(CMAKE_CXX_STANDARD 17)
 
+# A multiplication and the addition after it are rounded one at a time. Where the
+# processor can do the two at once (Apple Silicon, and the Linux compilers that
+# build for x86-64-v3), the compiler joins them unless it is told not to, and the
+# last bit comes out another: the same position would not be the same picture on
+# every machine, and the tests that go by the bit would fail there.
+if(NOT MSVC)
+   add_compile_options(-ffp-contract=off)
+endif()
+
 # the include and link paths
 include_directories(
    ${CMAKE_CURRENT_SOURCE_DIR}/src/engine
@@ -284,8 +293,11 @@ else()
 
     # Both binaries land in bin/ next to the sources, which is where the .pro
     # build has always put its own and where the catalogs and examples are
-    # looked for when running from the tree.
-    set(XAOS_BIN_DIR ${CMAKE_SOURCE_DIR}/bin)
+    # looked for when running from the tree. -DXAOS_BIN_DIR=... puts them
+    # elsewhere, as a build for Windows made on Linux does, so that its
+    # programs do not end up among the ones of this machine.
+    set(XAOS_BIN_DIR ${CMAKE_SOURCE_DIR}/bin CACHE PATH
+        "Where the programs are put")
     set(XAOS_BINARIES XaoS)
     if(BUILD_QUAD_BINARY)
        list(APPEND XAOS_BINARIES XaoS-quad)

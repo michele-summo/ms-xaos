@@ -2,7 +2,7 @@
 
 A fork of [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Everything the
 original does, it still does; this describes what has been added or changed,
-and why. Version 2.16.
+and why. Version 3.2.1.
 
 ## Two binaries
 
@@ -231,8 +231,7 @@ ring instead, several times over.
 
 It reads the point rather than the screen, so it is exact: the same colour can
 sit in two cells, and a truecolour picture blends two neighbouring cells
-together, so no colour names a cell of its own. Like the selection zoom, the
-probe hands the pointer back to fast julia mode while that is running.
+together, so no colour names a cell of its own.
 
 **The bar.** Fractal → User formula opens a dialog about half as wide as a
 1280×720 screen — some six hundred and fifty pixels, less on a smaller screen —
@@ -1705,6 +1704,222 @@ that leaves them alone still opens in 2.5. Moved, a decomposition is no longer
 symmetric about the real axis, and XaoS stops drawing one half as the mirror of
 the other.
 
+### Edges
+
+**Fractal → Incoloring mode → Edges**, and the same under Outcoloring mode,
+draws of that side only the lines where its colours change, and nothing between
+them. The dialog asks how thick they are, in pixels, parts of a pixel too; at
+`0`, where it starts, the side is coloured whole. The two sides are apart:
+edges outside round a set coloured inside, the other way round, or edges on
+both.
+
+Which lines there are is up to the colours and to nothing else: they are told
+by how far along the palette the colour is, after the coloring speed and the
+function, whatever the mode works it out from. `iter` gives the edges of the
+iterations because its colours change there, `binary decomposition` the
+external rays with them, a tessellation its tiles; where the colour goes on by
+degrees, as in `smooth` or `zmag`, there is a line at every so much of the way,
+as a map has its contours. The line round the set is always there. Where the
+colour changes at once a line has that of the brighter of its two sides; where
+only one side has edges, the line round the set is drawn on that side alone,
+and is half as thick.
+
+**Insensitivity to palette change** is how far the colour goes along the
+palette from one line to the next. `1`, where it starts, is what an iteration
+of `iter` is at a coloring speed of one; more leaves out the smaller changes,
+less brings them out, and at `0` any change at all is an edge and the picture
+is whole. It goes by the palette, so a slower one has fewer lines: at a
+coloring speed of `0.5`, `iter` keeps every other iteration, as it does at `2`.
+Where the colour runs through so much in less than a line is wide the lines
+close up and the picture is filled, with the colours it has without edges: some
+modes go by hundreds of colours, and ask for a greater number. What is measured
+is how far along, not the colour itself, so a line goes on where the colours
+either side of it happen to be the same. True colour and the picture of an
+orbit trap are not read from the palette and are told by their colours, where
+they change at once, whatever it is set to.
+
+The thickness is in pixels of a finished picture 1920 pixels long on its longer
+side, Full HD, the same at every zoom and with any antialiasing or none: the
+antialiasing only smooths the lines. At any other resolution the lines are
+thicker or thinner in proportion, so that the picture looks the same: a
+thickness of `4` is eight pixels at 3840 by 2160, and two in a 960 by 540
+window. They do not get thinner than a pixel for that, so one of `1` is still a
+pixel in a small picture. While a zoom runs the lines grow and shrink with the
+picture, are drawn anew when they are twice as thick or two thirds, and once
+more when the view rests.
+
+Between the lines there is nothing: the layers under show through, or the
+background, or, with **View → Layers → Transparent**, the chequerboard, and the
+saved image is transparent there. The edges belong to the colouring, so each
+layer has its own. Each point is compared with those around it, so a picture
+with edges takes several times as long.
+
+A position saves them as `(outedge 2.5)` and `(inedge 1)`, only when they are
+not nought, and the insensitivity as `(outedgeleast 4)` and
+`(inedgeleast 0.25)`, only when it is not one. They take the place of the two
+edge filters, which worked on the finished picture; the other filters of that
+kind, 3D, starfield, stereogram, interlacing, motion blur and emboss, are gone
+too. A file that uses one of those still opens and is drawn without it, and one
+that uses an edge filter is drawn with edges of one pixel on both sides.
+
+## Orbit traps
+
+**Fractal → Incoloring mode → Orbit trap** and **Outcoloring mode → Orbit
+trap** set a shape in the plane and colour a point by what its orbit does
+there. The trap looks at every pass, not at where the orbit ended, so it works
+on both sides and one trap serves both. The colouring speed, the frequency and
+the rest of a side's settings apply to it as to any other mode.
+
+| field | |
+| --- | --- |
+| **Mode** | `orbit trap` colours through the palette; `image orbit trap` brings a picture's own colours |
+| **Image** | in place of the shape, with `image orbit trap`: the **...** button chooses the picture |
+| **Trap shape** | point, horizontal line, vertical line, cross, ring, square or diamond. A picture is a rectangle and does not use it |
+| **Center**, **Size**, **Rotation** | where the middle is, the radius of a ring (half the side of a square, half the diagonal of a diamond, the width of a picture), and the degrees it is turned by, anticlockwise |
+| **Pass that counts** | the closest one, or the first or the last that falls in the trap. With a picture that has holes, the first lays the later passes under it and the last lays them over |
+| **Trap width** | how near counts as in the trap. At nought, any distance does for the closest; for the first and the last give it a width |
+| **Points of the orbit to skip** | the first point is the pixel itself, where the formula starts there: at nought the shape is seen where it lies and then wherever the orbits carry it, at one only where they do |
+| **Color from** | the distance, the iteration, the direction from the middle or the distance from it (the modulus) |
+
+Where the trap caught nothing, the lowest layer has the flat colour inside and
+the iteration count outside; a layer above others leaves them to be seen. To
+have nothing there instead, the holes of a picture included, tick **View →
+Layers → Transparent**: one layer is enough.
+
+The picture is a PNG, JPEG, WebP, BMP, GIF or SVG, transparency included. The
+field shows the name of the one in use: leave it to keep that one, empty it to
+have none. A side longer than 4096 pixels is reduced.
+
+An SVG is a drawing, and has no pixels until it is drawn: **SVG only, pixels of
+the longest side** says how many, from 16 to 16384, and starts at 2048. The
+more there are the closer the trap can be looked at before it blurs, and the
+more memory it takes, four bytes a pixel. How large it lies on the plane does
+not change with that. For a render from the command line, `-svgscale 4` draws
+each four times as large, and takes any number above nought, up to 1024, within
+the same limits. A position saves the size as `(trapresolution 4096)`, only
+when it is not 2048.
+
+Of an SVG only what is in the file is drawn: a picture it links to, on disk or
+on the network, is left out, so embed it in the SVG first. A compressed one,
+`.svgz`, is not read.
+
+A position keeps the picture in one of two ways. By default it is a copy in a
+folder `xaos-images` beside the position, which names it by a relative path:
+move the two together. With **File → Embed trap images in positions** ticked it
+is written in the file itself, in base64, and nothing else is needed; the
+position grows by a third more than the picture. Images saved with their
+position in them always embed it. A path that leaves the position's own folder
+is refused, since a position may come from anyone.
+
+## Layers
+
+**View → Layers** opens a panel that floats over the picture, and closes it. It
+lists the layers, the highest first, up to sixteen. The one selected is the one
+every menu works on: its colouring, its palette, its trap. The tick shows and
+hides a layer, a double click renames it, and each change is a step of the undo
+history.
+
+The keys of the program work in the panel too, on the layer selected: `P` for
+another palette, `+` and `-` to shift it by one, and the rest that the menus
+show. Only what the part one is on has a use for stays with it: digits, `+` and
+`-` in a number, the up and down arrows in a list, a name while it is being
+typed.
+
+**Add** makes a layer that shares the calculation: another colouring of the
+same orbits, which are worked out once whatever the number of such layers.
+Changing the formula, the iterations or the bailout changes all of them. **Add
+independent** makes one with a calculation of its own — its formula,
+iterations, bailout, plane and seed — which takes the time of another picture;
+its name is in italics. The tick **Calculation of its own** turns one into the
+other. All the layers look at the same place, so while any of them is
+independent choosing a formula keeps the view instead of going to that
+formula's own.
+
+Each layer has an opacity and a blending: normal, multiply, screened, overlay,
+add, difference, lighten, darken, subtract, hard light, soft light, pin light,
+color dodge, color burn, exclusion, hue, saturation, color and luminosity. They
+blend in the colour values as they are, the way image editors do; subtract is
+centred on grey, so that two equal colours give a middle grey and not black.
+Under the lowest is the background colour, or nothing with **Transparent**: the
+screen shows a chequerboard there, and PNG and WebP images keep the
+transparency.
+
+The four from hue on take the colours apart: each has what it is named after
+from the layer, and the rest from what is under it. So **color** gives the
+picture below the hue and the saturation of the layer and leaves its lights and
+darks as they are, and **luminosity** does the opposite; a grey has no hue to
+give, and leaves grey what it is laid over. The two that shift the palette,
+last in the list, are told below.
+
+### Shifting the palette of a layer
+
+With the blending **shift-palette-up** or **shift-palette-down** a layer is not
+drawn. It moves the palette of another one instead: at each point the brighter
+it is, the further along that palette the other is read, on with the first and
+back with the second. **Layer to shift** chooses which, the one below unless
+told, above or below it as well. **Multiplier** is how far: with the 1 it
+starts at white moves it by 64 entries, which are eight colours of the palette
+the program opens with, with 2 by twice that, and black never moves it. The
+opacity counts too, half of it moving half as far.
+
+Several layers can move the same one, and their shifts add up; one can move
+another of these further down before it does its part. What has no place on the
+palette stays where it is: a flat inside, true colour, the picture of a trap.
+
+### Colours as light
+
+Blended as they are, colours stop at black and at white: two bright layers
+added are white, two dark ones multiplied are black, and which colours they
+were is lost. The tick **Colors as light** of the panel keeps them, from the
+palette to the screen, and only at the end are they turned into what the screen
+shows. Left at its starting values the picture is the same to one or two steps
+of 256, too little to be seen, but for what is added: that no longer stops at
+white but nears it, keeping its tint.
+
+- **Exposure** brings back what is too dark or too bright. It counts doublings:
+  1 is twice the light, -1 half of it.
+- **Contrast**, below 100, draws the dark and the bright together, so that both
+  can be seen at once; above, it parts them. The tint stays.
+- **Saturation** is 1 for the colours as they are and 0 for greys; above 1 it
+  goes as far as the screen can show and no further.
+- **Black, white and gray remember the tint** gives those of the palette, too
+  faint to be seen, the tint of the colours beside them. The exposure brings it
+  back from black and from white, the saturation from grey. A palette without
+  colours has none to give.
+
+The exposure is that of the whole picture, not of a layer.
+
+### The transparency palette
+
+**Fractal → Palette → Transparency palette**, and the button of the panel, give
+the layer a second palette, of opacities. It is a list of numbers from 0 to
+100, `100 0 60` for instance, spread evenly over **Length** palette entries,
+joined by straight lines and repeated; **Shift** moves it along. A palette of
+the editor is 248 entries long, so at that length the opacities keep in step
+with its colours, and at any other they drift across them. The flat inside has
+no place on the palette and has an opacity of its own. An empty list is no
+transparency.
+
+### What it costs
+
+With one layer, no trap, no transparency and the colours not kept as light
+nothing has changed: the old loops draw, to the bit. Otherwise every point is
+worked out by a loop that keeps the orbit, without boundary tracing or the
+symmetry of the formula. The first of those has a grid of its own, half a pixel
+away, so adding a layer to a picture with a flat inside moves it by that much,
+as choosing an inside colouring always has.
+
+A position saves these only when they are used, so one that leaves them alone
+still opens in 2.17:
+
+```
+(orbittrap 'ring 0.125 -0.25 0.75 30 'first 0.2 1 'direction)
+(trapimage "xaos-images/76084d6d869afc66-face.png")
+(alphapalette "100 0 60" 60 3.5 30)
+(layershift 2 1 1.5)
+(layerlight #t -1.5 60 2 #t)
+```
+
 ## Colouring speed functions
 
 **Fractal → Incoloring mode → Coloring speed**, and the same under Outcoloring
@@ -1990,14 +2205,33 @@ saved 8 in quad — a double carries the fraction to sixteen digits, where a
 speed of ten thousand needs nine — but the colouring is worked in the build's
 own type throughout, as the formulas are.
 
+## Fast Julia mode
+
+**Fractal → Fast julia mode**, or the key `j`, opens a small window beside the
+picture with the Julia set of the point under the pointer, drawn again as the
+pointer moves. The mouse goes on working on the picture as ever: zooming, the
+selection, the palette probe. The window can be moved, resized and closed, and
+is where it was left the next time.
+
+It shows the first layer alone, the lowest in the list, whichever is edited and
+whatever is over it: its formula, a user formula with its `p1`, `p2` and the
+others included, its iterations, its colouring and its palette. While the
+pointer moves the picture in it is as coarse as it has to be to keep up; when
+the pointer rests it is drawn at the full size. While the main picture is being
+calculated the window waits.
+
+Nothing of it is in the picture: not in the saved images, not in the renders,
+not in the positions. Up to 2.17 it was drawn in a corner of the picture
+itself. A file that has `(fastjulia #t)` still opens, and opens the window; an
+animation rendered from one no longer has the Julia set in it.
+
 ## Zooming
 
 **Selection zoom** (View → Zoom) replaces the continuous zoom with a rectangle:
 drag with the left button and release to go there, as Ultra Fractal does. Zoom
 in only. The rectangle is forced to the aspect ratio of the window by growing
 its short side, never by cropping the long one, and it works correctly with the
-fractal rotated. Fast julia takes the drag while it is running, and gives it
-back on the way out.
+fractal rotated.
 
 **Fixed steps**, in the same submenu:
 
@@ -2065,19 +2299,6 @@ a neighbour within it. The neighbours are then the same whatever the number of
 threads, and the 3000 renders all come out alike. With one thread the order is
 the one it always was.
 
-The filters come out alike too. **3D** draws a band of columns to a thread,
-and a column's shade is carried from the column two to its right in the row
-below, so the last two columns of a band read the first two of the band to its
-right; each band used to read copies of its own last column there instead, and
-the picture changed along the bands' edges with the number of threads. Now a
-band waits, row by row, for what the band to its right has drawn there, and the
-bands still run side by side. **Starfield** drew its stars from one random
-generator that every thread advanced at once; now each row starts from the
-place in the sequence that one thread drawing the whole picture would have
-reached, so the stars are the same with any number of threads. They still
-change from one start of XaoS to the next, as they always did: the generator
-is seeded from the clock.
-
 **Antialiasing** was never the cause, though three examples drawn with it —
 `circle`, `helloween` and `warriormask` — came out different from one render
 to the next. What differed was the message with the formula's name: it went
@@ -2121,6 +2342,58 @@ averages the sample colours as stored, which darkens edges because the stored
 values are not proportional to light. This converts to linear light, averages
 there, and converts back, so an edge keeps the brightness of what it is
 between.
+
+## Adaptive antialiasing
+
+Render and Render Image have three more choices under Antialiasing:, besides
+No and Yes: **Adaptive, up to 16 samples**, **up to 64** and **up to 256**.
+With `-render`, `-adaptiveaa 16`, `64` or `256` does the same.
+
+Ordinary antialiasing takes the same number of samples in every pixel, and
+memory decides how many: 4×4 only while the enlarged image stays under 15 MB,
+which is about 350×350 pixels, so 2×2 at the size of a screen. At 2×2,
+highlights and filaments stay grainy, while the smooth parts of the picture
+would look the same with a single sample.
+
+Adaptive antialiasing starts from that 2×2 pass, at any size, and looks at it.
+A pixel is busy when, among its four samples and the nearest of its
+neighbours', a channel spreads over more than 8 codes. Busy pixels are
+computed again point by point, through the same function the engine draws a
+pixel with, in rounds of 16, 64 and 256 samples. Each round puts one sample in
+every equal block of the pixel's square and keeps those of the round before,
+so stopping after any round leaves the pixel evenly sampled. A pixel stops
+early when another round could not move its colour by a code; the others go on
+to the samples asked for. The samples are averaged in linear light when
+`-linearaa`, or the menu entry above, is on. The other pixels keep their 2×2.
+
+Memory does not grow with the samples, so there is no size at which it gives
+up, and the same position gives the same picture, to the bit, with any number
+of threads: where a sample falls is worked out from the pixel, not drawn at
+random. The render says how many pixels it took up.
+
+It works on the fractal alone. With another filter or the fast rotation on,
+the render stops with a message rather than drawing something else: those
+change the picture after the point a sample is computed at. It needs a
+truecolor image.
+
+What it costs depends on how much of the picture is busy. A position with a
+user formula, rendered at 960×540 on one core, with 37% of its pixels busy:
+
+| Antialiasing | Time | Distance from 64 samples everywhere |
+| --- | --- | --- |
+| Yes (2×2) | 53 s | 0.027 |
+| 16 samples everywhere | 201 s | 0.016 |
+| Adaptive, up to 16 samples | 165 s | 0.016 |
+| Adaptive, up to 64 samples | 320 s | 0.011 |
+| 64 samples everywhere | 700 s | — |
+
+On a picture busy almost everywhere the saving is gone. Another position, at
+1920×1080 with 74% of its pixels busy, took 4 min 24 s with Yes, 21 min 44 s
+adaptive up to 16 samples and 60 min 41 s up to 64, against 17 min 43 s for 16
+samples everywhere. The adaptive pass works pixel by pixel, without the zoom
+engine's shortcuts (symmetry, the guessing of solid areas), so when most of the
+picture is busy it costs more than sampling everywhere; it still comes out
+closer to the reference.
 
 ## Languages
 

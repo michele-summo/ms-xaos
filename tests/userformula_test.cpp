@@ -38,7 +38,6 @@ void pth_function(void (*fn)(void *, struct taskinfo *, int, int), void *data,
 }
 void pth_synchronize(void) {}
 const char *qt_gettext(const char *, const char *t) { return t; }
-void init_julia(struct image *, number_t, number_t, number_t, number_t) {}
 
 /* -------------------------------------------------------------------------- */
 

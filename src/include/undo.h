@@ -6,7 +6,8 @@
  *
  * A state is kept only if it differs from the one the picture is in, so
  * recording the same picture twice -- a command that changes nothing, a click
- * that moves nothing -- makes no step to undo. Undo and redo move along the
+ * that moves nothing -- makes no step to undo. The date a position carries is
+ * no part of its picture, and is left out. Undo and redo move along the
  * history without changing it; a new state recorded after an undo cuts off
  * what could have been redone, as in an editor. When the history is full the
  * oldest state goes.

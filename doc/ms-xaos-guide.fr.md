@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Traduction du [guide en anglais](ms-xaos-guide.md) de la version 2.16. En cas
+> Traduction du [guide en anglais](ms-xaos-guide.md) de la version 3.2.1. En cas
 > de différence, l'original anglais fait foi.
 
 Un fork de [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tout ce que fait
@@ -250,9 +250,7 @@ de 1 à 59 — de `0.125` à `7.375` —, donc l'image ne touche jamais les coul
 
 Elle lit le point et non l'écran, elle est donc exacte : la même couleur peut
 se trouver dans deux cellules, et une image en vraies couleurs mélange deux
-cellules voisines, donc aucune couleur ne désigne une cellule à elle. Comme le
-zoom par sélection, la sonde rend le pointeur au mode Julia rapide tant que
-celui-ci est actif.
+cellules voisines, donc aucune couleur ne désigne une cellule à elle.
 
 **La barre.** Fractale → Formule utilisateur ouvre un dialogue d'environ la
 moitié de la largeur d'un écran de 1280×720 — quelque six cent cinquante
@@ -1840,6 +1838,235 @@ position qui n'y touche pas s'ouvre toujours dans 2.5. Changés, une
 décomposition n'est plus symétrique par rapport à l'axe réel, et XaoS cesse de
 dessiner une moitié comme le miroir de l'autre.
 
+### Bords
+
+**Fractale → Coloriage intérieur → Bords**, et de même sous Coloriage
+extérieur, ne dessine de ce côté que les lignes où ses couleurs changent, et
+rien entre elles. La boîte de dialogue demande leur épaisseur, en pixels, y
+compris en fractions de pixel ; à `0`, sa valeur de départ, le côté est colorié
+en entier. Les deux côtés sont séparés : des bords à l'extérieur autour d'un
+ensemble colorié à l'intérieur, l'inverse, ou des bords des deux côtés.
+
+Les lignes dépendent des couleurs et de rien d'autre : ce qui compte est
+l'endroit de la palette où est la couleur, après la vitesse de coloration et la
+fonction, quoi que le mode utilise pour la calculer. `iter` donne les bords des
+itérations parce que ses couleurs y changent, `binary decomposition` y ajoute
+les rayons externes, un pavage donne ses pavés ; là où la couleur varie peu à
+peu, comme dans `smooth` ou `zmag`, il y a une ligne à chaque tronçon de
+palette, comme les courbes de niveau d'une carte. La ligne autour de l'ensemble
+est toujours là. Là où la couleur change d'un coup, une ligne a celle du plus
+lumineux de ses deux côtés ; là où un seul côté a des bords, la ligne autour de
+l'ensemble n'est dessinée que de ce côté, et elle est moitié moins épaisse.
+
+**Insensibilité au changement de palette** est ce dont la couleur avance sur la
+palette d'une ligne à la suivante. `1`, sa valeur de départ, est ce que vaut
+une itération de `iter` à une vitesse de coloration de un ; plus laisse de côté
+les petits changements, moins les fait ressortir, et à `0` tout changement est
+un bord et l'image est entière. C'est la palette qui compte, donc une palette
+plus lente a moins de lignes : à une vitesse de coloration de `0.5`, `iter`
+garde une itération sur deux, comme à `2`. Là où la couleur parcourt ce tronçon
+en moins que la largeur d'une ligne, les lignes se referment et l'image est
+pleine, avec les couleurs qu'elle a sans bords : certains modes avancent de
+centaines de couleurs et demandent un nombre plus grand. Ce qui est mesuré est
+l'endroit de la palette et non la couleur, donc une ligne continue aussi là où
+les couleurs de ses deux côtés sont égales par hasard. La couleur vraie et
+l'image d'un piège à orbite ne sont pas lues dans la palette et se
+reconnaissent à leurs couleurs, là où elles changent d'un coup, quel que soit
+le réglage.
+
+L'épaisseur est en pixels d'une image finie de 1920 pixels sur son plus long
+côté, le Full HD, la même à tout grossissement et avec n'importe quel
+anticrénelage ou sans : l'anticrénelage ne fait qu'adoucir les lignes. À toute
+autre résolution, les lignes sont plus épaisses ou plus fines en proportion,
+pour que l'image ait le même aspect : une épaisseur de `4` fait huit pixels en
+3840 sur 2160 et deux dans une fenêtre de 960 sur 540. Elles ne descendent pas
+pour autant sous un pixel, donc une épaisseur de `1` reste d'un pixel dans une
+petite image. Pendant un zoom, les lignes grandissent et rétrécissent avec
+l'image, sont redessinées quand elles atteignent le double ou les deux tiers de
+leur épaisseur, et encore une fois quand la vue s'arrête.
+
+Entre les lignes il n'y a rien : on voit les calques du dessous, ou
+l'arrière-plan, ou, avec **Vue → Calques → Transparent**, le damier, et l'image
+enregistrée y est transparente. Les bords font partie du coloriage, donc chaque
+calque a les siens. Chaque point est comparé à ceux qui l'entourent, donc une
+image avec des bords demande plusieurs fois plus de temps.
+
+Une position les enregistre comme `(outedge 2.5)` et `(inedge 1)`, seulement
+quand ils ne sont pas nuls, et l'insensibilité comme `(outedgeleast 4)` et
+`(inedgeleast 0.25)`, seulement quand elle ne vaut pas un. Ils prennent la
+place des deux filtres de bords, qui travaillaient sur l'image finie ; les
+autres filtres de ce genre, 3D, champ d'étoiles, stéréogramme, entrelacement,
+flou de mouvement et relief, ont disparu aussi. Un fichier qui utilise l'un
+d'eux s'ouvre toujours et est dessiné sans lui, et un fichier qui utilise un
+filtre de bords est dessiné avec des bords d'un pixel des deux côtés.
+
+## Pièges à orbite
+
+**Fractale → Coloriage intérieur → Piège à orbite** et **Coloriage extérieur →
+Piège à orbite** posent une forme dans le plan et colorent un point d'après ce
+que son orbite y fait. Le piège regarde chaque passage, et non l'endroit où
+l'orbite s'est arrêtée ; il fonctionne donc des deux côtés, et un seul piège
+sert aux deux. La vitesse de coloration, la fréquence et les autres réglages
+d'un côté valent pour lui comme pour tout autre mode.
+
+| champ | |
+| --- | --- |
+| **Mode** | `piège à orbite` colore par la palette ; `piège à orbite avec image` apporte les couleurs d'une image |
+| **Image** | à la place de la forme, avec `piège à orbite avec image` : le bouton **...** choisit l'image |
+| **Forme du piège** | point, ligne horizontale, ligne verticale, croix, anneau, carré ou losange. Une image est un rectangle et ne l'utilise pas |
+| **Centre**, **Taille**, **Rotation** | où se trouve le milieu, le rayon d'un anneau (la moitié du côté d'un carré, la moitié de la diagonale d'un losange, la largeur d'une image) et les degrés dont il est tourné, dans le sens inverse des aiguilles d'une montre |
+| **Passage qui compte** | le plus proche, ou le premier ou le dernier qui tombe dans le piège. Avec une image qui a des trous, le premier met les passages suivants dessous et le dernier les met dessus |
+| **Largeur du piège** | à quelle distance on est dans le piège. À zéro, toute distance convient pour le plus proche ; pour le premier et le dernier il faut lui donner une largeur |
+| **Points de l'orbite à sauter** | le premier point est le pixel lui-même, quand la formule y commence : à zéro on voit la forme là où elle est puis partout où les orbites la portent, à un seulement là où elles la portent |
+| **Couleur d'après** | la distance, l'itération, la direction depuis le milieu ou la distance à celui-ci (le module) |
+
+Là où le piège n'a rien pris, le calque le plus bas a la couleur unie à
+l'intérieur et le compte des itérations à l'extérieur ; un calque qui en a
+d'autres dessous laisse voir ceux-ci. Pour n'y avoir rien du tout, trous d'une
+image compris, cochez **Vue → Calques → Transparent** : un seul calque suffit.
+
+L'image est en PNG, JPEG, WebP, BMP, GIF ou SVG, transparence comprise. Le
+champ montre le nom de celle qui sert : laissez-le tel quel pour la garder,
+videz-le pour n'en avoir aucune. Un côté de plus de 4096 pixels est réduit.
+
+Un SVG est un dessin, et n'a pas de pixels tant qu'il n'est pas dessiné : **SVG
+seulement, pixels du plus grand côté** dit combien, de 16 à 16384 ; au départ
+il y en a 2048. Plus il y en a, plus on peut regarder le piège de près avant
+qu'il ne devienne flou, et plus il prend de mémoire, quatre octets par pixel.
+La taille qu'il a sur le plan ne change pas. Pour un rendu en ligne de
+commande, `-svgscale 4` dessine chaque SVG quatre fois plus grand, et accepte
+tout nombre au-dessus de zéro, jusqu'à 1024, dans les mêmes limites. Une
+position enregistre la mesure sous la forme `(trapresolution 4096)`, seulement
+quand elle n'est pas 2048.
+
+D'un SVG, seul ce qui est dans le fichier est dessiné : une image à laquelle il
+renvoie, sur le disque ou sur le réseau, est laissée de côté ; il faut donc
+d'abord l'incorporer au SVG. Un SVG compressé, `.svgz`, n'est pas lu.
+
+Une position garde l'image de l'une de deux façons. Par défaut, c'est une copie
+dans un dossier `xaos-images` à côté de la position, qui la nomme par un chemin
+relatif : il faut déplacer les deux ensemble. Avec **Fichier → Incorporer les
+images des pièges dans les positions** coché, elle est écrite dans le fichier
+lui-même, en base64, et rien d'autre n'est nécessaire ; la position grossit
+d'un tiers de plus que l'image. Les images enregistrées avec leur position
+l'incorporent toujours. Un chemin qui sort du dossier de la position est
+refusé, car une position peut venir de n'importe qui.
+
+## Calques
+
+**Vue → Calques** ouvre un panneau qui flotte au-dessus de l'image, et le
+ferme. Il montre les calques, le plus haut d'abord, jusqu'à seize. Tous les
+menus agissent sur celui qui est sélectionné : son coloriage, sa palette, son
+piège. La coche affiche et masque un calque, un double clic le renomme, et
+chaque changement est une étape de l'historique d'annulation.
+
+Les touches du programme marchent aussi dans le panneau, sur le calque
+sélectionné : `P` pour une autre palette, `+` et `-` pour la décaler de un, et
+les autres que montrent les menus. Seul reste au panneau ce dont a besoin la
+partie où l'on se trouve : les chiffres, `+` et `-` dans un nombre, les flèches
+haut et bas dans une liste, un nom pendant qu'on l'écrit.
+
+**Ajouter** crée un calque qui partage le calcul : un autre coloriage des mêmes
+orbites, calculées une seule fois quel que soit le nombre de ces calques.
+Changer la formule, les itérations ou le rayon d'échappement les change tous.
+**Ajouter indépendant** en crée un avec son propre calcul — formule,
+itérations, rayon d'échappement, plan et graine —, qui prend le temps d'une
+autre image ; son nom est en italique. La coche **Calcul propre** change l'un
+en l'autre. Tous les calques regardent le même endroit ; tant que l'un d'eux
+est indépendant, choisir une formule garde donc la vue au lieu d'aller à celle
+de la formule.
+
+Chaque calque a une opacité et une fusion : normal, produit, écran,
+incrustation, addition, différence, éclaircir, obscurcir, soustraire, lumière
+crue, lumière tamisée, lumière ponctuelle, densité couleur -, densité couleur
++, exclusion, teinte, saturation, couleur et luminosité. Ce sont les valeurs
+des couleurs telles quelles qui se fondent, comme dans les logiciels de
+retouche ; soustraire est centrée sur le gris, si bien que deux couleurs égales
+donnent un gris moyen et non du noir. Sous le calque le plus bas se trouve la
+couleur de fond ou, avec **Transparent**, rien : l'écran y montre un damier, et
+les images PNG et WebP gardent la transparence.
+
+Les quatre à partir de teinte décomposent les couleurs : chacune prend au
+calque ce dont elle porte le nom, et le reste à ce qui est dessous. Ainsi
+**couleur** donne à l'image du dessous la teinte et la saturation du calque et
+laisse telles quelles ses lumières et ses ombres, et **luminosité** fait
+l'inverse ; un gris n'a pas de teinte à donner, et laisse gris ce qu'il
+recouvre. Les deux qui décalent la palette, dernières de la liste, sont
+décrites plus bas.
+
+### Décaler la palette d'un calque
+
+Avec la fusion **décaler la palette en avant** ou **décaler la palette en
+arrière**, un calque n'est pas dessiné. Il décale plutôt la palette d'un autre
+: en chaque point, plus il est lumineux, plus loin sur cette palette l'autre
+est lu, en avant avec la première et en arrière avec la seconde. **Calque à
+décaler** choisit lequel, celui du dessous sans autre indication, et il peut
+être au-dessus ou au-dessous. **Multiplicateur** dit de combien : avec le 1
+initial le blanc la décale de 64 entrées, soit huit couleurs de la palette avec
+laquelle le programme s'ouvre, avec 2 du double, et le noir ne la décale
+jamais. L'opacité compte aussi : la moitié décale de moitié.
+
+Plusieurs calques peuvent décaler le même, et les décalages s'additionnent ;
+l'un peut en décaler un autre de ceux-ci, plus bas, avant qu'il ne fasse sa
+part. Ce qui n'a pas de place sur la palette reste où il est : un intérieur
+uni, les couleurs vraies, l'image d'un piège.
+
+### Couleurs comme lumière
+
+Fondues telles quelles, les couleurs s'arrêtent au noir et au blanc : deux
+calques clairs additionnés sont blancs, deux sombres multipliés sont noirs, et
+l'on ne sait plus quelles couleurs c'étaient. La case **Couleurs comme
+lumière** du panneau les garde, de la palette à l'écran, et ce n'est qu'à la
+fin qu'elles deviennent ce que l'écran montre. Aux valeurs initiales l'image
+est la même, à un ou deux niveaux sur 256, trop peu pour être vu, sauf ce qui
+est additionné : cela ne s'arrête plus au blanc mais s'en approche, en gardant
+sa teinte.
+
+- **Exposition** fait revenir ce qui est trop sombre ou trop clair. Elle compte
+  les doublements : 1 est le double de lumière, -1 la moitié.
+- **Contraste**, en dessous de 100, rapproche le sombre et le lumineux, pour
+  qu'on les voie ensemble ; au-dessus, il les écarte. La teinte reste.
+- **Saturation** vaut 1 pour les couleurs telles quelles et 0 pour des gris ;
+  au-dessus de 1 elle va aussi loin que l'écran peut montrer et pas au-delà.
+- **Le noir, le blanc et le gris gardent la teinte** donne à ceux de la
+  palette, trop faible pour être vue, la teinte des couleurs voisines.
+  L'exposition la fait revenir du noir et du blanc, la saturation du gris. Une
+  palette sans couleurs n'en a pas à donner.
+
+L'exposition est celle de l'image entière, et non d'un calque.
+
+### La palette de transparence
+
+**Fractale → Couleurs → Palette de transparence**, et le bouton du panneau,
+donnent au calque une seconde palette, d'opacités. C'est une liste de nombres
+de 0 à 100, par exemple `100 0 60`, répartis également sur **Longueur** entrées
+de la palette, reliés par des droites et répétés ; **Décalage** la fait
+avancer. Une palette de l'éditeur a 248 entrées : à cette longueur les opacités
+vont du même pas que ses couleurs, à toute autre elles glissent dessus.
+L'intérieur uni n'a pas de place dans la palette et a une opacité à lui. Une
+liste vide, c'est aucune transparence.
+
+### Ce que cela coûte
+
+Avec un seul calque, sans piège, sans transparence et sans couleurs comme
+lumière, rien n'a changé : ce sont les anciennes boucles qui dessinent, au bit
+près. Sinon chaque point est calculé par une boucle qui garde l'orbite, sans le
+suivi des contours ni la symétrie de la formule. Le premier a une grille à lui,
+à un demi-pixel de là ; ajouter un calque à une image à l'intérieur uni la
+déplace donc d'autant, comme l'a toujours fait le choix d'un coloriage
+intérieur.
+
+Une position n'enregistre tout cela que si on s'en sert ; une position qui ne
+s'en sert pas s'ouvre donc encore dans la 2.17 :
+
+```
+(orbittrap 'ring 0.125 -0.25 0.75 30 'first 0.2 1 'direction)
+(trapimage "xaos-images/76084d6d869afc66-face.png")
+(alphapalette "100 0 60" 60 3.5 30)
+(layershift 2 1 1.5)
+(layerlight #t -1.5 60 2 #t)
+```
+
 ## Fonctions de vitesse de coloration
 
 **Fractale → Coloriage intérieur → Vitesse de coloration**, et la même chose
@@ -2147,14 +2374,35 @@ fraction à seize chiffres, là où une vitesse de dix mille en demande neuf —
 mais la coloration est calculée de bout en bout dans le type propre de la
 version, comme les formules.
 
+## Mode Julia rapide
+
+**Fractale → Mode Julia rapide**, ou la touche `j`, ouvre à côté de l'image une
+petite fenêtre avec l'ensemble de Julia du point sous le pointeur, redessiné
+pendant que celui-ci bouge. La souris continue d'agir sur l'image comme
+toujours : le zoom, la sélection, la sonde de palette. La fenêtre peut être
+déplacée, redimensionnée et fermée, et elle est la fois suivante là où on l'a
+laissée.
+
+Elle ne montre que le premier calque, le plus bas de la liste, quel que soit
+celui qu'on modifie et ce qu'il y a dessus : sa formule, y compris une formule
+utilisateur avec ses `p1`, `p2` et les autres, ses itérations, sa coloration et
+sa palette. Pendant que le pointeur bouge, l'image y est aussi grossière qu'il
+le faut pour le suivre ; quand il s'arrête, elle est dessinée en pleine taille.
+Pendant le calcul de l'image principale, la fenêtre attend.
+
+Rien n'en reste dans l'image : ni dans les images enregistrées, ni dans les
+rendus, ni dans les positions. Jusqu'à la 2.17, il était dessiné dans un coin
+de l'image elle-même. Un fichier qui contient `(fastjulia #t)` s'ouvre encore,
+et ouvre la fenêtre ; une animation rendue à partir d'un tel fichier ne
+contient plus l'ensemble de Julia.
+
 ## Zoomer
 
 **Le zoom par sélection** (Vue → Zoomer) remplace le zoom continu par un
 rectangle : tirez avec le bouton gauche et relâchez pour y aller, comme dans
 Ultra Fractal. En avant seulement. Le rectangle est ramené aux proportions de
 la fenêtre en allongeant son petit côté, jamais en rognant le grand, et il
-fonctionne correctement avec la fractale tournée. Le mode Julia rapide prend le
-tracé pendant qu'il tourne, et le rend en sortant.
+fonctionne correctement avec la fractale tournée.
 
 **Pas fixes**, dans le même sous-menu :
 
@@ -2228,21 +2476,6 @@ phase calcule ne sert pas de voisin en son sein. Les voisins sont alors les
 mêmes quel que soit le nombre de threads, et les 3000 rendus sortent tous
 identiques. Avec un seul thread, l'ordre est celui de toujours.
 
-Les filtres sortent identiques aussi. **3D** trace une bande de colonnes par
-thread, et l'ombrage d'une colonne est reporté depuis la colonne deux crans à
-sa droite dans la ligne du dessous, donc les deux dernières colonnes d'une
-bande lisent les deux premières de la bande à sa droite ; chaque bande y lisait
-auparavant des copies de sa propre dernière colonne, et l'image changeait le
-long des bords des bandes avec le nombre de threads. Maintenant une bande
-attend, ligne par ligne, ce que la bande à sa droite y a tracé, et les bandes
-tournent toujours côte à côte. **Champ d'étoiles** tirait ses étoiles d'un seul
-générateur aléatoire que tous les threads faisaient avancer à la fois ;
-maintenant chaque ligne part de l'endroit de la séquence qu'aurait atteint un
-seul thread traçant toute l'image, donc les étoiles sont les mêmes avec
-n'importe quel nombre de threads. Elles changent toujours d'un lancement de
-XaoS au suivant, comme elles l'ont toujours fait : le générateur prend sa
-valeur initiale à l'horloge.
-
 **L'anticrénelage** n'a jamais été en cause, bien que trois exemples tracés
 avec lui — `circle`, `helloween` et `warriormask` — sortent différents d'un
 rendu à l'autre. Ce qui différait, c'était le message portant le nom de la
@@ -2290,6 +2523,63 @@ stockées, ce qui assombrit les bords parce que les valeurs stockées ne sont pa
 proportionnelles à la lumière. Celui-ci convertit en lumière linéaire, y fait
 la moyenne, et reconvertit, donc un bord garde la luminosité de ce entre quoi
 il se trouve.
+
+## Anticrénelage adaptatif
+
+Rendre et Rendre une image ont trois choix de plus sous Anti-crénelage :, en
+plus de Non et Oui : **Adaptatif, jusqu'à 16 échantillons**, **jusqu'à 64** et
+**jusqu'à 256**. Avec `-render`, `-adaptiveaa 16`, `64` ou `256` fait de même.
+
+L'anticrénelage ordinaire prend le même nombre d'échantillons dans chaque
+pixel, et c'est la mémoire qui décide combien : 4×4 seulement tant que l'image
+agrandie reste sous 15 Mo, soit environ 350×350 pixels, donc 2×2 à la taille
+d'un écran. À 2×2, les reflets et les filaments restent granuleux, alors que
+les parties lisses de l'image seraient les mêmes avec un seul échantillon.
+
+L'anticrénelage adaptatif part de cette passe 2×2, à n'importe quelle taille,
+et l'examine. Un pixel est agité quand, parmi ses quatre échantillons et les
+plus proches de ses voisins, un canal varie de plus de 8 niveaux. Les pixels
+agités sont recalculés point par point, avec la même fonction que celle avec
+laquelle le moteur dessine un pixel, en tours de 16, 64 et 256 échantillons.
+Chaque tour place un échantillon dans chaque bloc égal du carré du pixel et
+garde ceux du tour d'avant, donc s'arrêter après n'importe quel tour laisse le
+pixel échantillonné uniformément. Un pixel s'arrête plus tôt quand un tour de
+plus ne pourrait pas déplacer sa couleur d'un niveau ; les autres vont
+jusqu'aux échantillons demandés. La moyenne se fait en lumière linéaire quand
+`-linearaa`, ou l'entrée de menu ci-dessus, est actif. Les autres pixels
+gardent leur 2×2.
+
+La mémoire ne grandit pas avec les échantillons, il n'y a donc pas de taille à
+partir de laquelle il renonce, et la même position donne la même image, au bit
+près, avec n'importe quel nombre de threads : l'endroit où tombe un échantillon
+se calcule à partir du pixel, il n'est pas tiré au hasard. Le rendu indique
+combien de pixels il a repris.
+
+Il ne travaille que sur la fractale. Avec un autre filtre ou la rotation rapide
+actifs, le rendu s'arrête avec un message au lieu de dessiner autre chose :
+ceux-ci changent l'image après le point où un échantillon est calculé. Il
+demande une image en vraies couleurs.
+
+Ce qu'il coûte dépend de la part de l'image qui est agitée. Une position avec
+une formule utilisateur, rendue en 960×540 sur un core, avec 37 % de pixels
+agités :
+
+| Anticrénelage | Temps | Distance à 64 échantillons partout |
+| --- | --- | --- |
+| Oui (2×2) | 53 s | 0.027 |
+| 16 échantillons partout | 201 s | 0.016 |
+| Adaptatif, jusqu'à 16 échantillons | 165 s | 0.016 |
+| Adaptatif, jusqu'à 64 échantillons | 320 s | 0.011 |
+| 64 échantillons partout | 700 s | — |
+
+Sur une image agitée presque partout, le gain disparaît. Une autre position,
+en 1920×1080 avec 74 % de pixels agités, a pris 4 min 24 s avec Oui,
+21 min 44 s en adaptatif jusqu'à 16 échantillons et 60 min 41 s jusqu'à 64,
+contre 17 min 43 s pour 16 échantillons partout. La passe adaptative travaille
+pixel par pixel, sans les raccourcis du moteur de zoom (symétrie, estimation des
+zones uniformes) : quand la plus grande partie de l'image est agitée, elle coûte
+plus que les échantillons partout, mais le résultat reste plus proche de la
+référence.
 
 ## Langues
 

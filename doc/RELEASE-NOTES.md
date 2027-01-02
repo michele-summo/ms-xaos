@@ -1,99 +1,83 @@
-# MS XaoS 2.14
+# MS XaoS 3.2.1
 
 What has changed since
-[2.11](https://github.com/michele-summo/ms-xaos/releases/tag/v2.11). Versions
-2.12 and 2.13 were never released on their own, so what they brought is here
-too. Everything MS XaoS adds over
-[XaoS](https://github.com/xaos-project/XaoS) 4.3.3 is in the notes of
-[1.6](https://github.com/michele-summo/ms-xaos/releases/tag/v1.6),
-[1.7](https://github.com/michele-summo/ms-xaos/releases/tag/v1.7),
-[1.7.2](https://github.com/michele-summo/ms-xaos/releases/tag/v1.7.2),
-[1.7.4](https://github.com/michele-summo/ms-xaos/releases/tag/v1.7.4),
-[1.8.0](https://github.com/michele-summo/ms-xaos/releases/tag/v1.8.0),
-[2.3](https://github.com/michele-summo/ms-xaos/releases/tag/v2.3),
-[2.4](https://github.com/michele-summo/ms-xaos/releases/tag/v2.4),
-[2.5](https://github.com/michele-summo/ms-xaos/releases/tag/v2.5),
-[2.7](https://github.com/michele-summo/ms-xaos/releases/tag/v2.7) and
-[2.11](https://github.com/michele-summo/ms-xaos/releases/tag/v2.11), and the
-[guide](https://github.com/michele-summo/ms-xaos/blob/v2.14/doc/ms-xaos-guide.md)
+[2.14](https://github.com/michele-summo/ms-xaos/releases/tag/v2.14). Versions
+2.15 to 3.2 were never released on their own, so what they brought is here
+too. The notes of 2.14 list those of the releases before it, and the
+[guide](https://github.com/michele-summo/ms-xaos/blob/v3.2.1/doc/ms-xaos-guide.md)
 says what each thing does and why it was made that way.
 
-## The formula reference at hand
+## Layers
 
-**Fractal → User formula** has a **Formula reference...** button beside OK,
-which opens the reference at the tab it was left at. The inside and outside
-**Tessellation...** dialogs have one too, which opens it at the Tilings tab.
-The dialogs wait for you while the reference, a window of its own, is
-scrolled and read.
+**View → Layers** opens a panel that floats over the picture, with up to
+sixteen layers. A layer colours the same orbits another way, at no further
+calculation, or has a calculation of its own: its formula, iterations, bailout,
+plane and seed. Each has an opacity and one of nineteen blendings, or moves the
+palette of another layer up or down by its brightness.
 
-## Turning a value: `rotate`
+A second palette, of opacities, makes parts of a layer transparent. The
+background can be left out, and PNG and WebP images keep the transparency.
+**Colors as light** keeps what goes over white or under black until the end,
+with exposure, contrast and saturation.
 
-`rotate(z, angle)` turns `z` clockwise about the origin by `angle` radians,
-`z*e^(-i*angle)`, whatever the view's own angle; a picture drawn from a point
-put through it turns clockwise with it. A whole number of quarter turns is
-exact, so a whole turn is no turn at all, to the bit, even when the angle
-comes out of a division such as `180/180*pi`.
+## Orbit traps
 
-Two variable suffixes say it shorter. `_rNtD` turns by *N*/*D* of half a turn,
-so `p4_r3t7` is `rotate(p4,3/7*pi)`; `_rN`, without the `t`, turns by *N*
-degrees, so `z_r45` is `rotate(z,45/180*pi)`. They chain with the other
-suffixes, read from left to right.
+Two new colouring modes, inside and outside, colour a point by what its orbit
+does near a shape: a point, a line, a cross, a ring, a square or a diamond; or
+near a picture, transparency included. The picture can be an SVG, drawn at as
+many pixels as asked for. A position keeps a copy of it beside it, or holds it.
 
-## Choosing among values: argmin and argmax
+## Edges
 
-Six functions take any number of arguments and choose among them:
+**Edges**, under Incoloring mode and Outcoloring mode, draws only the lines
+where the colours of that side change, as thick as asked for. They are told by
+how far along the palette the colour is, and **Insensitivity to palette
+change** says how much of it there is from one line to the next. The thickness
+is that in a picture 1920 pixels long, and in proportion at any other size: a
+render at 4K looks as the one in Full HD does.
 
-* `argminm(z1, z2, ...)` and `argmaxm(z1, z2, ...)` hand back whole the value
-  whose modulus is the smallest or the largest.
-* `argminx(z1, z2, ...)` and `argmaxx(z1, z2, ...)` take the smallest or the
-  largest real part and imaginary part, each on its own, so the two parts may
-  come from different values: `argminx({1,2}, {-3,5}, {4,-6})` is `{-3,-6}`.
-* `argminxa(z1, z2, ...)` and `argmaxxa(z1, z2, ...)` do the same by absolute
-  value and keep the sign: `argminxa({1,2}, {-3,5}, {4,-6})` is `{1,2}`.
+## Fast Julia mode in its own window
 
-Of two alike, every one of them keeps the one written first, `x` and `-x`
-included for the absolute values, so `argminxa({1,2}, {-1,-1}, {2,1})` is
-`{1,-1}`. Two moduli or absolute values a few units in the last place apart
-count as alike: values equal in exact arithmetic seldom come out equal to the
-bit, and a choice made by the last bits would draw as noise.
-`argminm(z^2, z_r90^2)+c` draws `z^2+c`. An empty place is passed over, and
-one value alone is that value.
+It was drawn in a corner of the picture, and so ended up in what was saved. It
+is now a window beside it, with the Julia set of the point under the pointer,
+user formulas included.
 
-## A delta for the random poly
+## Renders and images
 
-The random poly of the reference's Utilities tab has a fifth field,
-**Argument delta (degrees)**. Empty, as it starts, the draws are what they
-were, and the same seed gives the same poly. Given a delta, the first
-coefficient's argument still goes round the whole turn and every other one is
-drawn within that many degrees of it.
+* **Adaptive antialiasing**, in the render dialogs and with `-adaptiveaa`: up
+  to 16, 64 or 256 samples, only in the pixels that need them.
+* **Lossless WebP**, in Save as, in the render dialogs and with
+  `-renderformat webp`.
+* Positions and animations carry the date they were written on.
 
-## The formula bar
+## Gone
 
-**Fractal → User formula** opens, as before, on an empty bar with the formula
-used last faint in it, which OK on the empty bar takes. Once a formula has
-been chosen there with OK, it opens from then on, until XaoS is closed, with
-the formula in use written out. The bar, its two history arrows and its label
-now line up with one line of formula, and the arrows and the label stay
-beside the first line while the bar grows below.
+The filters that worked on the finished picture: 3D, starfield, stereogram,
+interlacing, motion blur, emboss and the two edge detections. A file that uses
+one still opens and is drawn without it; one with an edge filter gets edges of
+one pixel.
+
+## Put right
+
+* A position that does not name its iterations was saved with 170, and opened
+  with 100.
+* Old positions with true colour, mode 10 at the time, opened with another
+  mode. And with a smooth mode outside, true colour inside was a single colour.
+* XaoS-quad worked out part of the colouring at 64 bits; it now keeps its own
+  113 throughout.
+* On Apple Silicon a picture could differ in the last bit of its calculations
+  from the same one elsewhere, because the compiler joined two operations.
 
 ## Translations and the guide
 
-Every new text of the interface is translated into German, Spanish, French,
-Italian, Portuguese and Russian, and the guide describes everything above in
-English and in the six translations.
-
-## Tests
-
-435 tests, 76 more than in 2.11: the new functions, the suffixes and the
-exact quarter turns in the parser's suite, the suffixes drawn against the
-calls written out, the ties of the argmin and argmax functions, and the random
-poly's draws with and without a delta.
+Every new text is translated into German, Spanish, French, Italian, Portuguese
+and Russian, and so is the guide.
 
 ## Compatibility
 
-* Positions saved by 2.11 load and draw as 2.11 draws them; none of the
-  changes moves a setting.
-* Those saved by 2.14 open in 2.11 unless their user formula uses `rotate`,
-  the `_r` suffixes or the argmin and argmax functions.
-* The download for Windows holds XaoS.exe and XaoS-quad.exe as before; the one
-  for macOS holds the ordinary build alone.
+* Positions saved by 2.14 open, and draw as they did but for what is under
+  *Gone* and *Put right*.
+* Those saved by 3.2.1 open in 2.14 unless they use something new: layers,
+  traps, edges, transparency or colours as light.
+* The download for Windows holds XaoS.exe and XaoS-quad.exe; the one for macOS
+  holds the ordinary build alone.

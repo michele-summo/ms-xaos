@@ -115,6 +115,7 @@ CustomDialog::CustomDialog(struct uih_context *uih, const menuitem *item,
     /* The form each field went into, for the fields shown only with a
      * choice, which are hidden and shown in their own form. */
     QList<QFormLayout *> fieldForm;
+    QList<int> fieldRow;
     auto addColumn = [this, columnsLayout, &formLayout]() {
         if (formLayout != NULL) {
             QFrame *rule = new QFrame(this);
@@ -367,6 +368,7 @@ CustomDialog::CustomDialog(struct uih_context *uih, const menuitem *item,
             formLayout->addRow(label, field);
         }
 
+        fieldRow.append(formLayout->rowCount() - 1);
         if (dialog[i].viewtools)
             addViewTools(formLayout, i, i - dialog[i].viewtools);
     }
@@ -380,13 +382,15 @@ CustomDialog::CustomDialog(struct uih_context *uih, const menuitem *item,
         if (back <= 0 || back > i)
             continue;
         QComboBox *choice = findChild<QComboBox *>(fieldName(i - back));
-        QWidget *field = findChild<QWidget *>(fieldName(i));
-        if (choice == NULL || field == NULL)
+        if (choice == NULL)
             continue;
         const int at = dialog[i].shownat;
         QFormLayout *form = fieldForm[i];
-        auto follow = [this, form, field, at](int index) {
-            form->setRowVisible(field, index == at);
+        /* by the row, a field being more than one widget where it has a
+         * button beside it */
+        const int row = fieldRow[i];
+        auto follow = [this, form, row, at](int index) {
+            form->setRowVisible(row, index == at);
             adjustSize();
         };
         follow(choice->currentIndex());
@@ -617,8 +621,10 @@ void CustomDialog::chooseInputFile()
 
     QSettings settings;
     QString fileLocation = settings.value("MainWindow/lastFileLocation", QDir::homePath()).toString();
+    const char *kinds = m_dialog[i].kinds;
     QString fileName = QFileDialog::getOpenFileName(
-            this, m_dialog[i].question, fileLocation, "*.xpf *.png *.xaf");
+            this, m_dialog[i].question, fileLocation,
+            kinds != NULL ? kinds : "*.xpf *.png *.xaf");
     if (!fileName.isNull()) {
         field->setText(fileName);
         settings.setValue("MainWindow/lastFileLocation", QFileInfo(fileName).absolutePath());

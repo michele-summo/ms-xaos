@@ -40,6 +40,10 @@ where `qwebp.dll` is what saving WebP needs). Run it after changing Qt, or
 `bin/` keeps the DLLs of the Qt it had before. The kit is Qt 6.12.0 since
 version 2.16; the 6.8.0 build folders point at a Qt that is gone.
 
+On Linux, `tools/windows-from-linux` makes the same two programs, packed
+to try on Windows, and with `--test` runs the suite through Wine; see
+[tools/README.md](tools/README.md). It needs neither installing nor a password.
+
 ## Translations
 
 ### Which languages
@@ -145,7 +149,7 @@ version.
 cd build/Desktop_Qt_6_12_0_MinGW_64_bit-Release && ctest -j4
 ```
 
-The suite has 435 tests; say how many when reporting. `randsc_speed` and
+The suite has 444 tests; say how many when reporting. `randsc_speed` and
 `phist_speed` measure ratios of timings and can fail under a loaded machine:
 run them again on their own (`ctest -R randsc_speed`) before treating a
 failure as real.

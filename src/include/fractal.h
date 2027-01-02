@@ -31,7 +31,7 @@
  * true colour sits: last, which three places used to spell as the number 10
  * and would have gone on spelling as 10 after modes were added in front of
  * it. */
-#define INCOLORING 31
+#define INCOLORING 33
 /* True colour used to be the last inside mode and was found by counting from
  * the end. The three fractional Brownian motion modes are written after it so
  * that every number already saved in a position still means what it meant, so
@@ -51,6 +51,38 @@
 /* The tiles of one of randsctile's tilings, which took the place of hexagon
  * tiles before that was ever released: its number is free to take. */
 #define INCOLORING_TESSELLATION 30
+/* The orbit traps: a shape, coloured through the palette by what the trap
+ * caught, and a picture, which brings its own colours. They look at every
+ * pass, which the calculation loops do not let a colouring do, and so are
+ * drawn through calculate_layered; see layers.h. */
+#define INCOLORING_TRAP 31
+#define INCOLORING_TRAP_IMAGE 32
+/* The shapes, numbered as trap() numbers them in a user formula. */
+#define TRAP_POINT 0
+#define TRAP_HLINE 1
+#define TRAP_VLINE 2
+#define TRAP_CROSS 3
+#define TRAP_RING 4
+#define TRAP_SQUARE 5
+#define TRAP_DIAMOND 6
+#define TRAPSHAPES 7
+/* Which of the passes that fall in the trap counts. */
+#define TRAP_CLOSEST 0
+#define TRAP_FIRST 1
+#define TRAP_LAST 2
+#define TRAPWHICH 3
+/* What of the catch the palette is read by. */
+#define TRAP_DISTANCE 0
+#define TRAP_ITERATION 1
+#define TRAP_ANGLE 2
+#define TRAP_MODULUS 3
+#define TRAPCOLORS 4
+/* Where the size starts, and the entries a transparency palette spans: those
+ * of a palette of the editor, thirty-one colours of eight. */
+#define TRAP_SIZE 1
+#define ALPHA_LENGTH 248
+/* The stops a transparency palette may have. */
+#define ALPHA_MAXSTOPS 32
 /* What it colours by, and how its tiles stand apart; see intessellcolor. */
 #define TESSELL_ANGLE 0
 #define TESSELL_MIDDLE 1
@@ -131,15 +163,19 @@ enum OutColormode {
                     ColOut_tessell_smooth,
                     ColOut_tessell_iter,
                     ColOut_tessell,
-                    ColOut_MAXMode = ColOut_tessell
+                    /* The orbit traps, as INCOLORING_TRAP and its picture
+                     * are inside. */
+                    ColOut_trap,
+                    ColOut_trap_image,
+                    ColOut_MAXMode = ColOut_trap_image
                   };
    enum OutColormode ColorMode;
-   int AsInt() {return ColorMode; }
+   int AsInt() const {return ColorMode; }
    OutColormodeClass &operator=(enum OutColormode Color) {ColorMode = Color; return *this;}
 
-   bool operator==(enum OutColormode Color) {return ColorMode == Color;}
-   bool operator!=(enum OutColormode Color) {return ColorMode != Color;}
-   bool operator!=(const OutColormodeClass &Color) {return ColorMode == Color.ColorMode;}
+   bool operator==(enum OutColormode Color) const {return ColorMode == Color;}
+   bool operator!=(enum OutColormode Color) const {return ColorMode != Color;}
+   bool operator!=(const OutColormodeClass &Color) const {return ColorMode == Color.ColorMode;}
 };
 
 typedef OutColormodeClass OutColormodeType;
@@ -162,11 +198,18 @@ typedef struct {
     number_t rr, ri;
 } vinfo;
 typedef unsigned int (*iterationfunc)(number_t, number_t, number_t, number_t);
+struct orbit;
+struct fractal_context;
+/* The same loop handing back the orbit and not a colour; see layers.h. */
+typedef void (*orbitfunc)(number_t, number_t, number_t, number_t,
+                          const struct fractal_context &, struct orbit &);
 struct formula {
     int magic;
     iterationfunc calculate, calculate_periodicity, smooth_calculate,
         smooth_calculate_periodicity;
-    void (*calculate_julia)(struct image *img, number_t pre, number_t pim);
+    /* the Julia sets lie about the origin, within two of it; otherwise they are
+     * looked for where v looks */
+    int juliacentred;
     const char *name[2];
     const char *shortname;
     vinfo v;
@@ -176,6 +219,7 @@ struct formula {
     struct symmetryinfo out[OUTCOLORING + 1];
     struct symmetryinfo in[INCOLORING + 1];
     int flags;
+    orbitfunc orbit;
 };
 
 
@@ -292,6 +336,18 @@ struct fractal_context {
      * the frequency multiplies it: k*f(a). Nought, ident, leaves it as it
      * was; the modes that do not repeat never read it. */
     int incolorperiodicfun;
+    /* How thick the edges of each side's colouring are drawn, in pixels of
+     * the finished picture, with nothing between them. Nought, where they
+     * start, and the side is coloured whole. And how many entries of the
+     * palette the colour goes on by from one edge to the next, whatever the
+     * mode, its speed and its function make them of: one, where it starts, is
+     * an iteration of iter. */
+    number_t inedge, outedge;
+    number_t inedgeleast, outedgeleast;
+    /* While a zoom runs, the size of a pixel the edges are as thick for: that
+     * of the points it keeps, for the new ones among them to have the same.
+     * Nought is that of the picture. Never saved. */
+    number_t edgepixel;
     /* The decompositions' settings, a side at a time: binary decomposition
      * and color decomposition outside, sign(imag), Decomposition-like and
      * fbm + decomposition inside.
@@ -457,6 +513,46 @@ struct fractal_context {
     number_t outtessellintensity, outtessellfrequency;
     int outtessellscaling;
     number_t outtessellfactor;
+    /* The orbit trap, one for the two sides: the orbit is one, and what it
+     * passed through does not depend on where it ended.
+     *
+     * shape     what the orbit is measured against, one of the TRAP_ shapes,
+     *           or the picture for the picture modes
+     * x, y      where its middle is, on the plane
+     * size      the radius of a ring, the half side of a square, the half
+     *           diagonal of a diamond, the width of a picture
+     * rotation  degrees, anticlockwise
+     * which     which pass counts: the one that came closest, or the first
+     *           or the last that came within width of the shape. A picture
+     *           with holes is looked through: first lays the later passes
+     *           under the earlier, last over them
+     * width     how near is in the trap; for closest, nought is any distance
+     *           and more leaves out what never came that near
+     * skip      points of the orbit let by before the trap is set. The first
+     *           is the pixel itself, where z starts at it: at nought a shape
+     *           is seen where it lies and then where the orbits take it, at
+     *           one only where they do, as trap() has it
+     * color     what the palette is read by: the distance, the pass, the
+     *           angle about the middle, how far from the middle
+     * image     the picture, by its number in the register of trapimage.h;
+     *           nought is none, and then the picture modes catch nothing
+     * resolution  the pixels of the longest side of a picture that is a
+     *           drawing and has none of its own */
+    int trapshape;
+    number_t trapx, trapy, trapsize, traprotation;
+    int trapwhich;
+    number_t trapwidth;
+    int trapskip, trapcolor, trapimage, trapresolution;
+    /* The transparency palette: as the palette gives a colour to every place,
+     * so this gives it an opacity. count stops, from nought to a hundred,
+     * evenly spaced round length entries of the palette and joined by
+     * straight lines, the last to the first; shift entries on. The inside
+     * where it is flat has no place, and an opacity of its own.
+     * With no stops, where it starts, everything is opaque. */
+    int alphacount;
+    unsigned char alphastops[ALPHA_MAXSTOPS];
+    number_t alphalength, alphashift;
+    int alphainside;
     //MSUMMO HACK 20220409
     int pndefault;
     int newtonmodesffe;
@@ -475,6 +571,14 @@ struct fractal_context {
     iterationfunc calculate[2];
     number_t periodicity_limit;
     struct palette *palette; /*fractal's palette */
+    /* The layers this context is the active one of; NULL for none. */
+    struct fractal_layers *layers;
+    /* Which of a thread's user formulas its calculation goes by: nought the
+     * picture's, and the layer's place counted from one for one with its
+     * own. */
+    int sffeslot;
+    /* Filled by set_fractalc: the picture goes through calculate_layered. */
+    int layered;
 };
 typedef struct fractal_context fractal_context;
 
@@ -525,7 +629,7 @@ extern int sffe_formula_noise;
 
 #define BTRACEOK                                                               \
     ((cformula.flags & (2 << cfractalc.mandelbrot)) &&                         \
-     !cfractalc.incoloringmode && BTRACE_NOISE_OK &&                           \
+     !cfractalc.incoloringmode && !cfractalc.layered && BTRACE_NOISE_OK &&     \
      cfractalc.coloringmode != OutColormodeType::ColOut_potential)
 #define my_rotate(f, x, y)                                                        \
     {                                                                          \
@@ -544,6 +648,8 @@ extern int sffe_formula_noise;
 
 #ifdef USE_SFFE
 void sffe_setlocal(fractal_context *c);
+/* Has this thread go by another of its user formulas; see sffeslot. */
+void sffe_select(int slot);
 #endif
 
 extern struct symmetryinfo2 cursymmetry;
@@ -577,6 +683,11 @@ void set_formula(fractal_context *, int);
 extern thread_local number_t color_px, color_py;
 
 void set_fractalc(fractal_context *, struct image *img);
+/* The parts of set_fractalc that work out what a calculation reads, for a
+ * layer's own; and whether a colouring wants the smooth count. */
+void prepare_bailout(fractal_context *c);
+void prepare_periodicity(fractal_context *c, struct image *img);
+int wants_smooth(const fractal_context *c, const struct palette *palette);
 
 /* Works out inplan and outplan from the two groups of each side. set_fractalc
  * calls it once a picture; anything else that colours with a context it has

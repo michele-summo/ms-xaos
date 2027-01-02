@@ -7,6 +7,7 @@
 #include "xerror.h"
 #include "filter.h"
 #include "fractal.h"
+#include "layers.h"
 #include "xthread.h"
 struct antidata {
     int shift;
@@ -26,6 +27,7 @@ struct antidata {
  * accumulating two channels in one register -- which is why the plain
  * behaviour is kept as it was rather than replaced. */
 int antialias_linear = 0;
+int antialias_shift = 0;
 
 /* sRGB code -> linear light, and back. The forward table is 16 bit so that a
  * sum of up to 16 samples keeps its precision; the reverse is indexed by the
@@ -60,6 +62,14 @@ static void build_tables(void)
     tables_ready = 1;
 }
 
+void antialias_curves(const unsigned short **to_linear,
+                      const unsigned char **from_linear)
+{
+    build_tables();
+    *to_linear = srgb_to_linear;
+    *from_linear = linear_to_srgb;
+}
+
 /* Mean of n sRGB codes, taken in linear light. */
 static inline unsigned int mean_linear(unsigned int sum, int n)
 {
@@ -77,8 +87,11 @@ static int initialize(struct filter *f, struct initdata *i)
 {
     struct antidata *s = (struct antidata *)f->data;
     build_tables();
-    if (i->image->width * i->image->height * i->image->bytesperpixel * 2 * 16 >
-        15 * 1024 * 1024) {
+    if (antialias_shift > 0) {
+        s->shift = antialias_shift;
+    } else if (i->image->width * i->image->height * i->image->bytesperpixel *
+                   2 * 16 >
+               15 * 1024 * 1024) {
         s->shift = 1;
     } else {
         s->shift = 2;
@@ -300,6 +313,12 @@ static void anti32(void *data, struct taskinfo */*task*/, int r1, int r2)
     unsigned int sum1 = 0, sum2 = 0;
     unsigned int xstep = 1U << s->shift;
     int i;
+    /* What the layers leave of a transparent picture is each colour by how
+     * much there is of it, and that beside it: what the curve would make of
+     * either is not a colour. */
+    const int linear = antialias_linear &&
+                       !(f->fractalc != NULL && f->fractalc->layers != NULL &&
+                         f->fractalc->layers->transparent);
     if (!srci->palette->info.truec.byteexact) {
         x_fatalerror(
             "Antialiasing filter:Unsupported colormask2!  ask authors to add support for this :)");
@@ -310,7 +329,7 @@ static void anti32(void *data, struct taskinfo */*task*/, int r1, int r2)
         ystart = ((unsigned int)i) << s->shift;
         xstart = 0;
         for (; dest < destend; dest++) {
-            if (antialias_linear) {
+            if (linear) {
                 /* One accumulator per byte instead of two channels packed into
                  * one register: the curve has to be applied per channel, so
                  * the packing cannot survive. */

@@ -4,6 +4,8 @@
 #include "xio.h"
 #include "fractal.h"
 #include "undo.h"
+#include "filter.h"
+#include "layers.h"
 
 #define MAXFILTERS 20
 #define AVRGSIZE 50
@@ -46,7 +48,7 @@ struct uih_savedcontext {
     tl_timer *synctimer;
     struct fractal_context *fcontext;
     int clearscreen;
-    int fastmode, juliamode, fastrotate, autorotate;
+    int fastmode, fastrotate, autorotate;
     number_t rotationspeed;
     int firsttime;
     int filter[MAXFILTERS];
@@ -55,6 +57,14 @@ struct uih_savedcontext {
     int cycling;
     int shifted;
     int manualpaletteshift;
+    /* the layers as last written; see layersversion */
+    int layersversion;
+    /* Where the pictures of the traps go, one of UIH_IMAGES_; the directory
+     * of the file, for the ones beside it; and the ones embedded so far, which
+     * are not embedded twice. */
+    int images;
+    char *imagedir;
+    int embedded[LAYERS_MAX], nembedded;
     int direction;
     int cyclingspeed;
     int zoomactive;
@@ -144,8 +154,6 @@ struct uih_context {
     struct filter *rotatef;  /* Special filters handler by ui_helper: */
     struct filter *zengine;
     struct filter *fixedcolor;
-    /*Julia/filter mechanizm */
-    struct filter *subwindow, *julia, *smalliter;
     struct filter *filter[MAXFILTERS];
 
     /*General status variables */
@@ -153,11 +161,17 @@ struct uih_context {
     int rotatemode;         /*ROTATE_NONE, ROTATE_CONTINUOUS or ROTATE_NONE */
     number_t rotationspeed; /*speed of continuous rotation */
     int fastmode;           /*when draw in fast mode */
-    int juliamode;
+    int juliamode; /* the window with the Julia set is wanted */
     int fastrotate;
     int incomplete; /*1 if image is not completely calculated or in animation */
     int dirty;      /*1 if image is inexact */
     int inanimation;              /*1 if uih_update wants to be called soon */
+    /* the calculation the image on the screen began with, and the size its
+     * pixels had then, for the edges of a layer: see layers_edged. A zoom draws
+     * the points it adds for that size too, until it is half what it was or
+     * half as much again, and then all of them for the one there is */
+    int edgeversion;
+    number_t edgesize;
     int fastanimation;            /*1 if animation needs to be fast */
     int palettetype, paletteseed; /*0 for default palette,1,2 for random */
     int clearscreen;              /*1 when ui want to clear screen */
@@ -257,6 +271,21 @@ struct uih_context {
 
     int paletteshift;
     int manualpaletteshift;
+
+    /* The layers. The one edited is fcontext and the palette in use, and has
+     * neither among them (see layers.h); recipes holds what the others'
+     * palettes are made from. The version moves with whatever a layer is
+     * besides what is drawn in it. */
+    struct fractal_layers *layers;
+    struct paletterecipe recipes[LAYERS_MAX];
+    int layersversion;
+    /* While a layer that is not the edited one is being saved, the recipe of
+     * its palette. */
+    const struct paletterecipe *savedrecipe;
+    /* How the next position saves the pictures of its traps, and where; and
+     * whether the user wants them in the positions rather than beside. */
+    int saveimages;
+    char *saveimagedir;
 
     struct uih_message messg;
 
@@ -427,6 +456,7 @@ int uih_cycling_on(struct uih_context *c);
 
 /*fractal context manipulation routines */
 void uih_setformula(uih_context *c, int formula);
+void uih_changeformula(uih_context *c, int formula);
 void uih_setperbutation(uih_context *c, number_t re, number_t im);
 void uih_setmaxiter(uih_context *c, int maxiter);
 void uih_setbailout(uih_context *c, number_t bailout);
@@ -443,6 +473,8 @@ void uih_setincolorspeed(uih_context *c, number_t speed);
 void uih_setincolorfun(uih_context *c, int func);
 void uih_setincolorshift(uih_context *c, int shift);
 void uih_setincolorfrequency(uih_context *c, number_t frequency);
+void uih_setedge(uih_context *c, int inset, number_t thickness);
+void uih_setedgeleast(uih_context *c, int inset, number_t least);
 void uih_setincolorperiodicfun(uih_context *c, int func);
 void uih_setdecomposition(uih_context *c, int inset, int sectors,
                           number_t rotation, int of, int radial,
@@ -474,6 +506,17 @@ void uih_settessellationintensity(uih_context *c, number_t intensity);
 void uih_setouttessellation(uih_context *c, int tiling, int colour, int fill,
                             number_t intensity, number_t frequency,
                             int scaling, number_t factor);
+void uih_setorbittrap(uih_context *c, int shape, number_t x, number_t y,
+                      number_t size, number_t rotation, int which,
+                      number_t width, int skip, int color);
+void uih_settrapimage(uih_context *c, int number);
+void uih_settrapresolution(uih_context *c, int longest);
+/* stops, as numbers from nought to a hundred with anything between them; an
+ * empty text turns the transparency palette off */
+void uih_setalphapalette(uih_context *c, const char *stops, number_t length,
+                         number_t shift, int inside);
+/* and the stops back as that text, in a buffer of the function's own */
+const char *uih_alphastops(const struct fractal_context *f);
 void uih_setpndefault(uih_context *c, int periodicity);
 void uih_setnewtonmodesffe(uih_context *c, int periodicity);
 void uih_setnewtonconvergence(uih_context *c, number_t periodicity);
@@ -484,8 +527,74 @@ void uih_setguessing(uih_context *c, int range);
 void uih_setperiodicity(uih_context *c, int periodicity);
 void uih_display(uih_context *c);
 void uih_disablejulia(uih_context *c);
-int uih_enablejulia(uih_context *c);
+void uih_enablejulia(uih_context *c);
+/* The point of the plane under a pixel of the image. */
+void uih_pointat(uih_context *c, int x, int y, number_t *re, number_t *im);
 void uih_setjuliaseed(uih_context *c, number_t zre, number_t zim);
+
+/* The layers, counted from one as the commands count them, the lowest first.
+ * Whatever changes them redraws the picture. */
+void uih_layers_init(uih_context *c);
+void uih_layers_free(uih_context *c);
+/* Back to one layer, the one edited, as it is. */
+void uih_layerreset(uih_context *c);
+/* A new layer over the edited one, which it starts as a copy of and takes the
+ * place of; own gives it a calculation of its own. */
+void uih_layeradd(uih_context *c, const char *name, int own);
+void uih_layerselect(uih_context *c, int n);
+void uih_layerdelete(uih_context *c, int n);
+void uih_layermove(uih_context *c, int n, int to);
+void uih_layerset(uih_context *c, int n, const char *name, int visible,
+                  int opacity, int blend);
+void uih_layerown(uih_context *c, int n, int own);
+void uih_layerbackground(uih_context *c, int r, int g, int b);
+void uih_layertransparent(uih_context *c, int transparent);
+/* What a layer blended by shifting the palette moves, the layer below it for
+ * a target of nought, and how far; see fractal_layer. */
+void uih_layershift(uih_context *c, int n, int target, number_t multiplier);
+/* The colours kept as light; see layer_light. */
+void uih_layerlight(uih_context *c, int on, number_t exposure,
+                    number_t contrast, number_t saturation, int remember);
+/* Whether either is not where it starts, and so is saved. */
+int uih_layershift_used(const struct fractal_layer *layer);
+int uih_layerlight_used(const struct layer_light *light);
+/* Hands every layer's user formula to the threads again, for when somebody
+ * else has used them. */
+void uih_layers_resync(uih_context *c);
+/* Whether the layers are more than the one, opaque, there always was. */
+int uih_layers_used(const uih_context *c);
+/* Whether a change of formula leaves the view where it is: it does while a
+ * layer looks through the same view at a calculation of its own. */
+int uih_layers_holdview(const uih_context *c);
+/* A layer as a context by itself, with the calculation it shares and the view
+ * of the picture: the user formula's parsers are somebody's, and it is only
+ * to be read. */
+void uih_layer_context(const uih_context *c, int i,
+                       struct fractal_context *context);
+/* The recipe of the palette in use. */
+void uih_getrecipe(uih_context *c, struct paletterecipe *recipe);
+
+/* The pictures of the traps, in a position: by the hash they are registered
+ * under, which only this run of the program knows, for the undo history; as
+ * files beside it; or whole in it. */
+#define UIH_IMAGES_KEPT 0
+#define UIH_IMAGES_BESIDE 1
+#define UIH_IMAGES_EMBEDDED 2
+/* The directory of the files, inside the one of the position. */
+#define UIH_IMAGES_DIRECTORY "xaos-images"
+extern int uih_embedimages;
+extern const char *const layer_kinds[];
+/* Has the next position saved keep its pictures so; filename is where it is
+ * going, and may be NULL when they do not go beside it. */
+void uih_nextimages(uih_context *c, int images, xio_constpath filename);
+/* Writes a picture beside a position and gives its path relative to it, in a
+ * buffer of the function's own, or NULL when it cannot. */
+const char *uih_writetrapimage(const char *directory,
+                               const struct trapimage *image);
+int uih_loadtrapimage(uih_context *c, xio_constpath filename);
+void uih_playtrapimage(uih_context *c, const char *path);
+void uih_playtrapimagedata(uih_context *c, const char *name, const char *data);
+void uih_playtrapimagekept(uih_context *c, const char *hash);
 
 /*filter manipulation */
 int uih_enablefilter(uih_context *c, int n);
@@ -605,8 +714,8 @@ int uih_renderanimation(struct uih_context *gc, const char *basename,
                         const char *extension,
                         const xio_constpath animation, int width, int height,
                         float pixelwidth, float pixelheight, int frametime,
-                        int type, int antialiasing, int slowmode,
-                        int letterspersec, const char *catalog);
+                        int type, int antialiasing, int adaptive,
+                        int slowmode, int letterspersec, const char *catalog);
 
 void uih_initmessages(uih_context *c);
 void uih_destroymessages(uih_context *c);

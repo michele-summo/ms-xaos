@@ -8,7 +8,7 @@
 // one says which it is. The name is only what gets displayed; the application
 // name Qt is given stays "XaoS" for both, since that is also what decides
 // where the settings are stored and the two should go on sharing those.
-#define XaoS_VERSION_BASE "2.16"
+#define XaoS_VERSION_BASE "3.2.1"
 #ifdef USE_FLOAT128
 #define XaoS_NAME "MS XaoS Quad"
 #define XaoS_VERSION XaoS_VERSION_BASE "_Quad"
@@ -99,6 +99,10 @@ typedef double number_t;
 
 // Fractal defaults
 #define DEFAULT_MAX_ITER 100
+/* What a position that says nothing of its iterations was saved with. The
+ * default has changed three times and this has not: a file leaves them out at
+ * 170, whichever version wrote it. */
+#define SAVED_MAX_ITER 170
 #define DEFAULT_BAILOUT 4
 #define MAXSTEP (0.008 * 3)
 #define STEP (0.0006 * 3)

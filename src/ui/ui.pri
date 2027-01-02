@@ -8,6 +8,8 @@ SOURCES += \
     $$PWD/formulahelp_data.cpp \
     $$PWD/formulahint.cpp \
     $$PWD/formulapoly.cpp \
+    $$PWD/layerpanel.cpp \
+    $$PWD/juliawindow.cpp \
     $$PWD/main.cpp
 
 HEADERS += \
@@ -16,6 +18,8 @@ HEADERS += \
     $$PWD/customdialog.h \
     $$PWD/formulaedit.h \
     $$PWD/formulahelp.h \
+    $$PWD/layerpanel.h \
+    $$PWD/juliawindow.h \
     $$PWD/ui.h
 
 RESOURCES += \

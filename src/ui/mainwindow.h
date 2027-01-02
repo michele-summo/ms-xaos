@@ -9,6 +9,8 @@
 
 class QImage;
 class FractalWidget;
+class JuliaWindow;
+class LayerPanel;
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
@@ -26,6 +28,8 @@ class MainWindow : public QMainWindow
     tl_timer *arrowtimer;
     QMenuBar *menuBarRef;
     QFont messageFont;
+    JuliaWindow *juliaWindow = nullptr; /* the same */
+    LayerPanel *layerPanel = nullptr; /* made when first asked for */
 
     static QKeySequence::StandardKey keyForItem(const QString &name);
     void buildMenu(const char *name, QMenu *parent, bool numbered);
@@ -59,6 +63,9 @@ class MainWindow : public QMainWindow
     void keyPressEvent(QKeyEvent *event);
     void keyReleaseEvent(QKeyEvent *event);
     bool eventFilter(QObject *object, QEvent *event) override;
+    /* The keys pressed in a window beside the picture are the picture's, but
+     * for those the part of it they are pressed in has a use for. */
+    void sharesKeys(QWidget *window);
     void resizeEvent(QResizeEvent *event);
 #ifndef Q_OS_MACOS
     void mouseMoveEvent(QMouseEvent *event);
@@ -87,6 +94,10 @@ private slots:
      * num:den, and whether it is now. */
     void setImageAspect(int num, int den);
     bool imageHasAspect(int num, int den) const;
+    /* View -> Layers: the panel that floats over the picture. */
+    void showLayers(bool shown);
+    void showJulia(bool shown);
+    bool layersShown() const;
 };
 
 #endif // MAINWINDOW_H

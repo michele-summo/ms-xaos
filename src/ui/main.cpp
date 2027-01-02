@@ -45,6 +45,8 @@
 #include "xthread.h"
 #include "xerror.h"
 #include "xmenu.h"
+#include "trapimage.h"
+#include "misc-f.h"
 #include "grlib.h"
 #include "i18n.h"
 
@@ -61,7 +63,9 @@ float pixelwidth = 0.0, pixelheight = 0.0;
 static char *defrender = NULL;
 static const char *rbasename = "anim";
 static int alias = 0;
+static int adaptive = 0;
 static int slowmode = 0;
+static float svgscale = 1;
 static char *imgtype;
 static char *imgformat;
 static char *defsize;
@@ -78,7 +82,7 @@ const struct params global_params[] = {
     {"-maxframerate", P_NUMBER, &maxframerate,
      "Maximal framerate (0 for unlimited - default)"},
     {"", P_HELP, NULL,
-     "Pixel size options: \n\n  Knowledge of exact pixel size makes random dot stereogram look better. \n  Also is used for choosing correct view area"},
+     "Pixel size options: \n\n  Knowledge of exact pixel size is used for choosing correct view area"},
     {"-pixelwidth", P_FLOAT, &pixelwidth,
      "exact size of one pixel in centimeters"},
     {"-pixelheight", P_FLOAT, &pixelheight,
@@ -96,6 +100,10 @@ const struct params global_params[] = {
      "Perform antialiasing (slow, requires quite lot of memory)"},
     {"-linearaa", P_SWITCH, &antialias_linear,
      "Average antialiasing samples in linear light, so that edges keep their brightness"},
+    {"-adaptiveaa", P_NUMBER, &adaptive,
+     "Adaptive antialiasing: up to 16, 64 or 256 samples in the pixels that need them"},
+    {"-svgscale", P_FLOAT, &svgscale,
+     "Multiply the resolution an SVG orbit trap is drawn at (up to 16384 pixels a side)"},
     {"-alwaysrecalc", P_SWITCH, &slowmode,
      "Always recalculate whole image (slowes down rendering, increases quality)"},
 
@@ -249,13 +257,23 @@ int ui_render(void)
         if (imgformat != NULL && strcmp("png", imgformat) &&
             strcmp("webp", imgformat))
             x_fatalerror("Unknown image format:%s", imgformat);
+        if (adaptive != 0 && adaptive != 16 && adaptive != 64 && adaptive != 256)
+            x_fatalerror("Adaptive antialiasing takes 16, 64 or 256 samples, not %i",
+                         adaptive);
+        if (adaptive && imagetype != TRUECOLOR && imagetype != TRUECOLOR24)
+            x_fatalerror("Adaptive antialiasing needs a truecolor image");
+        if (!(svgscale > 0 && svgscale <= 1024))
+            x_fatalerror("The SVG resolution multiplier has to be above 0 and "
+                         "at most 1024, not %g",
+                         svgscale);
+        trapimage_scale = svgscale;
         if (framerate <= 0)
             framerate = 30;
         if (!uih_renderanimation(NULL, rbasename, imgformat ? imgformat : "png",
                                  defrender, width, height,
                                  pixelwidth, pixelheight,
                                  (int)(1000000 / framerate), imagetype, alias,
-                                 slowmode, letterspersec, NULL))
+                                 adaptive, slowmode, letterspersec, NULL))
             return 2;
         return 1;
     }
@@ -383,6 +401,22 @@ static void ui_about(struct uih_context *uih)
     );
 }
 
+static bool ui_layersshown(struct uih_context *uih)
+{
+    return uih != NULL && uih->data != NULL &&
+           reinterpret_cast<MainWindow *>(uih->data)->layersShown();
+}
+static int ui_layersselected(struct uih_context *uih)
+{
+    return ui_layersshown(uih);
+}
+static void ui_layers(struct uih_context *uih)
+{
+    if (uih->data)
+        reinterpret_cast<MainWindow *>(uih->data)
+            ->showLayers(!ui_layersshown(uih));
+}
+
 static void ui_font(struct uih_context *uih)
 {
     MainWindow *window = nullptr;
@@ -459,7 +493,7 @@ static int ui_aspectratioselected(struct uih_context *uih, int ratio)
 #endif
 
 /* WARNING: Increase this number in case there are new menu items added. */
-#define MAX_MENUITEMS_I18N 48
+#define MAX_MENUITEMS_I18N 52
 /* These variables must be global: */
 static menuitem *menuitems;
 static menuitem menuitems_i18n[MAX_MENUITEMS_I18N];
@@ -549,6 +583,9 @@ static void ui_registermenus_i18n(void)
               MENUFLAG_INTERRUPT | MENUFLAG_ATSTARTUP, ui_quit, UI);
 #endif
 
+    MENUNOPCB_I("ui", NULL, TR("Menu", "Layers"), "layerpanel",
+                UI | MENUFLAG_INCALC | MENUFLAG_NOUNDO, ui_layers,
+                ui_layersselected);
     MENUNOP_I("ui", NULL, TR("Menu", "Message Font..."), "font", UI, ui_font);
     MENUNOP_I("uia", NULL, TR("Menu", "Message Font..."), "font", UI, ui_font);
 
@@ -676,6 +713,9 @@ int main(int argc, char *argv[])
     srand(time(NULL));
 
     QSettings settings;
+    trapimage_decode = decodetrapimage;
+    uih_embedimages =
+        settings.value("MainWindow/embedTrapImages", false).toBool();
 
     char *l = new char[6];
     strcpy(l, settings.value("MainWindow/language").toString().toStdString().c_str());

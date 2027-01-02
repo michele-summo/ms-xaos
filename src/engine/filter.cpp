@@ -208,6 +208,8 @@ int inherimage(struct filter *f, struct initdata *data, int flags, int width,
         data->flags |= DATALOST;
     else
         data->flags &= ~DATALOST;
+    if (!sharedimage)
+        i->samples = data->image->samples * width / data->image->width;
     f->image = data->image;
     f->childimage = i;
     f->imageversion = data->image->version;

@@ -1,0 +1,328 @@
+#!/bin/bash
+#
+# Builds MS XaoS for Windows on a Linux machine, and packs it ready to be taken
+# to a Windows one: a .7z for XaoS and one for XaoS-quad, each with Qt and the
+# compiler runtime beside the program. They are for trying a change; a release
+# is still made by ms-release.
+#
+# Usage, from anywhere:
+#
+#   tools/windows-from-linux            build and pack
+#   tools/windows-from-linux --test     also run the test suite, through Wine
+#
+# Nothing is installed in the system and nothing asks for a password. The
+# compiler is Debian's package and Wine is Ubuntu's, unpacked instead of
+# installed, and Qt is the official one for Windows, the same the releases are
+# built with.
+# They are fetched on the first run (about 550 MB, 5 GB once unpacked) into
+# ~/.local/share/xaos-windows, or where XAOS_WINDOWS_TOOLS says; removing that
+# directory removes all of it. Needed: apt-get, dpkg, curl, 7z, cmake,
+# python3, and bwrap and Xvfb for --test.
+
+set -e
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+tools=${XAOS_WINDOWS_TOOLS:-$HOME/.local/share/xaos-windows}
+build=$root/build/windows
+
+test_it=0
+for arg in "$@"; do
+    case "$arg" in
+        --test) test_it=1 ;;
+        *) echo "unknown option: $arg"; exit 64 ;;
+    esac
+done
+
+for program in apt-get dpkg curl 7z cmake python3; do
+    command -v $program >/dev/null || { echo "$program is needed"; exit 1; }
+done
+
+# Two builds in the same folder at once would spoil each other's.
+mkdir -p "$root/build"
+exec 9>"$build.lock"
+flock -n 9 || { echo "another build for Windows is running"; exit 3; }
+
+# --- the tools ---------------------------------------------------------------
+#
+# Each part is unpacked beside its place and renamed into it when it is whole,
+# so that a download cut short is taken up again instead of being used.
+
+qt_repository=https://download.qt.io/online/qtsdkrepository
+qt_windows=$qt_repository/windows_x86/desktop/qt6_6120/qt6_6120_mingw
+qt_linux=$qt_repository/linux_x64/desktop/qt6_6120/qt6_6120
+qt_build=6.12.0-0-202609280346
+
+# apt_part DIRECTORY PACKAGE...
+apt_part() {
+    local part=$tools/$1; shift
+    test -d "$part" && return
+    echo "fetching $*"
+    rm -rf "$part.new"; mkdir -p "$part.new/debs"
+    (cd "$part.new/debs" && apt-get download "$@")
+    for deb in "$part.new"/debs/*.deb; do dpkg -x "$deb" "$part.new"; done
+    rm -rf "$part.new/debs"
+    mv "$part.new" "$part"
+}
+
+# debian_part DIRECTORY
+#
+# The compiler of Debian 13. Its C++ library goes with the programs and serves
+# Qt as well, so it has to have all that Qt 6.12, which is built with GCC 15.1,
+# asks for: GCC 13's, which is Ubuntu's, does not, and Windows then refuses to
+# start. check-dlls.py, below, is what says whether another one would do.
+debian_part() {
+    local part=$tools/$1
+    test -d "$part" && return
+    rm -rf "$part.new"; mkdir -p "$part.new/debs"
+    local wanted file deb
+    while read -r wanted file; do
+        deb=$part.new/debs/${file##*/}
+        echo "fetching ${file##*/}"
+        # the second keeps what the first has replaced
+        curl -sfL -o "$deb" "https://deb.debian.org/debian/pool/main/$file" ||
+            curl -sfL -o "$deb" "https://snapshot.debian.org/archive/debian/20261220T000000Z/pool/main/$file"
+        echo "$wanted  $deb" | sha256sum -c --quiet
+        dpkg -x "$deb" "$part.new"
+    done <<'EOF'
+b53f4a091b16a0d0952b8e3bd6027931641386258f96b37db1f0c62c787221d3 b/binutils-mingw-w64/binutils-mingw-w64-x86-64_2.44-3+12+b1_amd64.deb
+cfa1773c2d0184819050138e587a81606d04a5f92e278b521b72b776d2c256c1 g/gcc-mingw-w64/g++-mingw-w64-x86-64-posix_14.2.0-19+27+b1_amd64.deb
+8d2c64b886ab4a435a78ddc4cd3b510f149b65fbd6be8472e8f460627562718a g/gcc-mingw-w64/gcc-mingw-w64-base_14.2.0-19+27+b1_amd64.deb
+e32d24cfd1482394f16d9a84c1d0a9f5aa08ee826a79acc383c70cc8c23c4fe5 g/gcc-mingw-w64/gcc-mingw-w64-x86-64-posix_14.2.0-19+27+b1_amd64.deb
+c898d96177574a8a7238564a1e799d8ddfed5a3d2ea005510305f9ad466a6f59 g/gcc-mingw-w64/gcc-mingw-w64-x86-64-posix-runtime_14.2.0-19+27+b1_amd64.deb
+97dce5d0d8aff1cade4786ad4ef5078345477a598829afcac2e7f2fbc5399990 m/mingw-w64/mingw-w64-common_12.0.0-5_all.deb
+0bf89cf7454cccb49cd2a46a6f7b33896f6ae3a1a2fe33e02c40be6155bbb385 m/mingw-w64/mingw-w64-x86-64-dev_12.0.0-5_all.deb
+EOF
+    rm -rf "$part.new/debs"
+    mv "$part.new" "$part"
+}
+
+# qt_part DIRECTORY URL...   (each checked against the hash Qt publishes)
+qt_part() {
+    local part=$tools/$1; shift
+    test -d "$part" && return
+    rm -rf "$part.new"; mkdir -p "$part.new/dl"
+    for url in "$@"; do
+        local file=$part.new/dl/${url##*/}
+        echo "fetching ${url##*/}"
+        curl -sfL -o "$file" "$url"
+        local wanted
+        wanted=$(curl -sfL "$url.sha256" | cut -c1-64)
+        echo "$wanted  $file" | sha256sum -c --quiet
+        # Two links to links, which 7z leaves out: only a build against the
+        # Linux Qt would miss them.
+        7z x -y -bso0 -bsp0 -bse0 -o"$part.new" "$file" ||
+            test -e "$part.new/lib/libQt6Core.so.6"
+    done
+    rm -rf "$part.new/dl"
+    mv "$part.new" "$part"
+}
+
+mkdir -p "$tools"
+apt_part ninja ninja-build
+debian_part mingw-14
+windows=-Windows-Windows_11_24H2-Mingw-Windows-Windows_11_24H2-X86_64.7z
+linux=-Linux-RHEL_9_6-GCC-Linux-RHEL_9_6-X86_64.7z
+qt_part qt-windows \
+    "$qt_windows/qt.qt6.6120.win64_mingw/${qt_build}qtbase$windows" \
+    "$qt_windows/qt.qt6.6120.win64_mingw/${qt_build}qtsvg$windows" \
+    "$qt_windows/qt.qt6.6120.win64_mingw/${qt_build}d3dcompiler_47-x64.7z" \
+    "$qt_windows/qt.qt6.6120.win64_mingw/${qt_build}opengl32sw-64-mesa_11_2_2-signed_sha256.7z" \
+    "$qt_windows/qt.qt6.6120.addons.qtimageformats.win64_mingw/${qt_build}qtimageformats$windows"
+# moc, rcc and lrelease of the same version, which run here. lrelease wants
+# the Qml library, and all of them the ICU one, which comes in the top folder.
+qt_part qt-linux \
+    "$qt_linux/qt.qt6.6120.linux_gcc_64/${qt_build}qtbase$linux" \
+    "$qt_linux/qt.qt6.6120.linux_gcc_64/${qt_build}qttools$linux" \
+    "$qt_linux/qt.qt6.6120.linux_gcc_64/${qt_build}qtdeclarative$linux" \
+    "$qt_linux/qt.qt6.6120.linux_gcc_64/${qt_build}icu-linux-Rhel8.6-x86_64.7z"
+for icu in "$tools"/qt-linux/libicu*; do
+    test -e "$icu" && mv "$icu" "$tools/qt-linux/lib/"
+done
+
+if [ "$test_it" = 1 ]; then
+    for program in bwrap Xvfb; do
+        command -v $program >/dev/null ||
+            { echo "$program is needed for --test"; exit 1; }
+    done
+    apt_part wine wine64 libwine wine-common libcapi20-3t64 libz-mingw-w64
+    # A library of its own that this Wine wants in its Windows folder, 64-bit
+    # programs in one place and 32-bit ones in the other.
+    windows=$tools/wine-home/drive_c/windows
+    mkdir -p "$windows/system32" "$windows/syswow64"
+    cp -u "$tools/wine/usr/x86_64-w64-mingw32/lib/zlib1.dll" "$windows/system32/"
+    cp -u "$tools/wine/usr/i686-w64-mingw32/lib/zlib1.dll" "$windows/syswow64/"
+fi
+
+# --- the files that tie them together ----------------------------------------
+
+cat > "$tools/toolchain.cmake" <<'EOF'
+# Written by tools/windows-from-linux.
+get_filename_component(tools ${CMAKE_CURRENT_LIST_DIR} ABSOLUTE)
+set(CMAKE_SYSTEM_NAME Windows)
+set(CMAKE_SYSTEM_PROCESSOR x86_64)
+set(mingw ${tools}/mingw-14/usr/bin/x86_64-w64-mingw32)
+set(CMAKE_C_COMPILER ${mingw}-gcc-posix)
+set(CMAKE_CXX_COMPILER ${mingw}-g++-posix)
+set(CMAKE_RC_COMPILER ${mingw}-windres)
+set(CMAKE_CROSSCOMPILING_EMULATOR ${tools}/wine-run)
+set(CMAKE_FIND_ROOT_PATH ${tools}/qt-windows
+    ${tools}/mingw-14/usr/x86_64-w64-mingw32)
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+# The programs Qt runs during a build are this machine's.
+set(QT_HOST_PATH ${tools}/qt-linux)
+foreach(kind Core Gui Widgets DBus Linguist)
+    set(Qt6${kind}Tools_DIR ${QT_HOST_PATH}/lib/cmake/Qt6${kind}Tools
+        CACHE PATH "" FORCE)
+endforeach()
+EOF
+
+cat > "$tools/wine-session" <<'EOF'
+#!/bin/sh
+# Written by tools/windows-from-linux: runs a command that can start Windows
+# programs with wine-run, all of them in one Wine, which is much quicker than
+# one each. Wine looks for its files where they would be if it were installed,
+# so it is shown them there, for this command and no other. It is given one
+# family of fonts: going through all of a desktop's takes it half a minute at
+# every program that writes.
+tools=$(cd "$(dirname "$0")" && pwd)
+lib=/usr/lib/x86_64-linux-gnu
+export WINEPREFIX="$tools/wine-home" WINEDEBUG="${WINEDEBUG:--all}"
+export WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d"
+export FONTCONFIG_FILE="$tools/fonts.conf" XAOS_WINE_SESSION=1
+exec bwrap --dev-bind / / --die-with-parent \
+    --overlay-src /usr/share --overlay-src "$tools/wine/usr/share" \
+    --ro-overlay /usr/share \
+    --overlay-src $lib --overlay-src "$tools/wine$lib" --ro-overlay $lib \
+    sh -c '$0/wineserver -p; "$@"; rc=$?; $0/wineserver -k; exit $rc' \
+    $lib/wine "$@"
+EOF
+cat > "$tools/wine-run" <<'EOF'
+#!/bin/sh
+# Written by tools/windows-from-linux: runs one Windows program.
+test -n "$XAOS_WINE_SESSION" ||
+    exec "$(dirname "$0")/wine-session" "$0" "$@"
+exec /usr/lib/x86_64-linux-gnu/wine/wine "$@"
+EOF
+cat > "$tools/fonts.conf" <<'EOF'
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+  <dir>/usr/share/fonts/truetype/dejavu</dir>
+  <dir>/usr/share/wine/fonts</dir>
+  <cachedir prefix="xdg">fontconfig</cachedir>
+</fontconfig>
+EOF
+chmod +x "$tools/wine-session" "$tools/wine-run"
+
+# --- the build ----------------------------------------------------------------
+
+export PATH=$tools/mingw-14/usr/bin:$tools/ninja/usr/bin:$PATH
+# A folder configured with another compiler cannot change to this one.
+if [ -e "$build/CMakeCache.txt" ] &&
+   ! grep -q "$tools/mingw-14/" "$build/CMakeCache.txt"; then
+    rm -rf "$build"
+fi
+cmake -G Ninja -S "$root" -B "$build" -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_TOOLCHAIN_FILE="$tools/toolchain.cmake" \
+    -DCMAKE_PREFIX_PATH="$tools/qt-windows" \
+    -DXAOS_BIN_DIR="$build/bin" -Wno-dev >"$build.log" 2>&1 || {
+    cat "$build.log"; exit 1; }
+if [ "$test_it" = 1 ]; then
+    cmake --build "$build" -j"$(nproc)"
+else
+    cmake --build "$build" -j"$(nproc)" --target XaoS XaoS-quad
+fi
+
+# --- what the programs need beside them ----------------------------------------
+#
+# What windeployqt puts there on Windows: the plugins XaoS has a use for, and
+# every library the programs and the plugins name, looked for in Qt and in the
+# compiler. The compiler's runtime is the one that built the programs,
+# and serves Qt too. What is found in neither is Windows'.
+
+runtime="$tools/qt-windows/bin $tools/qt-windows
+         $tools/mingw-14/usr/lib/gcc/x86_64-w64-mingw32/14-posix
+         $tools/mingw-14/usr/x86_64-w64-mingw32/lib"
+bin=$build/bin
+for plugin in platforms/qwindows styles/qmodernwindowsstyle \
+              iconengines/qsvgicon imageformats/{qgif,qico,qjpeg,qsvg,qwebp}; do
+    mkdir -p "$bin/$(dirname $plugin)"
+    cp -u "$tools/qt-windows/plugins/$plugin.dll" "$bin/$plugin.dll"
+done
+# Drawing without a graphics driver, and Direct3D's compiler: both are loaded
+# by name when they are wanted, so no program says it needs them.
+cp -u "$tools"/qt-windows/{opengl32sw,d3dcompiler_47}.dll "$bin/"
+
+# Taken again every time, or one of another compiler would stay.
+rm -f "$bin"/lib*.dll
+pending=("$bin"/*.exe "$bin"/*/*.dll)
+while [ ${#pending[@]} -gt 0 ]; do
+    file=${pending[0]}; pending=("${pending[@]:1}")
+    for name in $(x86_64-w64-mingw32-objdump -p "$file" |
+                  awk '/DLL Name:/ {print $3}'); do
+        test -e "$bin/$name" && continue
+        for directory in $runtime; do
+            if [ -e "$directory/$name" ]; then
+                cp "$directory/$name" "$bin/"
+                # The compiler comes with its debugging data in, ten times
+                # the size of the library itself.
+                case $directory in
+                    */mingw-14/*) x86_64-w64-mingw32-strip "$bin/$name" ;;
+                esac
+                pending+=("$bin/$name")
+                break
+            fi
+        done
+    done
+done
+
+"$root/tools/check-dlls.py" x86_64-w64-mingw32-objdump "$bin"
+
+# --- the tests ------------------------------------------------------------------
+
+if [ "$test_it" = 1 ]; then
+    # XaoS wants a screen even to render to a file: one that nobody sees.
+    exec 8>"$build.display"
+    Xvfb -displayfd 8 -screen 0 1280x800x24 >/dev/null 2>&1 &
+    xvfb=$!
+    trap 'kill $xvfb 2>/dev/null' EXIT
+    until [ -s "$build.display" ]; do sleep 0.2; done
+    # The first run of Wine sets up its home, which takes a minute: done here,
+    # so that no test is the one to wait.
+    env -u WAYLAND_DISPLAY DISPLAY=":$(cat "$build.display")" WINEPATH="$bin" \
+        "$tools/wine-session" sh -c \
+        '"$0" wineboot -u; exec ctest --test-dir "$1" -j4 --output-on-failure' \
+        "$tools/wine-run" "$build"
+fi
+
+# --- the archives ---------------------------------------------------------------
+#
+# The programs share everything else, so putting the two folders together on
+# Windows gives both in one.
+
+version=$(grep '^#define XaoS_VERSION_BASE' "$root/src/include/config.h" |
+          awk '{print $3}' | tr -d '"')
+# pack NAME PROGRAM LIBRARY_LEFT_OUT...
+pack() {
+    local name=$1 program=$2; shift 2
+    local stage=$build/$name
+    rm -rf "$stage" "$stage.7z"
+    mkdir -p "$stage/bin"
+    cp -a "$bin/$program" "$bin"/*.dll \
+        "$bin"/{platforms,styles,iconengines,imageformats} "$stage/bin/"
+    for library in "$@"; do rm -f "$stage/bin/$library"; done
+    cp -a "$root"/{catalogs,tutorial,examples,COPYING} "$stage/"
+    cp -a "$root"/doc/ms-xaos-guide*.md "$stage/"
+    (cd "$build" && 7z a -t7z -mx=9 -bso0 -bsp0 "$name.7z" "$name")
+    rm -rf "$stage"
+    echo "built $stage.7z ($(du -h "$stage.7z" | awk '{print $1}'))"
+}
+echo "packing"
+pack "ms-xaos-$version-test-windows-x64" XaoS.exe libquadmath-0.dll &
+pack "ms-xaos-quad-$version-test-windows-x64" XaoS-quad.exe &
+wait
+test -s "$build/ms-xaos-$version-test-windows-x64.7z"
+test -s "$build/ms-xaos-quad-$version-test-windows-x64.7z"

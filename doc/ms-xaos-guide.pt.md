@@ -1,6 +1,6 @@
 # MS XaoS
 
-> Tradução do [guia em inglês](ms-xaos-guide.md) da versão 2.16. Onde
+> Tradução do [guia em inglês](ms-xaos-guide.md) da versão 3.2.1. Onde
 > diferirem, a referência é o original em inglês.
 
 Um fork do [XaoS](https://github.com/xaos-project/XaoS) 4.3.3. Tudo o que o
@@ -240,8 +240,7 @@ disso o anel inteiro, várias vezes.
 
 Lê o ponto e não o ecrã, por isso é exata: a mesma cor pode estar em duas
 células, e uma imagem em cor real mistura duas células vizinhas, por isso
-nenhuma cor designa uma célula própria. Tal como o zoom por seleção, a sonda
-devolve o ponteiro ao modo Julia rápido enquanto este está ativo.
+nenhuma cor designa uma célula própria.
 
 **A barra.** Fractal → Fórmula do utilizador abre um diálogo com cerca de
 metade da largura de um ecrã de 1280×720 — uns seiscentos e cinquenta píxeis,
@@ -1761,6 +1760,225 @@ que não lhes mexe continua a abrir na 2.5. Mudadas, uma decomposição deixa de
 ser simétrica em relação ao eixo real, e o XaoS deixa de desenhar uma metade
 como espelho da outra.
 
+### Contornos
+
+**Fractal → Coloração interior → Contornos**, e o mesmo em Coloração exterior,
+desenha desse lado só as linhas onde as suas cores mudam, e nada entre elas. O
+diálogo pergunta a espessura, em píxeis, também em frações de píxel; em `0`,
+onde começa, o lado é colorido por inteiro. Os dois lados são separados:
+contornos no exterior à volta de um conjunto colorido por dentro, o contrário,
+ou contornos em ambos.
+
+Que linhas há depende das cores e de mais nada: olha-se em que ponto da paleta
+está a cor, depois da velocidade da coloração e da função, seja o que for que o
+modo use para a calcular. `iter` dá os contornos das iterações porque aí mudam
+as suas cores, `binary decomposition` também os raios externos, uma
+pavimentação os seus ladrilhos; onde a cor varia aos poucos, como em `smooth`
+ou `zmag`, há uma linha a cada troço da paleta, como as curvas de nível de um
+mapa. A linha à volta do conjunto está sempre lá. Onde a cor muda de repente
+uma linha tem a do mais luminoso dos seus dois lados; onde só um lado tem
+contornos, a linha à volta do conjunto é desenhada só desse lado e tem metade
+da espessura.
+
+**Insensibilidade à variação da paleta** é quanto a cor avança na paleta de uma
+linha à seguinte. `1`, onde começa, é o que vale uma iteração de `iter` com uma
+velocidade da coloração de um; mais deixa de fora as variações menores, menos
+fá-las surgir, e em `0` qualquer variação é um contorno e a imagem está
+inteira. Conta a paleta, por isso uma mais lenta tem menos linhas: com uma
+velocidade da coloração de `0.5`, `iter` conserva uma iteração em cada duas,
+como em `2`. Onde a cor percorre esse troço em menos do que a largura de uma
+linha, as linhas fecham-se e a imagem fica cheia, com as cores que tem sem
+contornos: alguns modos avançam centenas de cores e pedem um número maior. O
+que se mede é o ponto da paleta e não a cor, por isso uma linha continua também
+onde as cores dos seus dois lados são iguais por acaso. A cor verdadeira e a
+imagem de uma armadilha orbital não são lidas da paleta e reconhecem-se pelas
+suas cores, onde mudam de repente, seja qual for a definição.
+
+A espessura é em píxeis de uma imagem terminada de 1920 píxeis no lado mais
+comprido, Full HD, a mesma em qualquer ampliação e com qualquer antialiasing ou
+sem ele: o antialiasing só suaviza as linhas. Em qualquer outra resolução as
+linhas são mais grossas ou mais finas em proporção, para que a imagem tenha o
+mesmo aspeto: uma espessura de `4` são oito píxeis a 3840 por 2160 e dois numa
+janela de 960 por 540. Nem por isso descem abaixo de um píxel, por isso uma
+espessura de `1` continua a ser um píxel numa imagem pequena. Durante um zoom
+as linhas crescem e encolhem com a imagem, são desenhadas de novo quando chegam
+ao dobro ou a dois terços da espessura, e mais uma vez quando a vista para.
+
+Entre as linhas não há nada: veem-se as camadas de baixo, ou o fundo, ou, com
+**Vista → Camadas → Transparente**, o xadrez, e a imagem guardada é
+transparente aí. Os contornos fazem parte da coloração, por isso cada camada
+tem os seus. Cada ponto é comparado com os que o rodeiam, por isso uma imagem
+com contornos demora várias vezes mais.
+
+Uma posição guarda-os como `(outedge 2.5)` e `(inedge 1)`, só quando não são
+zero, e a insensibilidade como `(outedgeleast 4)` e `(inedgeleast 0.25)`, só
+quando não é um. Tomam o lugar dos dois filtros de contornos, que trabalhavam
+sobre a imagem terminada; os outros filtros desse tipo, 3D, campo de estrelas,
+estereograma, entrelaçamento, desfoque de movimento e relevo, também já não
+existem. Um ficheiro que usa um deles continua a abrir e é desenhado sem ele, e
+um que usa um filtro de contornos é desenhado com contornos de um píxel dos
+dois lados.
+
+## Armadilhas orbitais
+
+**Fractal → Coloração interior → Armadilha orbital** e **Coloração exterior →
+Armadilha orbital** põem uma forma no plano e colorem um ponto segundo o que a
+sua órbita lá faz. A armadilha olha para cada passagem, e não para onde a
+órbita acabou; por isso funciona dos dois lados, e uma só armadilha serve a
+ambos. A velocidade da coloração, a frequência e as outras definições de um
+lado valem para ela como para qualquer outro modo.
+
+| campo | |
+| --- | --- |
+| **Modo** | `armadilha orbital` colore pela paleta; `armadilha orbital com imagem` traz as cores de uma imagem |
+| **Imagem** | em vez da forma, com `armadilha orbital com imagem`: o botão **...** escolhe a imagem |
+| **Forma da armadilha** | ponto, linha horizontal, linha vertical, cruz, anel, quadrado ou losango. Uma imagem é um retângulo e não a usa |
+| **Centro**, **Tamanho**, **Rotação** | onde fica o meio, o raio de um anel (metade do lado de um quadrado, metade da diagonal de um losango, a largura de uma imagem) e os graus de que está rodada, no sentido contrário ao dos ponteiros do relógio |
+| **Passagem que conta** | a mais próxima, ou a primeira ou a última que cai na armadilha. Com uma imagem que tem buracos, a primeira põe por baixo as passagens seguintes e a última põe-nas por cima |
+| **Largura da armadilha** | a que distância se está dentro dela. A zero, para a mais próxima serve qualquer distância; para a primeira e a última é preciso dar-lhe uma largura |
+| **Pontos da órbita a saltar** | o primeiro ponto é o próprio píxel, quando a fórmula começa aí: a zero a forma vê-se onde está e depois para onde as órbitas a levarem, a um só para onde elas a levam |
+| **Cor segundo** | a distância, a iteração, a direção a partir do meio ou a distância a ele (o módulo) |
+
+Onde a armadilha nada apanhou, a camada mais baixa tem a cor uniforme no
+interior e a contagem das iterações no exterior; uma camada que tem outras por
+baixo deixa vê-las. Para não haver lá nada, nem nos buracos de uma imagem,
+marque **Vista → Camadas → Transparente**: basta uma única camada.
+
+A imagem é PNG, JPEG, WebP, BMP, GIF ou SVG, com a sua transparência. O campo
+mostra o nome da que está em uso: deixe-o como está para a manter, esvazie-o
+para não ter nenhuma. Um lado com mais de 4096 píxeis é reduzido.
+
+Um SVG é um desenho, e não tem píxeis até ser desenhado: **Só SVG, píxeis do
+lado mais longo** diz quantos, de 16 a 16384, e começa em 2048. Quantos mais
+forem, mais de perto se pode ver a armadilha antes de ficar desfocada, e mais
+memória ocupa, quatro bytes por píxel. O tamanho que tem no plano não muda.
+Numa renderização a partir da linha de comandos, `-svgscale 4` desenha cada SVG
+quatro vezes maior, e aceita qualquer número acima de zero, até 1024, dentro
+dos mesmos limites. Uma posição guarda a medida como `(trapresolution 4096)`,
+só quando não é 2048.
+
+De um SVG só se desenha o que está no ficheiro: uma imagem para a qual remete,
+no disco ou na rede, fica de fora, por isso é preciso incorporá-la antes no
+SVG. Um comprimido, `.svgz`, não é lido.
+
+Uma posição guarda a imagem de uma de duas maneiras. Por omissão é uma cópia
+numa pasta `xaos-images` junto da posição, que a nomeia por um caminho
+relativo: é preciso mover as duas juntas. Com **Ficheiro → Incorporar as
+imagens das armadilhas nas posições** marcado, fica escrita no próprio
+ficheiro, em base64, e nada mais é preciso; a posição cresce um terço mais do
+que a imagem. As imagens guardadas com a sua posição dentro incorporam-na
+sempre. Um caminho que sai da pasta da posição é recusado, porque uma posição
+pode vir de qualquer pessoa.
+
+## Camadas
+
+**Vista → Camadas** abre um painel que flutua sobre a imagem, e fecha-o. Mostra
+as camadas, a mais alta primeiro, até dezasseis. Todos os menus atuam sobre a
+selecionada: a sua coloração, a sua paleta, a sua armadilha. A marca mostra e
+oculta uma camada, um duplo clique muda-lhe o nome, e cada alteração é um passo
+do histórico de anulação.
+
+As teclas do programa funcionam também no painel, sobre a camada selecionada:
+`P` para outra paleta, `+` e `-` para a deslocar em um, e as outras que os
+menus mostram. Ao painel fica só o que serve à parte em que se está:
+algarismos, `+` e `-` num número, as setas para cima e para baixo numa lista,
+um nome enquanto se escreve.
+
+**Adicionar** cria uma camada que partilha o cálculo: outra coloração das
+mesmas órbitas, calculadas uma só vez seja qual for o número destas camadas.
+Mudar a fórmula, as iterações ou o raio de fuga muda-as todas. **Adicionar
+independente** cria uma com um cálculo próprio — fórmula, iterações, raio de
+fuga, plano e semente —, que leva o tempo de outra imagem; o seu nome está em
+itálico. A marca **Cálculo próprio** transforma uma na outra. Todas as camadas
+olham para o mesmo sítio; por isso, enquanto alguma for independente, escolher
+uma fórmula mantém a vista em vez de ir para a própria da fórmula.
+
+Cada camada tem uma opacidade e uma fusão: normal, multiplicar, divisão,
+sobrepor, somar, diferença, clarear, escurecer, subtrair, luz direta, luz
+suave, luz pontual, subexposição de cor, sobre-exposição de cor, exclusão,
+matiz, saturação, cor e luminosidade. Fundem-se os valores das cores tal como
+são, como nos editores de imagem; subtrair está centrada no cinzento, pelo que
+duas cores iguais dão um cinzento médio e não preto. Por baixo da camada mais
+baixa está a cor de fundo ou, com **Transparente**, nada: o ecrã mostra aí um
+xadrez, e as imagens PNG e WebP mantêm a transparência.
+
+As quatro a partir de matiz decompõem as cores: cada uma tira da camada aquilo
+que lhe dá o nome, e o resto do que está por baixo. Assim **cor** dá à imagem
+de baixo a matiz e a saturação da camada e deixa como estão as suas luzes e
+sombras, e **luminosidade** faz o contrário; um cinzento não tem matiz para
+dar, e deixa cinzento aquilo que cobre. As duas que deslocam a paleta, últimas
+da lista, são descritas mais abaixo.
+
+### Deslocar a paleta de uma camada
+
+Com a fusão **deslocar a paleta para a frente** ou **deslocar a paleta para
+trás** uma camada não é desenhada. Em vez disso desloca a paleta de outra: em
+cada ponto, quanto mais luminosa é, mais longe nessa paleta a outra é lida,
+para a frente com a primeira e para trás com a segunda. **Camada a deslocar**
+escolhe qual, a de baixo se nada for indicado, e pode estar por cima ou por
+baixo. **Multiplicador** diz quanto: com o 1 inicial o branco desloca-a 64
+entradas, ou seja, oito cores da paleta com que o programa abre, com 2 o dobro,
+e o preto nunca a desloca. A opacidade também conta: metade desloca metade.
+
+Várias camadas podem deslocar a mesma, e os deslocamentos somam-se; uma pode
+deslocar outra destas, mais abaixo, antes de ela fazer a sua parte. O que não
+tem lugar na paleta fica onde está: um interior uniforme, a cor verdadeira, a
+imagem de uma armadilha.
+
+### Cores como luz
+
+Fundidas tal como são, as cores param no preto e no branco: duas camadas claras
+somadas são brancas, duas escuras multiplicadas são pretas, e perde-se que
+cores eram. A caixa **Cores como luz** do painel conserva-as, da paleta ao
+ecrã, e só no fim as transforma no que o ecrã mostra. Com os valores iniciais a
+imagem é a mesma, a um ou dois níveis em 256, demasiado pouco para se ver,
+exceto o que é somado: já não para no branco, mas aproxima-se dele, mantendo a
+tonalidade.
+
+- **Exposição** recupera o que é demasiado escuro ou demasiado claro. Conta
+  duplicações: 1 é o dobro da luz, -1 metade.
+- **Contraste**, abaixo de 100, aproxima o escuro e o luminoso, para que se
+  vejam ao mesmo tempo; acima, afasta-os. A tonalidade mantém-se.
+- **Saturação** vale 1 para as cores tal como são e 0 para cinzentos; acima de
+  1 vai até onde o ecrã consegue mostrar e não mais além.
+- **Preto, branco e cinzento lembram a tonalidade** dá aos da paleta, demasiado
+  ténue para se ver, a tonalidade das cores ao lado. A exposição recupera-a do
+  preto e do branco, a saturação do cinzento. Uma paleta sem cores não tem
+  nenhuma para dar.
+
+A exposição é a da imagem inteira, não a de uma camada.
+
+### A paleta de transparência
+
+**Fractal → Paleta → Paleta de transparência**, e o botão do painel, dão à
+camada uma segunda paleta, de opacidades. É uma lista de números de 0 a 100,
+por exemplo `100 0 60`, repartidos por igual em **Comprimento** entradas da
+paleta, unidos por retas e repetidos; **Deslocamento** fá-la avançar. Uma
+paleta do editor tem 248 entradas: com esse comprimento as opacidades vão a par
+das suas cores, com qualquer outro deslizam sobre elas. O interior uniforme não
+tem lugar na paleta e tem uma opacidade própria. Uma lista vazia é nenhuma
+transparência.
+
+### O que custam
+
+Com uma só camada, sem armadilha, sem transparência e sem cores como luz nada
+mudou: desenham os ciclos de antes, bit a bit. Se não, cada ponto é calculado
+por um ciclo que guarda a órbita, sem o traçado de contornos nem a simetria da
+fórmula. O primeiro tem uma grelha própria, a meio píxel; por isso adicionar
+uma camada a uma imagem com o interior uniforme move-a essa distância, como
+sempre fez escolher uma coloração interior.
+
+Uma posição guarda tudo isto só quando é usado, pelo que uma que não o usa
+continua a abrir na 2.17:
+
+```
+(orbittrap 'ring 0.125 -0.25 0.75 30 'first 0.2 1 'direction)
+(trapimage "xaos-images/76084d6d869afc66-face.png")
+(alphapalette "100 0 60" 60 3.5 30)
+(layershift 2 1 1.5)
+(layerlight #t -1.5 60 2 #t)
+```
+
 ## Funções de velocidade da coloração
 
 **Fractal → Coloração interior → Velocidade da coloração**, e o mesmo em
@@ -2054,14 +2272,34 @@ na compilação normal e poupado 8 na quad — um double leva a fração a dezas
 dígitos, onde uma velocidade de dez mil precisa de nove — mas a coloração é
 calculada toda no tipo próprio da compilação, como as fórmulas.
 
+## Modo Julia rápido
+
+**Fractal → Modo Julia rápido**, ou a tecla `j`, abre ao lado da imagem uma
+pequena janela com o conjunto de Julia do ponto que está sob o ponteiro,
+desenhado de novo enquanto este se move. O rato continua a trabalhar na imagem
+como sempre: o zoom, a seleção, a sonda da paleta. A janela pode ser movida,
+redimensionada e fechada, e da vez seguinte está onde foi deixada.
+
+Mostra só a primeira camada, a mais baixa da lista, seja qual for a que se
+edita e o que tenha por cima: a sua fórmula, incluindo as fórmulas do
+utilizador com `p1`, `p2` e os outros, as suas iterações, a sua coloração e a
+sua paleta. Enquanto o ponteiro se move, a imagem é tão grosseira quanto for
+preciso para o acompanhar; quando para, é desenhada em tamanho completo.
+Enquanto a imagem principal está a ser calculada, a janela espera.
+
+Na imagem não fica nada disto: nem nas imagens guardadas, nem nas
+renderizações, nem nas posições. Até à 2.17 era desenhado num canto da própria
+imagem. Um ficheiro que contém `(fastjulia #t)` continua a abrir, e abre a
+janela; uma animação renderizada a partir de um deles já não contém o conjunto
+de Julia.
+
 ## Zoom
 
 **Zoom por seleção** (Vista → Zoom) substitui o zoom contínuo por um retângulo:
 arraste com o botão esquerdo e solte para ir para lá, como faz o Ultra Fractal.
 Só para aproximar. O retângulo é forçado à proporção da janela alongando o seu
 lado curto, nunca cortando o longo, e funciona corretamente com o fractal
-rodado. O modo Julia rápido fica com o arrastamento enquanto está ativo, e
-devolve-o à saída.
+rodado.
 
 **Passos fixos**, no mesmo submenu:
 
@@ -2133,20 +2371,6 @@ fase calcula não é usado como vizinho dentro dela. Os vizinhos são então os
 mesmos seja qual for o número de threads, e as 3000 renderizações saem todas
 iguais. Com uma thread a ordem é a de sempre.
 
-Os filtros também saem iguais. **3D** desenha uma faixa de colunas por thread,
-e o sombreado de uma coluna é levado a partir da coluna duas à direita na linha
-de baixo, por isso as duas últimas colunas de uma faixa leem as duas primeiras
-da faixa à sua direita; antes cada faixa lia aí cópias da sua própria última
-coluna, e a imagem mudava ao longo das bordas das faixas com o número de
-threads. Agora uma faixa espera, linha a linha, pelo que a faixa à sua direita
-desenhou aí, e as faixas continuam a correr lado a lado. **Campo de estrelas**
-tirava as suas estrelas de um único gerador aleatório que todas as threads
-faziam avançar ao mesmo tempo; agora cada linha começa no ponto da sequência a
-que teria chegado uma só thread a desenhar a imagem inteira, por isso as
-estrelas são as mesmas com qualquer número de threads. Continuam a mudar de um
-arranque do XaoS para o seguinte, como sempre: o gerador tira a semente do
-relógio.
-
 **O antialiasing** nunca foi a causa, embora três exemplos desenhados com ele —
 `circle`, `helloween` e `warriormask` — saíssem diferentes de uma renderização
 para a seguinte. O que diferia era a mensagem com o nome da fórmula:
@@ -2191,6 +2415,61 @@ a média das cores das amostras tal como estão guardadas, o que escurece as
 bordas porque os valores guardados não são proporcionais à luz. Este converte
 para luz linear, faz a média aí, e converte de volta, por isso uma borda mantém
 o brilho daquilo entre o que está.
+
+## Antialiasing adaptativo
+
+Renderizar e Renderizar imagem têm três opções a mais em Antialiasing:, além de
+Não e Sim: **Adaptativo, até 16 amostras**, **até 64** e **até 256**. Com
+`-render`, `-adaptiveaa 16`, `64` ou `256` faz o mesmo.
+
+O antialiasing normal toma o mesmo número de amostras em cada píxel, e quantas
+decide-o a memória: 4×4 só enquanto a imagem ampliada fica abaixo de 15 MB,
+cerca de 350×350 píxeis, por isso 2×2 ao tamanho de um ecrã. A 2×2 os reflexos
+e os filamentos ficam granulosos, enquanto as partes lisas da imagem ficariam
+iguais com uma só amostra.
+
+O antialiasing adaptativo parte dessa passagem 2×2, a qualquer tamanho, e
+examina-a. Um píxel está agitado quando, entre as suas quatro amostras e as
+mais próximas dos vizinhos, um canal varia mais de 8 códigos. Os píxeis
+agitados são calculados de novo ponto a ponto, com a mesma função com que o
+motor desenha um píxel, em rondas de 16, 64 e 256 amostras. Cada ronda põe uma
+amostra em cada bloco igual do quadrado do píxel e mantém as da ronda anterior,
+por isso parar depois de qualquer ronda deixa o píxel amostrado de modo
+uniforme. Um píxel pára mais cedo quando outra ronda não poderia mover a sua
+cor nem um código; os outros vão até às amostras pedidas. A média das amostras
+é feita em luz linear quando `-linearaa`, ou a entrada de menu acima, está
+ativo. Os outros píxeis ficam com o seu 2×2.
+
+A memória não cresce com as amostras, por isso não há um tamanho a partir do
+qual desista, e a mesma posição dá a mesma imagem, bit a bit, com qualquer
+número de threads: onde cai uma amostra calcula-se a partir do píxel, não se
+sorteia. O render diz quantos píxeis retomou.
+
+Trabalha apenas sobre o fractal. Com outro filtro ou a rotação rápida ativos, o
+render pára com uma mensagem em vez de desenhar outra coisa: esses mudam a
+imagem depois do ponto em que uma amostra é calculada. Precisa de uma imagem em
+cor real.
+
+O que custa depende de quanta parte da imagem está agitada. Uma posição com uma
+fórmula do utilizador, renderizada a 960×540 num core, com 37% dos píxeis
+agitados:
+
+| Antialiasing | Tempo | Distância de 64 amostras em todo o lado |
+| --- | --- | --- |
+| Sim (2×2) | 53 s | 0.027 |
+| 16 amostras em todo o lado | 201 s | 0.016 |
+| Adaptativo, até 16 amostras | 165 s | 0.016 |
+| Adaptativo, até 64 amostras | 320 s | 0.011 |
+| 64 amostras em todo o lado | 700 s | — |
+
+Numa imagem agitada quase em todo o lado a poupança desaparece. Outra posição,
+em 1920×1080 com 74% dos píxeis agitados, levou 4 min 24 s com Sim,
+21 min 44 s em adaptativo até 16 amostras e 60 min 41 s até 64, contra
+17 min 43 s com 16 amostras em todo o lado. A passagem adaptativa trabalha píxel
+a píxel, sem os atalhos do motor de zoom (simetria, estimativa das áreas
+uniformes), por isso quando quase toda a imagem está agitada custa mais do que
+as amostras em todo o lado; ainda assim o resultado fica mais perto da
+referência.
 
 ## Idiomas
 

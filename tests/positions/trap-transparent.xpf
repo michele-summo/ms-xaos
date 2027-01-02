@@ -1,0 +1,8 @@
+(initstate)
+(maxiter 200)
+(outcoloring 24)
+(incoloring 31)
+(orbittrap 'ring 0 0 0.7 0 'closest 0.05 0 'distance)
+(layertransparent #t)
+(palette 2 99 0)
+(view -0.6 0 3 3)
